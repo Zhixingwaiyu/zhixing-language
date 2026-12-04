@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>目标与权重设置 - Teacher Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="common.css" rel="stylesheet" />
+    <style>
+      /* Page Header */
+      .page-header { background: #fff; padding: 24px 32px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; }
+      .ph-left h1 { margin: 0 0 8px 0; font-size: 24px; color: var(--text-main); font-weight: 600; }
+      .ph-left p { margin: 0; font-size: 14px; color: var(--text-muted); }
+      
+      .course-minicard { display: flex; gap: 12px; align-items: center; background: #f8f9fc; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--line); max-width: 400px;}
+      .course-minicard img { width: 80px; height: 48px; border-radius: 4px; object-fit: cover; }
+      .course-minititle { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;}
+      .course-minisub { font-size: 12px; color: var(--text-regular); }
+      .course-tag { background: #e8f3ff; color: var(--brand); font-size: 11px; padding: 2px 6px; border-radius: 4px; margin-bottom: 4px; display: inline-block; font-weight: 500;}
+      
+      /* Layout Grid */
+      .main-grid { padding: 24px 32px; display: grid; grid-template-columns: 1fr 400px; gap: 24px; max-width: 1440px; margin: 0 auto; width: 100%; }
+      @media (max-width: 1200px) { .main-grid { grid-template-columns: 1fr; } }
+      
+      .card { background: #fff; border-radius: 12px; border: 1px solid var(--line); padding: 24px; margin-bottom: 24px; }
+      .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+      .card-title { font-size: 18px; font-weight: 600; color: var(--brand); display: flex; align-items: center; gap: 8px; }
+      .card-title span.num { font-size: 20px; font-weight: 700; color: var(--brand); font-family: Impact, sans-serif;}
+      .card-title-text { color: var(--text-main); }
+      
+      /* Section 01 */
+      .textarea-wrap { position: relative; margin-bottom: 16px; }
+      .obj-textarea { width: 100%; height: 120px; border: 1px solid #e5e6eb; border-radius: 8px; padding: 12px 16px; font-size: 14px; color: var(--text-main); resize: none; font-family: inherit; line-height: 1.6; transition: border-color 0.2s;}
+      .obj-textarea:focus { border-color: var(--brand); outline: none; }
+      .word-count { position: absolute; bottom: 12px; right: 12px; font-size: 12px; color: var(--text-muted); }
+      
+      .tag-title { font-size: 13px; color: var(--text-regular); margin-bottom: 12px; }
+      .tag-list { display: flex; flex-wrap: wrap; gap: 10px; }
+      .quick-tag { padding: 6px 16px; border: 1px solid var(--line); border-radius: 100px; font-size: 13px; color: var(--text-regular); cursor: pointer; transition: all 0.2s; background: #f8f9fc;}
+      .quick-tag:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-light); }
+      
+      /* Section 02 */
+      .slider-list { display: flex; flex-direction: column; gap: 20px; }
+      .slider-item { display: flex; align-items: center; gap: 16px; }
+      .slider-label { width: 140px; display: flex; gap: 12px; flex-shrink: 0; }
+      .slider-icon { width: 32px; height: 32px; border-radius: 8px; background: #f2f3f5; color: var(--text-regular); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+      .slider-text h4 { margin: 0 0 4px 0; font-size: 14px; font-weight: 600; color: var(--text-main); }
+      .slider-text p { margin: 0; font-size: 11px; color: var(--text-muted); }
+      
+      .slider-ctrl { flex: 1; display: flex; align-items: center; gap: 16px; position: relative;}
+      input[type=range] { -webkit-appearance: none; width: 100%; background: transparent; height: 20px; position: relative; z-index: 2; cursor: pointer;}
+      input[type=range]:focus { outline: none; }
+      /* Track */
+      input[type=range]::-webkit-slider-runnable-track { width: 100%; height: 4px; cursor: pointer; background: #e5e6eb; border-radius: 2px; }
+      /* Thumb */
+      input[type=range]::-webkit-slider-thumb { height: 16px; width: 16px; border-radius: 50%; background: var(--brand); cursor: pointer; -webkit-appearance: none; margin-top: -6px; box-shadow: 0 2px 4px rgba(22, 93, 255, 0.3); border: 2px solid #fff; }
+      
+      /* Filled track effect via JS */
+      .slider-track-fill { position: absolute; left: 0; top: 50%; transform: translateY(-50%); height: 4px; background: var(--brand); border-radius: 2px; z-index: 1; pointer-events: none;}
+      
+      .slider-val { width: 32px; text-align: right; font-size: 14px; font-weight: 600; color: var(--text-main); }
+      
+      .reset-btn { color: var(--brand); font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 4px;}
+      .tip-badge { font-size: 12px; color: #00b42a; background: #e8ffea; padding: 2px 8px; border-radius: 4px; font-weight: normal; margin-left: 8px;}
+      
+      /* Section 03 - Radar Placeholder */
+      .radar-container { display: flex; justify-content: center; margin: 40px 0 20px; position: relative; height: 240px;}
+      .ai-predict { background: #f2fcf5; border: 1px solid #bceac5; border-radius: 8px; padding: 16px; margin-top: 16px;}
+      .ai-predict-title { display: flex; align-items: center; gap: 8px; color: #00b42a; font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+      .ai-predict-title .tag { background: #00b42a; color: #fff; padding: 2px 6px; border-radius: 4px; font-size: 12px;}
+      .ai-predict-text { font-size: 13px; color: var(--text-regular); line-height: 1.6; }
+      
+      /* Section 04 */
+      .tips-list { display: flex; flex-direction: column; gap: 16px; }
+      .tip-item { display: flex; gap: 12px; align-items: flex-start; }
+      .tip-icon { width: 32px; height: 32px; border-radius: 50%; background: #e8ffea; color: #00b42a; display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0;}
+      .tip-icon.blue { background: #e8f3ff; color: var(--brand); }
+      .tip-content h4 { margin: 0 0 4px 0; font-size: 14px; color: var(--text-main); font-weight: 600;}
+      .tip-content p { margin: 0; font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+      
+      /* Bottom Fixed Bar */
+      .bottom-bar { position: fixed; bottom: 0; left: 220px; right: 0; height: 64px; background: #fff; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; z-index: 90; transition: left 0.3s ease; box-shadow: 0 -4px 10px rgba(0,0,0,0.02);}
+      .sidebar.collapsed ~ .content-wrapper .bottom-bar { left: 64px; }
+      .bb-left { display: flex; align-items: center; gap: 8px; color: var(--text-regular); font-size: 14px; cursor: pointer; }
+      .btn-primary-large { background: var(--brand); color: #fff; border: none; height: 40px; padding: 0 32px; border-radius: 4px; font-size: 15px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: background 0.2s;}
+      .btn-primary-large:hover { background: var(--brand-hover); }
+      
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="content-wrapper">
+        <header class="top-nav">
+          <div class="breadcrumb">
+            <span>课程</span> <i class="ri-arrow-right-s-line"></i>
+            <span>International Business Communication</span> <i class="ri-arrow-right-s-line"></i>
+            <span>2026春季班</span> <i class="ri-arrow-right-s-line"></i>
+            <span>第5次课</span> <i class="ri-arrow-right-s-line"></i>
+            <span class="current">目标与权重设置</span>
+          </div>
+          <div class="nav-actions">
+            <i class="ri-search-line"></i>
+            <div style="position: relative;">
+              <i class="ri-notification-3-line"></i>
+              <span style="position: absolute; top: -6px; right: -8px; background: var(--red); color: #fff; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 10px; transform: scale(0.85); border: 2px solid #fff;">12</span>
+            </div>
+            <i class="ri-question-line"></i>
+            <a href="Learning Platform.html" class="nav-user" style="text-decoration:none;">
+              <img src="../picture/1.jpg" alt="周老师" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'><rect width=\'32\' height=\'32\' fill=\'#ccc\'/></svg>'"/>
+              <div style="display: flex; flex-direction: column; font-size: 13px; line-height: 1.2;">
+                <span style="color: var(--text-main); font-weight: 600;">周老师</span>
+                <span style="color: var(--brand); font-size: 11px; margin-top: 2px; font-weight: 500;">切至学生端 <i class="ri-arrow-right-s-line"></i></span>
+              </div>
+            </a>
+          </div>
+        </header>
+
+        <div class="main-scroll">
+          <div class="page-header">
+            <div class="ph-left">
+              <h1>目标与权重设置</h1>
+              <p>输入本节课教学目标，并通过权重控制 AI 生成方向</p>
+            </div>
+            <div class="course-minicard">
+              <img src="../picture/2.png" alt="Ship" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'80\' height=\'48\'><rect width=\'80\' height=\'48\' fill=\'#c5d0e6\'/></svg>'"/>
+              <div style="flex: 1; min-width: 0;">
+                <div class="course-tag">第5次课</div>
+                <div class="course-minititle">Negotiating Delivery Terms with Overseas Clients</div>
+                <div class="course-minisub">与海外客户协商交货条款</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="main-grid">
+            <!-- Left Column -->
+            <div class="left-col">
+              
+              <!-- Target Input Card -->
+              <section class="card">
+                <div class="card-header">
+                  <div class="card-title"><span class="num">01</span> <span class="card-title-text">教学目标输入</span></div>
+                </div>
+                <p style="font-size: 13px; color: var(--text-muted); margin: -10px 0 16px 0;">请用自然语言描述本节课的主要教学目标（建议包含知识、能力与价值目标）</p>
+                
+                <div class="textarea-wrap">
+                  <textarea class="obj-textarea" id="objInput" placeholder="输入教学目标...">学生能够理解并运用国际商务交货条款相关词汇与表达；
+能在模拟谈判情境中进行口头协商，清晰表达立场与条件；
+能撰写简洁的书面确认邮件，准确使用交货条款相关语言；
+同时了解不同条款背后的商业逻辑，培养风险意识与跨文化沟通意识。</textarea>
+                  <div class="word-count" id="wordCount">118 / 500</div>
+                </div>
+                
+                <div class="tag-title">目标关键词推荐 (点击快速添加)</div>
+                <div class="tag-list">
+                  <div class="quick-tag" onclick="addTag('商务词汇')">商务词汇</div>
+                  <div class="quick-tag" onclick="addTag('条款理解')">条款理解</div>
+                  <div class="quick-tag" onclick="addTag('口头谈判')">口头谈判</div>
+                  <div class="quick-tag" onclick="addTag('书面沟通')">书面沟通</div>
+                  <div class="quick-tag" onclick="addTag('风险意识')">风险意识</div>
+                  <div class="quick-tag" onclick="addTag('跨文化沟通')">跨文化沟通</div>
+                </div>
+              </section>
+
+              <!-- Weights Control Card -->
+              <section class="card">
+                <div class="card-header" style="margin-bottom: 24px;">
+                  <div class="card-title">
+                    <span class="num">02</span> <span class="card-title-text">教学权重调节</span>
+                    <span class="tip-badge">权重越高，AI 在生成方案时越侧重该维度</span>
+                  </div>
+                  <div class="reset-btn" onclick="resetSliders()"><i class="ri-refresh-line"></i>重置为默认</div>
+                </div>
+                
+                <div class="slider-list">
+                  <!-- Slider 1 -->
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <div class="slider-icon"><i class="ri-book-open-line"></i></div>
+                      <div class="slider-text">
+                        <h4>词汇讲解</h4>
+                        <p>核心词汇、搭配与表达讲解</p>
+                      </div>
+                    </div>
+                    <div class="slider-ctrl">
+                      <div class="slider-track-fill" id="fill-s1" style="width: 70%;"></div>
+                      <input type="range" min="0" max="100" value="70" id="s1" oninput="updateSlider('s1')">
+                    </div>
+                    <div class="slider-val" id="val-s1">70</div>
+                  </div>
+                  
+                  <!-- Slider 2 -->
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <div class="slider-icon"><i class="ri-text-wrap"></i></div>
+                      <div class="slider-text">
+                        <h4>语法解析</h4>
+                        <p>句型结构、语法点讲解与操练</p>
+                      </div>
+                    </div>
+                    <div class="slider-ctrl">
+                      <div class="slider-track-fill" id="fill-s2" style="width: 40%;"></div>
+                      <input type="range" min="0" max="100" value="40" id="s2" oninput="updateSlider('s2')">
+                    </div>
+                    <div class="slider-val" id="val-s2">40</div>
+                  </div>
+
+                  <!-- Slider 3 -->
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <div class="slider-icon"><i class="ri-user-location-line"></i></div>
+                      <div class="slider-text">
+                        <h4>场景应用</h4>
+                        <p>情境理解与实际商务场景运用</p>
+                      </div>
+                    </div>
+                    <div class="slider-ctrl">
+                      <div class="slider-track-fill" id="fill-s3" style="width: 85%;"></div>
+                      <input type="range" min="0" max="100" value="85" id="s3" oninput="updateSlider('s3')">
+                    </div>
+                    <div class="slider-val" id="val-s3">85</div>
+                  </div>
+
+                  <!-- Slider 4 -->
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <div class="slider-icon"><i class="ri-mic-line"></i></div>
+                      <div class="slider-text">
+                        <h4>口语互动</h4>
+                        <p>口头表达、谈判与即时沟通训练</p>
+                      </div>
+                    </div>
+                    <div class="slider-ctrl">
+                      <div class="slider-track-fill" id="fill-s4" style="width: 80%;"></div>
+                      <input type="range" min="0" max="100" value="80" id="s4" oninput="updateSlider('s4')">
+                    </div>
+                    <div class="slider-val" id="val-s4">80</div>
+                  </div>
+
+                  <!-- Slider 5 -->
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <div class="slider-icon"><i class="ri-quill-pen-line"></i></div>
+                      <div class="slider-text">
+                        <h4>商务写作</h4>
+                        <p>商务邮件、书面沟通与写作输出</p>
+                      </div>
+                    </div>
+                    <div class="slider-ctrl">
+                      <div class="slider-track-fill" id="fill-s5" style="width: 55%;"></div>
+                      <input type="range" min="0" max="100" value="55" id="s5" oninput="updateSlider('s5')">
+                    </div>
+                    <div class="slider-val" id="val-s5">55</div>
+                  </div>
+
+                  <!-- Slider 6 -->
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <div class="slider-icon"><i class="ri-chat-3-line"></i></div>
+                      <div class="slider-text">
+                        <h4>讨论拓展</h4>
+                        <p>深入讨论、思辨拓展与观点表达</p>
+                      </div>
+                    </div>
+                    <div class="slider-ctrl">
+                      <div class="slider-track-fill" id="fill-s6" style="width: 45%;"></div>
+                      <input type="range" min="0" max="100" value="45" id="s6" oninput="updateSlider('s6')">
+                    </div>
+                    <div class="slider-val" id="val-s6">45</div>
+                  </div>
+
+                  <!-- Slider 7 -->
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <div class="slider-icon"><i class="ri-earth-line"></i></div>
+                      <div class="slider-text">
+                        <h4>跨文化视角</h4>
+                        <p>文化差异、商务礼仪与跨文化理解</p>
+                      </div>
+                    </div>
+                    <div class="slider-ctrl">
+                      <div class="slider-track-fill" id="fill-s7" style="width: 35%;"></div>
+                      <input type="range" min="0" max="100" value="35" id="s7" oninput="updateSlider('s7')">
+                    </div>
+                    <div class="slider-val" id="val-s7">35</div>
+                  </div>
+
+                  <!-- Slider 8 -->
+                  <div class="slider-item">
+                    <div class="slider-label">
+                      <div class="slider-icon"><i class="ri-medal-line"></i></div>
+                      <div class="slider-text">
+                        <h4>应试训练</h4>
+                        <p>考试题型训练与应试策略强化</p>
+                      </div>
+                    </div>
+                    <div class="slider-ctrl">
+                      <div class="slider-track-fill" id="fill-s8" style="width: 20%;"></div>
+                      <input type="range" min="0" max="100" value="20" id="s8" oninput="updateSlider('s8')">
+                    </div>
+                    <div class="slider-val" id="val-s8">20</div>
+                  </div>
+
+                </div>
+              </section>
+
+            </div>
+
+            <!-- Right Column -->
+            <div class="right-col">
+              
+              <!-- Radar Summary -->
+              <section class="card">
+                <div class="card-header">
+                  <div class="card-title"><span class="num">03</span> <span class="card-title-text">当前生成方向摘要</span></div>
+                </div>
+                
+                <!-- Mock SVG Radar Chart -->
+                <div class="radar-container">
+                  <svg width="240" height="240" viewBox="0 0 240 240">
+                    <!-- Base hexagons -->
+                    <polygon points="120,20 206.6,70 206.6,170 120,220 33.4,170 33.4,70" fill="none" stroke="#e5e6eb" stroke-width="1"/>
+                    <polygon points="120,40 189.2,80 189.2,160 120,200 50.8,160 50.8,80" fill="none" stroke="#e5e6eb" stroke-width="1"/>
+                    <polygon points="120,60 171.9,90 171.9,150 120,180 68.1,150 68.1,90" fill="none" stroke="#e5e6eb" stroke-width="1"/>
+                    <polygon points="120,80 154.6,100 154.6,140 120,160 85.4,140 85.4,100" fill="none" stroke="#e5e6eb" stroke-width="1"/>
+                    <polygon points="120,100 137.3,110 137.3,130 120,140 102.7,130 102.7,110" fill="none" stroke="#e5e6eb" stroke-width="1"/>
+
+                    <!-- Axis lines -->
+                    <line x1="120" y1="120" x2="120" y2="20" stroke="#e5e6eb" stroke-width="1"/>
+                    <line x1="120" y1="120" x2="206.6" y2="70" stroke="#e5e6eb" stroke-width="1"/>
+                    <line x1="120" y1="120" x2="206.6" y2="170" stroke="#e5e6eb" stroke-width="1"/>
+                    <line x1="120" y1="120" x2="120" y2="220" stroke="#e5e6eb" stroke-width="1"/>
+                    <line x1="120" y1="120" x2="33.4" y2="170" stroke="#e5e6eb" stroke-width="1"/>
+                    <line x1="120" y1="120" x2="33.4" y2="70" stroke="#e5e6eb" stroke-width="1"/>
+
+                    <!-- Data Polygon (Blue) -->
+                    <polygon id="radarPolygon" points="120,50 190,75 195,160 120,195 50,150 60,85" fill="rgba(22, 93, 255, 0.15)" stroke="#165dff" stroke-width="2"/>
+                    
+                    <!-- Data Points -->
+                    <circle cx="120" cy="50" r="4" fill="#165dff" />
+                    <circle cx="190" cy="75" r="4" fill="#165dff" />
+                    <circle cx="195" cy="160" r="4" fill="#165dff" />
+                    <circle cx="120" cy="195" r="4" fill="#165dff" />
+                    <circle cx="50" cy="150" r="4" fill="#165dff" />
+                    <circle cx="60" cy="85" r="4" fill="#165dff" />
+                  </svg>
+                  
+                  <!-- Labels absolute positioned around svg -->
+                  <div style="position: absolute; top: -15px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--text-regular);">词汇讲解</div>
+                  <div style="position: absolute; top: 30px; right: -5px; font-size: 11px; color: var(--text-regular);">语法解析</div>
+                  <div style="position: absolute; bottom: 50px; right: -5px; font-size: 11px; color: var(--text-regular);">场景应用</div>
+                  <div style="position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--text-regular);">口语互动</div>
+                  <div style="position: absolute; bottom: 50px; left: -5px; font-size: 11px; color: var(--text-regular);">商务写作</div>
+                  <div style="position: absolute; top: 30px; left: -5px; font-size: 11px; color: var(--text-regular);">跨文化视角</div>
+                </div>
+
+                <div class="ai-predict">
+                  <div class="ai-predict-title">
+                    <span class="tag">AI 预测</span> 本节课将偏向：场景应用 + 口语互动
+                  </div>
+                  <div class="ai-predict-text">
+                    在生成方案时，将更强调真实情境任务、谈判活动与互动表达训练。
+                  </div>
+                </div>
+              </section>
+
+              <!-- Tips Card -->
+              <section class="card">
+                <div class="card-header" style="margin-bottom: 16px;">
+                  <div class="card-title"><span class="num">04</span> <span class="card-title-text">推荐提示</span> <span style="font-size: 13px; color: var(--text-muted); font-weight: normal;">(如何更好地生成高质量方案)</span></div>
+                </div>
+                
+                <div class="tips-list">
+                  <div class="tip-item">
+                    <div class="tip-icon"><i class="ri-focus-3-line"></i></div>
+                    <div class="tip-content">
+                      <h4>目标具体化</h4>
+                      <p>目标越具体，生成的活动与任务越贴合课堂需求。</p>
+                    </div>
+                  </div>
+                  <div class="tip-item">
+                    <div class="tip-icon"><i class="ri-equalizer-line"></i></div>
+                    <div class="tip-content">
+                      <h4>权重差异明显</h4>
+                      <p>建议保留 2-3 个高权重方向，形成清晰教学重点。</p>
+                    </div>
+                  </div>
+                  <div class="tip-item">
+                    <div class="tip-icon blue"><i class="ri-user-smile-line"></i></div>
+                    <div class="tip-content">
+                      <h4>结合学情调整</h4>
+                      <p>可根据班级实际水平，适当强化薄弱维度的权重。</p>
+                    </div>
+                  </div>
+                  <div class="tip-item">
+                    <div class="tip-icon blue"><i class="ri-edit-2-line"></i></div>
+                    <div class="tip-content">
+                      <h4>方案可灵活修改</h4>
+                      <p>生成后仍可在工作流编排页自由调整模块与资源。</p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Fixed Bottom Bar -->
+        <div class="bottom-bar">
+          <div class="bb-left">
+            <i class="ri-save-line"></i> 保存为草稿
+          </div>
+          <button class="btn-primary-large" onclick="window.location.href='Plan Generator.html'">
+            生成方案 (下一步) <i class="ri-arrow-right-line"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script>
+      // Textarea Word Count & Add Tag Logic
+      const objInput = document.getElementById('objInput');
+      const wordCount = document.getElementById('wordCount');
+
+      objInput.addEventListener('input', () => {
+        updateWordCount();
+      });
+
+      function updateWordCount() {
+        const len = objInput.value.length;
+        wordCount.textContent = `${len} / 500`;
+      }
+
+      function addTag(text) {
+        // Append text to textarea
+        const currentText = objInput.value;
+        if (currentText.length > 0 && !currentText.endsWith('\n')) {
+          objInput.value += '；\n' + text;
+        } else {
+          objInput.value += text;
+        }
+        updateWordCount();
+        
+        // Simple animation to highlight the textarea
+        objInput.style.borderColor = '#165dff';
+        setTimeout(() => {
+          objInput.style.borderColor = '#e5e6eb';
+        }, 500);
+      }
+
+      // Slider Logic
+      const defaultValues = {
+        's1': 70, 's2': 40, 's3': 85, 's4': 80, 
+        's5': 55, 's6': 45, 's7': 35, 's8': 20
+      };
+
+      function updateSlider(id) {
+        const slider = document.getElementById(id);
+        const fill = document.getElementById('fill-' + id);
+        const valDisplay = document.getElementById('val-' + id);
+        
+        const val = slider.value;
+        fill.style.width = val + '%';
+        valDisplay.textContent = val;
+        
+        // Pseudo-animate radar chart when sliders move
+        wobbleRadar();
+      }
+
+      function resetSliders() {
+        for (const [id, val] of Object.entries(defaultValues)) {
+          const slider = document.getElementById(id);
+          slider.value = val;
+          updateSlider(id);
+        }
+      }
+
+      function wobbleRadar() {
+        const poly = document.getElementById('radarPolygon');
+        
+        // Generating random points for 6 directions of the hexagon
+        const center = [120, 120];
+        const angles = [0, 60, 120, 180, 240, 300].map(a => a * Math.PI / 180);
+        
+        const pts = angles.map(angle => {
+          // Base distance from center
+          const dist = 30 + Math.random() * 70;
+          return [
+            center[0] + Math.sin(angle) * dist,
+            center[1] - Math.cos(angle) * dist
+          ];
+        });
+        
+        const ptsStr = pts.map(p => p[0]+','+p[1]).join(' ');
+        poly.setAttribute('points', ptsStr);
+        
+        // Also update circles to match new points
+        const circles = document.querySelectorAll('circle');
+        pts.forEach((p, i) => {
+          if(circles[i]) {
+            circles[i].setAttribute('cx', p[0]);
+            circles[i].setAttribute('cy', p[1]);
+          }
+        });
+      }
+
+      // Initial Call
+      updateWordCount();
+    </script>
+  </body>
+</html>

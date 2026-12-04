@@ -1,0 +1,6 @@
+# Preserve accepted baseline bytes and SHA-256 values on all platforms.
+* -text whitespace=cr-at-eol
+
+# A preserved CRLF uses CR as a line ending, not trailing whitespace.
+# Backup Shell scripts stay LF; verify the absence of a BOM separately.
+/ops/**/*.sh text eol=lf

@@ -1,0 +1,8 @@
+# 通用忽略规则由项目根 .gitignore 统一维护。
+# 保留旧 Annotate 的本地运行数据与上传目录保护。
+instance/
+uploads/
+
+# 现存安装与测试说明属于原始资料，不使用 test.* 批量忽略。
+!/test.txt
+!/test.txtpip

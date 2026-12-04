@@ -1,0 +1,4439 @@
+openapi: 3.1.0
+info:
+  title: 知行外语 API v1 需求衔接过渡契约
+  version: 1.7.0-transition
+  description: 2026-12-03 需求v1.2及v6重构版正式架构同步；Cookie会话与CSRF方向已确认，具体Cookie名称、载荷及认证schema在各模块开发前冻结。根security、BearerAuth及Session旧结构仅为历史候选，不是新项目认证合同；本文件仍不完整、未就绪且未验证。承接2026-11-24 v3.5需求；开放邮箱验证注册与自动重置，教师规范录音，首期站内主动推荐及政治与国际形势专题。承接v3.4管理端素材、基础笔记、双池、CEFR、公共RAG及私人保护；只更新描述和缺口，保留旧路径及业务schema结构，合同未冻结、实现及真实服务未验证。
+servers:
+- url: /api/v1
+  description: 统一业务接口根路径
+# 历史候选：保留旧 security 便于消费者兼容复审，不作为新项目认证合同。
+# 当前认证决定见 x-authentication-decision；未填写尚未冻结的 Cookie 名称或 schema。
+security:
+- BearerAuth: []
+tags:
+- name: Identity
+- name: Assessment
+- name: Content
+- name: Review
+- name: Jobs
+- name: Language
+- name: Learning
+- name: Recommendations
+paths:
+  /auth/register:
+    post:
+      operationId: registerStudent
+      summary: 注册学生账号
+      tags:
+      - Identity
+      description: 任意邮箱可申请注册，验证邮箱归属后启用学生账号，不接受客户端自授教师、编辑或审核权限。第三方邮件API自动发送验证与重置；旧请求保留候选，验证、重置接口与状态尚待冻结。
+      responses:
+        '201':
+          description: 注册学生账号成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-01
+      x-review-note: 开放注册邮箱验证、自动重置、会话及最小课程授权接口需补全；旧字段不是全部规则。
+      x-requirement-ids:
+      - FR-4.1-04
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RegisterRequest'
+  /auth/sessions:
+    post:
+      operationId: createSession
+      summary: 登录并建立会话
+      tags:
+      - Identity
+      description: 登录并建立会话
+      responses:
+        '201':
+          description: 登录并建立会话成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Session'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-01
+      x-review-note: 开放注册邮箱验证、自动重置、会话及最小课程授权接口需补全；旧字段不是全部规则。
+      x-requirement-ids:
+      - FR-4.1-04
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+  /auth/sessions/current:
+    delete:
+      operationId: revokeSession
+      summary: 撤销当前会话
+      tags:
+      - Identity
+      description: 撤销当前会话
+      responses:
+        '204':
+          description: 撤销当前会话成功
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-01
+      x-review-note: 开放注册邮箱验证、自动重置、会话及最小课程授权接口需补全；旧字段不是全部规则。
+      x-requirement-ids:
+      - FR-4.1-04
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+  /assessment-definitions/current:
+    get:
+      operationId: getCurrentAssessmentDefinition
+      summary: 读取当前初测摘要
+      tags:
+      - Assessment
+      description: 只返回已审核摘要，无答案及评分边界；无可用定义返回503。
+      responses:
+        '200':
+          description: 读取当前初测摘要成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentDefinitionSummary'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-06
+  /assessment-definitions:
+    post:
+      operationId: createAssessmentDefinition
+      summary: 创建题库新版本
+      tags:
+      - Assessment
+      description: 生成draft。校验题号/选项、正分值及评分闭区间完整覆盖0至总分；发布后修订另建ID。
+      responses:
+        '201':
+          description: 创建题库新版本成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentDefinitionAdmin'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-06
+      - FR-4.5-06
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      x-roles:
+      - content_editor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssessmentDefinitionRequest'
+  /assessment-definitions/{definition_id}:
+    get:
+      operationId: getAssessmentDefinitionForReview
+      summary: 读取完整题库审核内容
+      tags:
+      - Assessment
+      description: 学生不可读取；编辑只读本人/分配题库，审核员按审核职责访问。
+      responses:
+        '200':
+          description: 读取完整题库审核内容成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentDefinitionAdmin'
+          headers:
+            ETag:
+              schema:
+                type: string
+              description: 资源当前审核/元数据版本。
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-06
+      - FR-4.1-04
+      parameters:
+      - name: definition_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      x-roles:
+      - content_editor
+      - content_reviewer
+  /assessment-definitions/{definition_id}/review-decisions:
+    post:
+      operationId: reviewAssessmentDefinition
+      summary: 审核题库版本
+      tags:
+      - Assessment
+      description: 批准后published并事务性切换唯一当前定义，旧定义不自动撤回；人工核对评分、题目及覆盖范围。
+      responses:
+        '200':
+          description: 审核题库版本成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentDefinitionAdmin'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '412':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-06
+      - FR-4.5-06
+      parameters:
+      - name: definition_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      x-roles:
+      - content_reviewer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+  /assessment-definitions/{definition_id}/withdrawal:
+    post:
+      operationId: withdrawAssessmentDefinition
+      summary: 撤回题库版本
+      tags:
+      - Assessment
+      description: 停止新测试，旧未提交测试拒绝提交，既有结果标需重测；不自动回退到另一版本。
+      responses:
+        '200':
+          description: 撤回题库版本成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentDefinitionAdmin'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '412':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-06
+      - FR-4.4-07
+      parameters:
+      - name: definition_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      x-roles:
+      - content_reviewer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WithdrawalRequest'
+  /me/assessments:
+    post:
+      operationId: createMyAssessment
+      summary: 创建本人初测
+      tags:
+      - Assessment
+      description: 只能使用当前已发布定义；冻结题目/评分版本，响应不含答案。
+      responses:
+        '201':
+          description: 创建本人初测成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentAttempt'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-06
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssessmentAttemptRequest'
+  /me/assessments/{attempt_id}:
+    get:
+      operationId: getMyAssessment
+      summary: 读取本人测试
+      tags:
+      - Assessment
+      description: 仅本人；不返回答案和评分区间。
+      responses:
+        '200':
+          description: 读取本人测试成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentAttempt'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-06
+      - FR-4.1-04
+      parameters:
+      - name: attempt_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+  /me/assessments/{attempt_id}/submissions:
+    post:
+      operationId: submitMyAssessment
+      summary: 提交初测并服务端评分
+      tags:
+      - Assessment
+      description: 完整作答、题号/选项属于本次发题；同attempt只产生一份结果。相同答案重复请求返回原结果，不同答案冲突。结果和等级事务更新，旧测试晚提交不覆盖新测试等级；题库撤回返回409。
+      responses:
+        '201':
+          description: 提交初测并服务端评分成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentResult'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-06
+      - FR-4.4-07
+      parameters:
+      - name: attempt_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssessmentSubmissionRequest'
+  /me/assessments/{attempt_id}/result:
+    get:
+      operationId: getMyAssessmentResult
+      summary: 读取本人初测结果
+      tags:
+      - Assessment
+      description: 未提交返回409，仅本人可读；题库撤回时requires_reassessment=true。
+      responses:
+        '200':
+          description: 读取本人初测结果成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AssessmentResult'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-07
+      parameters:
+      - name: attempt_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+  /me/learning-level:
+    get:
+      operationId: getMyLearningLevel
+      summary: 读取本人当前学习等级
+      tags:
+      - Assessment
+      description: 未初测level为空且valid=false；题库撤回后valid=false，不伪造有效评级。
+      responses:
+        '200':
+          description: 读取本人当前学习等级成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LearningLevel'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: optional-assessment-disabled
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: P1自测候选，默认不开放；题库、评分、语种覆盖及旧等级表示另行冻结，不阻断P0。
+      x-enabled-by-default: false
+      x-requirement-ids:
+      - FR-4.4-07
+  /me/preferences:
+    get:
+      operationId: getMyPreferences
+      summary: 读取本人兴趣偏好
+      tags:
+      - Learning
+      description: 读取本人兴趣偏好
+      responses:
+        '200':
+          description: 读取本人兴趣偏好成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preferences'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: 旧请求仅含主题；手选CEFR六级及集合／相邻区间、语种、地区、用途及持久化方式待冻结。
+      x-requirement-ids:
+      - FR-4.4-04
+    put:
+      operationId: putMyPreferences
+      summary: 设置本人兴趣偏好
+      tags:
+      - Learning
+      description: 只设置主题，不能通过偏好改写评级结果。
+      responses:
+        '200':
+          description: 设置本人兴趣偏好成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Preferences'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      x-review-note: 旧请求仅含主题；手选CEFR六级及集合／相邻区间、语种、地区、用途及持久化方式待冻结。
+      x-requirement-ids:
+      - FR-4.4-04
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Preferences'
+  /materials:
+    get:
+      operationId: listMaterials
+      summary: 按等级和主题浏览语料
+      tags:
+      - Content
+      description: P0按语种和当前授权发现已审核内容，等级与兴趣可跳过；未初测可浏览和推荐。现有字段不能完整表达v3.5探索、三类内容、难度与未读排序，旧level待契约复审。
+      responses:
+        '200':
+          description: 按等级和主题浏览语料成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialPage'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      - ER-03
+      x-review-note: P0支持可选CEFR及兴趣、按语种探索和难度层级内未读优先；现有level及推荐结果仍为旧表示，须完成字段与编码冻结后实现。
+      x-requirement-ids:
+      - FR-4.4-08
+      - FR-4.1-04
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      - name: level
+        in: query
+        deprecated: true
+        description: 历史参考等级参数；不可当作已确认CEFR六级及集合／相邻区间，新参数与编码待冻结。
+        x-contract-status: needs-review
+        schema:
+          $ref: '#/components/schemas/LearningLevelCode'
+      - name: topic
+        in: query
+        schema:
+          $ref: '#/components/schemas/TopicCode'
+      - name: q
+        in: query
+        schema:
+          type: string
+          maxLength: 200
+  /recommendations:
+    get:
+      operationId: getRecommendations
+      summary: 获取分级推荐
+      tags:
+      - Recommendations
+      description: P0站内主动推荐先核授权、审核、语种及用途；可跳过等级和兴趣探索。选等级后按单级、多级、区间端点分层，层内未读优先；探索直接未读优先。空匹配不造数据，不要求初测。旧level和RecommendationItem不能表达完整新合同，须先冻结。
+      responses:
+        '200':
+          description: 获取分级推荐成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecommendationPage'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-04
+      - ER-03
+      x-review-note: P0支持可选CEFR及兴趣、按语种探索和难度层级内未读优先；现有level及推荐结果仍为旧表示，须完成字段与编码冻结后实现。
+      x-requirement-ids:
+      - FR-4.4-04
+      - FR-4.4-07
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      - name: level
+        in: query
+        deprecated: true
+        description: 历史参考等级参数；不可当作已确认CEFR六级及集合／相邻区间，新参数与编码待冻结。
+        x-contract-status: needs-review
+        schema:
+          $ref: '#/components/schemas/LearningLevelCode'
+      - name: topic
+        in: query
+        schema:
+          $ref: '#/components/schemas/TopicCode'
+      - name: q
+        in: query
+        schema:
+          type: string
+          maxLength: 200
+  /materials/{material_id}/versions:
+    post:
+      operationId: createMaterialVersion
+      summary: 创建材料修订版本
+      tags:
+      - Content
+      description: 校验base_version_id归属及编辑授权；新建draft和结构快照，不覆盖原文或审核状态。
+      responses:
+        '201':
+          description: 创建材料修订版本成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialVersion'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-03
+      - ER-12
+      x-review-note: 学习单元、内容性质、地区用途、CEFR六级及集合／相邻区间与撤回优先规则待补齐；保留旧材料schema。
+      x-requirement-ids:
+      - FR-4.2-04
+      - FR-4.5-06
+      parameters:
+      - name: material_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      x-roles:
+      - content_editor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MaterialDraftRequest'
+  /materials/{material_id}/versions/{version_id}:
+    get:
+      operationId: getMaterialVersion
+      summary: 读取材料版本和结构
+      tags:
+      - Content
+      description: 学生只读未撤回的已发布可访问版本；编辑/审核人员按职责访问草稿，任何访问均检查对象归属。
+      responses:
+        '200':
+          description: 读取材料版本和结构成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialVersion'
+          headers:
+            ETag:
+              schema:
+                type: string
+              description: 资源当前审核/元数据版本。
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-03
+      - ER-12
+      x-review-note: 学习单元、内容性质、地区用途、CEFR六级及集合／相邻区间与撤回优先规则待补齐；保留旧材料schema。
+      x-requirement-ids:
+      - FR-4.2-03
+      - FR-4.1-04
+      parameters:
+      - name: material_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - name: version_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+  /materials/{material_id}/versions/{version_id}/review-requests:
+    post:
+      operationId: submitMaterialForReview
+      summary: 提交材料审核
+      tags:
+      - Review
+      description: 本人或分配材料draft/returned提交为pending_review；检查来源、正文、结构及必要元数据。
+      responses:
+        '200':
+          description: 提交材料审核成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialVersion'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '412':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-03
+      - ER-12
+      x-review-note: 学习单元、内容性质、地区用途、CEFR六级及集合／相邻区间与撤回优先规则待补齐；保留旧材料schema。
+      x-requirement-ids:
+      - FR-4.5-06
+      parameters:
+      - name: material_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - name: version_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      x-roles:
+      - content_editor
+  /materials/{material_id}/versions/{version_id}/review-decisions:
+    post:
+      operationId: reviewMaterialVersion
+      summary: 审核并发布或退回材料
+      tags:
+      - Review
+      description: 仅pending_review可决定；批准需非空等级和文化说明、有效原文定位、来源使用依据及人工审核记录。新发布版本成为当前版本。
+      responses:
+        '200':
+          description: 审核并发布或退回材料成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialVersion'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '412':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-03
+      - ER-12
+      x-review-note: 学习单元、内容性质、地区用途、CEFR六级及集合／相邻区间与撤回优先规则待补齐；保留旧材料schema。
+      x-requirement-ids:
+      - FR-4.2-04
+      - FR-4.5-06
+      parameters:
+      - name: material_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - name: version_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      x-roles:
+      - content_reviewer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+  /materials/{material_id}/versions/{version_id}/withdrawal:
+    post:
+      operationId: withdrawMaterialVersion
+      summary: 撤回材料版本
+      tags:
+      - Review
+      description: 停止分发并清理列表、推荐、解释及收藏摘录缓存；不自动把历史版本重新置为当前。
+      responses:
+        '200':
+          description: 撤回材料版本成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaterialVersion'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '412':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-03
+      - ER-12
+      x-review-note: 学习单元、内容性质、地区用途、CEFR六级及集合／相邻区间与撤回优先规则待补齐；保留旧材料schema。
+      x-requirement-ids:
+      - FR-4.2-04
+      - FR-4.7-02
+      parameters:
+      - name: material_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - name: version_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      x-roles:
+      - content_reviewer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WithdrawalRequest'
+  /content-review-queue:
+    get:
+      operationId: listContentReviewQueue
+      summary: 读取材料待审队列
+      tags:
+      - Review
+      description: 仅pending_review；只返回履职需要的待审材料，不包含学生私人记录。
+      responses:
+        '200':
+          description: 读取材料待审队列成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContentReviewPage'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-03
+      - ER-12
+      x-review-note: 学习单元、内容性质、地区用途、CEFR六级及集合／相邻区间与撤回优先规则待补齐；保留旧材料schema。
+      x-requirement-ids:
+      - FR-4.5-06
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      x-roles:
+      - content_reviewer
+  /material-import-jobs:
+    post:
+      operationId: createMaterialImportJob
+      summary: 登记文本或网页导入任务
+      tags:
+      - Jobs
+      description: 管理端素材导入与受控网页采集候选；仅具备内容导入权限的管理端操作者可用，学生及无权管理账号拒绝，导入不授予审核发布或私人记录读取权。必要业务记录、Job、幂等登记与Outbox同事务提交后返回202。Celery+Redis传递任务，失败可恢复且结果去重；导入产物进入源池及预处理审核而非直接公开。文字/TXT/MD及白名单网页的接收、原件与双池合同待冻结，管理端PDF P1、OCR P2不由旧接口自动开放。
+      responses:
+        '202':
+          description: 业务登记、任务和请求幂等记录已提交，任务持久化受理；返回原job_id和初始queued，不代表执行成功。
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobAccepted'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-02
+      - ER-11
+      x-review-note: ER-02为管理端素材导入与受控网页采集；原content_editor角色候选保留，普通管理身份不自动获得导入或审核发布权限。学生私人材料导入及阅读加工已取消而非后移P1；旧请求未完整覆盖TXT/MD、源池、原件及审核链路，管理端PDF P1、OCR P2。
+      x-requirement-ids:
+      - FR-4.2-01
+      - FR-4.2-05
+      - FR-4.2-06
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      x-roles:
+      - content_editor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ImportRequest'
+  /jobs/{job_id}:
+    get:
+      operationId: getJob
+      summary: 查询本人或授权后台任务
+      tags:
+      - Jobs
+      description: 检查任务主体和明确授权；queued表示已持久化受理并等待领取或退避重试，processing表示有效租约内正在执行，succeeded表示结果和成功状态已持久化，failed表示不可恢复错误或重试耗尽。失败保留错误及原job，不伪装成功；恢复由授权运维操作并审计。
+      responses:
+        '200':
+          description: 查询本人或授权后台任务成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Job'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-11
+      - ER-12
+      x-review-note: 复用任务查询候选；Celery+Redis+Outbox、费用预留与结果不明处理需完成实现和验收。
+      x-requirement-ids:
+      - FR-4.2-05
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+  /jobs/{job_id}/result:
+    get:
+      operationId: getJobResult
+      summary: 读取已完成任务结果
+      tags:
+      - Jobs
+      description: 仅succeeded可读，未完成或失败返回409；每次读取均检查当前主体及原对象访问权限，撤回或失权后不泄露结果。
+      responses:
+        '200':
+          description: 读取已完成任务结果成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobResult'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-11
+      - ER-12
+      x-review-note: 复用任务查询候选；Celery+Redis+Outbox、费用预留与结果不明处理需完成实现和验收。
+      x-requirement-ids:
+      - FR-4.2-05
+      - FR-4.1-04
+      parameters:
+      - name: job_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+  /language-lookups:
+    post:
+      operationId: lookupLanguage
+      summary: 查询原文词汇
+      tags:
+      - Language
+      description: 原文由服务端读取；版本、token、语言与授权须一致，不接受客户端拼造上下文。
+      responses:
+        '200':
+          description: 查询原文词汇成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LanguageLookup'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-05
+      x-review-note: 双语工具、审核解释和原文位置分别验证；示范朗读契约待补齐。
+      x-requirement-ids:
+      - FR-4.3-01
+      - FR-4.3-02
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LanguageLookupRequest'
+  /context-explanations:
+    post:
+      operationId: createContextExplanation
+      summary: 生成词汇或文化解释草稿
+      tags:
+      - Language
+      description: 仅材料相关辅助阅读；不提供开放式语伴。只用授权证据，校验后作为private AI草稿，未经审核不公开。
+      responses:
+        '202':
+          description: 生成词汇或文化解释草稿成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JobAccepted'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-05
+      - ER-09
+      - ER-11
+      x-review-note: P0当前材料私人提问仅有部分候选，不做独立聊天或人工派单；P1课程提问、固定预览分享与任课教师答复另设计，外部AI选择独立。
+      x-requirement-ids:
+      - FR-4.3-03
+      - FR-4.1-03
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ContextExplanationRequest'
+  /context-explanations/{explanation_id}:
+    get:
+      operationId: getContextExplanation
+      summary: 读取授权解释
+      tags:
+      - Language
+      description: 私人解释仅本人；审核人员仅按授权查看修订待审稿，不能通过报告读取原私人会话。公共项只返回approved且来源未撤回的版本。
+      responses:
+        '200':
+          description: 读取授权解释成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContextExplanation'
+          headers:
+            ETag:
+              schema:
+                type: string
+              description: 资源当前审核/元数据版本。
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-05
+      - ER-09
+      - ER-11
+      x-review-note: P0当前材料私人提问仅有部分候选，不做独立聊天或人工派单；P1课程提问、固定预览分享与任课教师答复另设计，外部AI选择独立。
+      x-requirement-ids:
+      - FR-4.3-04
+      - FR-4.1-04
+      parameters:
+      - name: explanation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+  /context-explanations/{explanation_id}/review-decisions:
+    post:
+      operationId: reviewContextCorrection
+      summary: 审核公共解释修订
+      tags:
+      - Review
+      description: 只审核pending_review修订草稿；来源可公共使用且证据有效才批准为公共新解释。原学生私人解释不公开、不覆盖。
+      responses:
+        '200':
+          description: 审核公共解释修订成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContextExplanation'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '412':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-05
+      - ER-03
+      x-review-note: P0公共解释修订人工审核仍由ER-03和ER-05覆盖；课程答复和共享为P1，不能因ER-10后移取消公共纠错审核。
+      x-requirement-ids:
+      - FR-4.3-04
+      - FR-4.5-07
+      parameters:
+      - name: explanation_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      - $ref: '#/components/parameters/IfMatch'
+      x-roles:
+      - content_reviewer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReviewRequest'
+  /explanation-reports:
+    post:
+      operationId: createExplanationReport
+      summary: 主动提交问题报告
+      tags:
+      - Review
+      description: 旧匿名报告提交候选，仅供复审；普通课程提问须固定预览、明示本次匿名选择及实际身份展示，核对服务端成员归属和当前授权，匿名时后端不返回身份映射。具体课程合同待U08冻结，本候选未覆盖新身份表示。
+      responses:
+        '201':
+          description: 主动提交问题报告成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportReceipt'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: p1-course-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-10
+      - ER-09
+      x-review-note: P1课程问题报告及处理候选，默认不开放；任课教师直接作答，AI可参考，课程授权、固定预览、最小学生身份、服务端成员归属和本人更新待U08设计，不作为P0项目教师答疑链条。
+      x-requirement-ids:
+      - FR-4.3-04
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExplanationReportRequest'
+    get:
+      operationId: listMaskedReports
+      summary: 读取旧匿名报告队列（待重设）
+      tags:
+      - Review
+      description: 旧匿名报告列表候选，仅供复审；保留旧无身份结构和pending_redaction状态供追溯，不能作为v3.4课程问题响应。新课程须当前成员及任课教师授权、服务端主体归属、默认实名与可选匿名的字段投影及专权审计，具体名称与字段待U08冻结。
+      responses:
+        '200':
+          description: 读取旧匿名候选报告队列成功；新课程身份响应待冻结
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MaskedReportPage'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: p1-course-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-10
+      - ER-09
+      x-review-note: P1课程问题报告及处理候选，默认不开放；任课教师直接作答，AI可参考，课程授权、固定预览、最小学生身份、服务端成员归属和本人更新待U08设计，不作为P0项目教师答疑链条。
+      x-requirement-ids:
+      - FR-4.5-07
+      - FR-4.7-01
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+      x-roles:
+      - content_editor
+      - content_reviewer
+  /me/explanation-reports:
+    get:
+      operationId: listMyExplanationReports
+      summary: 读取本人问题处理结果
+      tags:
+      - Review
+      description: 只返回本人的报告状态及处理说明。correction_explanation_id只有修订已批准且本人仍可访问时才返回，否则为空。
+      responses:
+        '200':
+          description: 读取本人问题处理结果成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MyReportPage'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: p1-course-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-10
+      - ER-09
+      x-review-note: P1课程问题报告及处理候选，默认不开放；任课教师直接作答，AI可参考，课程授权、固定预览、最小学生身份、服务端成员归属和本人更新待U08设计，不作为P0项目教师答疑链条。
+      x-requirement-ids:
+      - FR-4.3-04
+      - FR-4.5-07
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+  /explanation-reports/{report_id}/corrections:
+    post:
+      operationId: createReportCorrection
+      summary: 从问题报告创建修订草稿
+      tags:
+      - Review
+      description: 绑定报告允许的材料与位置，生成private pending_review修订；public_correction_allowed=false返回409 PRIVATE_SOURCE_NOT_SHAREABLE。
+      responses:
+        '201':
+          description: 从问题报告创建修订草稿成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ContextExplanation'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: p1-course-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-10
+      - ER-09
+      x-review-note: P1课程问题报告及处理候选，默认不开放；任课教师直接作答，AI可参考，课程授权、固定预览、最小学生身份、服务端成员归属和本人更新待U08设计，不作为P0项目教师答疑链条。
+      x-requirement-ids:
+      - FR-4.5-07
+      parameters:
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      x-roles:
+      - content_editor
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CorrectionRequest'
+  /explanation-reports/{report_id}/resolution:
+    post:
+      operationId: resolveReport
+      summary: 记录问题处理结果
+      tags:
+      - Review
+      description: resolved/dismissed不等于公共修订审核通过；处理说明仅向报告本人及授权处理人员展示。
+      responses:
+        '200':
+          description: 记录问题处理结果成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportReceipt'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: p1-course-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-10
+      - ER-09
+      x-review-note: P1课程问题报告及处理候选，默认不开放；任课教师直接作答，AI可参考，课程授权、固定预览、最小学生身份、服务端成员归属和本人更新待U08设计，不作为P0项目教师答疑链条。
+      x-requirement-ids:
+      - FR-4.5-07
+      parameters:
+      - name: report_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+      x-roles:
+      - content_editor
+      - content_reviewer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportResolutionRequest'
+  /me/bookmarks:
+    get:
+      operationId: listMyBookmarks
+      summary: 读取本人收藏
+      tags:
+      - Learning
+      description: 重新校验来源，撤回材料只保留允许的元信息且excerpt为空。
+      responses:
+        '200':
+          description: 读取本人收藏成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BookmarkPage'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-07
+      - ER-12
+      x-review-note: 收藏候选保留；基础文字笔记增查改删、可选材料版本位置关联、重新登录找回、本人隔离、失败保留输入及撤回后原创/引文分别处理需最小合同；笔记粘贴不启动材料加工、AI或公共RAG。
+      x-requirement-ids:
+      - FR-4.4-09
+      - FR-4.7-01
+      parameters:
+      - $ref: '#/components/parameters/Limit'
+      - $ref: '#/components/parameters/Cursor'
+    post:
+      operationId: createMyBookmark
+      summary: 收藏材料或表达
+      tags:
+      - Learning
+      description: 当前用户、材料版本与token唯一；重复返回原收藏。摘录由服务端原文生成，用户不能上传伪造位置。
+      responses:
+        '201':
+          description: 收藏材料或表达成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Bookmark'
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-07
+      - ER-12
+      x-review-note: 收藏候选保留；基础文字笔记增查改删、可选材料版本位置关联、重新登录找回、本人隔离、失败保留输入及撤回后原创/引文分别处理需最小合同；笔记粘贴不启动材料加工、AI或公共RAG。
+      x-requirement-ids:
+      - FR-4.4-09
+      parameters:
+      - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BookmarkRequest'
+  /me/bookmarks/{bookmark_id}:
+    delete:
+      operationId: deleteMyBookmark
+      summary: 取消本人收藏
+      tags:
+      - Learning
+      description: 校验归属；同一合法删除重试无重复副作用。
+      responses:
+        '204':
+          description: 取消本人收藏成功
+        '400':
+          $ref: '#/components/responses/Problem'
+        '401':
+          $ref: '#/components/responses/Problem'
+        '403':
+          $ref: '#/components/responses/Problem'
+        '404':
+          $ref: '#/components/responses/Problem'
+        '409':
+          $ref: '#/components/responses/Problem'
+        '413':
+          $ref: '#/components/responses/Problem'
+        '422':
+          $ref: '#/components/responses/Problem'
+        '429':
+          $ref: '#/components/responses/Problem'
+        '500':
+          $ref: '#/components/responses/Problem'
+        '503':
+          $ref: '#/components/responses/Problem'
+      x-stage: P0
+      x-contract-status: needs-review
+      x-contract-coverage: partial
+      x-implementation-status: not-verified
+      x-scope: confirmed-p0-contract-candidate
+      x-deprecation: legacy-wire-representation-retained-for-review
+      x-engineering-requirement-ids:
+      - ER-07
+      - ER-12
+      x-review-note: 收藏候选保留；基础文字笔记增查改删、可选材料版本位置关联、重新登录找回、本人隔离、失败保留输入及撤回后原创/引文分别处理需最小合同；笔记粘贴不启动材料加工、AI或公共RAG。
+      x-requirement-ids:
+      - FR-4.4-09
+      - FR-4.1-04
+      parameters:
+      - name: bookmark_id
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 200
+      - $ref: '#/components/parameters/IdempotencyKey'
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: 历史认证候选；新项目采用同源Cookie会话与CSRF。本定义仅供旧消费者兼容复审，具体新合同在模块开发前冻结。
+      x-status: historical-candidate
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 8
+        maxLength: 200
+      description: 同一业务重试复用，换负载返回409。
+    IfMatch:
+      name: If-Match
+      in: header
+      required: true
+      schema:
+        type: string
+        minLength: 1
+      description: 使用目标资源GET返回的ETag；If-Match条件不成立返回412，业务幂等负载冲突仍返回409。
+    Limit:
+      name: limit
+      in: query
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    Cursor:
+      name: cursor
+      in: query
+      schema:
+        type: string
+  responses:
+    Problem:
+      description: 统一业务错误，包含可追踪request_id，不泄露私人信息。
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Problem'
+  schemas:
+    LearningLevelCode:
+      type: string
+      enum:
+      - pre_a1
+      - a1
+      - a2
+      - b1
+      - b2
+      - c1
+      - c2
+      description: 历史内部参考等级表示，保留用于P1自测契约复审；不得直接改名为入门、初级、中级、进阶。v3.4需表达CEFR等级集合及相邻区间，旧参考等级不得自动重解释，线级编码及兼容方式待冻结。
+      deprecated: true
+      x-contract-status: legacy-needs-review
+    TopicCode:
+      type: string
+      enum:
+      - sports
+      - culture
+      - food
+      - travel
+      - history
+      - business
+      - current_affairs
+    LanguageCode:
+      type: string
+      enum:
+      - es
+      - fr
+      description: 已确认双语需求范围；各语种能力和内容需分别审核验收，P1自测的实际语种覆盖另行冻结。
+    Problem:
+      type: object
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        request_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        details:
+          type: object
+          additionalProperties: true
+      required:
+      - code
+      - message
+      - request_id
+      additionalProperties: false
+    RegisterRequest:
+      x-contract-status: needs-review
+      x-review-note: 旧请求只有邮箱与密码，不能表达v3.5邮箱验证、自动发送和启用状态；完整合同待冻结。
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          minLength: 12
+          maxLength: 128
+      required:
+      - email
+      - password
+      additionalProperties: false
+    LoginRequest:
+      type: object
+      properties:
+        email:
+          type: string
+          format: email
+          maxLength: 254
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+      required:
+      - email
+      - password
+      additionalProperties: false
+    User:
+      x-contract-status: needs-review
+      x-review-note: 旧响应仅表达学生注册角色，不能代表课程教师归属或完整权限模型。
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        role:
+          type: string
+          const: student
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - role
+      - created_at
+      additionalProperties: false
+    Session:
+      description: 历史Bearer会话响应候选，不是新项目Cookie会话合同；具体载荷在账号模块开发前冻结。
+      deprecated: true
+      x-status: historical-candidate
+      type: object
+      properties:
+        access_token:
+          type: string
+          minLength: 1
+        token_type:
+          type: string
+          const: Bearer
+        expires_at:
+          type: string
+          format: date-time
+      required:
+      - access_token
+      - token_type
+      - expires_at
+      additionalProperties: false
+    AuditReview:
+      type: object
+      properties:
+        reviewer_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        reviewed_at:
+          type: string
+          format: date-time
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - reviewer_id
+      - reviewed_at
+      - reason
+      additionalProperties: false
+    ReviewRequest:
+      type: object
+      properties:
+        decision:
+          type: string
+          enum:
+          - approve
+          - return
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - decision
+      - reason
+      additionalProperties: false
+    WithdrawalRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - reason
+      additionalProperties: false
+    SourceInput:
+      type: object
+      properties:
+        source_type:
+          type: string
+          enum:
+          - manual
+          - url
+          - file
+        source_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+        publisher:
+          type: string
+          minLength: 1
+          maxLength: 500
+        author:
+          type:
+          - string
+          - 'null'
+          maxLength: 500
+        published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        collected_at:
+          type: string
+          format: date-time
+        rights_evidence:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        allowed_use:
+          type: array
+          items:
+            type: string
+            enum:
+            - excerpt
+            - full_text
+            - adaptation
+          minItems: 1
+          uniqueItems: true
+      required:
+      - source_type
+      - source_url
+      - publisher
+      - author
+      - published_at
+      - collected_at
+      - rights_evidence
+      - allowed_use
+      additionalProperties: false
+    SourceRecord:
+      type: object
+      properties:
+        source_type:
+          type: string
+          enum:
+          - manual
+          - url
+          - file
+        source_url:
+          type:
+          - string
+          - 'null'
+          format: uri
+        publisher:
+          type: string
+          minLength: 1
+          maxLength: 500
+        author:
+          type:
+          - string
+          - 'null'
+          maxLength: 500
+        published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        collected_at:
+          type: string
+          format: date-time
+        rights_evidence:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        allowed_use:
+          type: array
+          items:
+            type: string
+            enum:
+            - excerpt
+            - full_text
+            - adaptation
+          minItems: 1
+          uniqueItems: true
+        rights_status:
+          type: string
+          enum:
+          - unverified
+          - approved
+          readOnly: true
+      required:
+      - source_type
+      - source_url
+      - publisher
+      - author
+      - published_at
+      - collected_at
+      - rights_evidence
+      - allowed_use
+      - rights_status
+      additionalProperties: false
+    CultureNote:
+      type: object
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        source_notes:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 2000
+          minItems: 1
+      required:
+      - text
+      - source_notes
+      additionalProperties: false
+    Token:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        text:
+          type: string
+          minLength: 1
+        sentence_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        start:
+          type: integer
+          minimum: 0
+        end:
+          type: integer
+          minimum: 1
+      required:
+      - id
+      - text
+      - sentence_id
+      - start
+      - end
+      additionalProperties: false
+    StructureSnapshot:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        offset_unit:
+          type: string
+          const: unicode_code_point
+        normalization:
+          type: string
+          const: NFC
+        tokens:
+          type: array
+          items:
+            $ref: '#/components/schemas/Token'
+      required:
+      - id
+      - offset_unit
+      - normalization
+      - tokens
+      additionalProperties: false
+    MaterialDraftRequest:
+      x-contract-status: needs-review
+      x-review-note: 旧材料草稿候选；level为历史参考等级，content_kind缺少新内容性质完整映射；学习单元字段待冻结。
+      type: object
+      properties:
+        base_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        canonical_text:
+          type: string
+          minLength: 1
+          maxLength: 50000
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicCode'
+          minItems: 1
+          uniqueItems: true
+        level:
+          deprecated: true
+          x-contract-status: legacy-needs-review
+          description: 历史参考等级，非v3.4六级集合／相邻区间；新字段与映射待冻结。
+          type:
+          - string
+          - 'null'
+          enum:
+          - pre_a1
+          - a1
+          - a2
+          - b1
+          - b2
+          - c1
+          - c2
+          - null
+        content_kind:
+          type: string
+          enum:
+          - original
+          - edited
+          - translation
+        culture_notes:
+          type: array
+          items:
+            $ref: '#/components/schemas/CultureNote'
+        source:
+          $ref: '#/components/schemas/SourceInput'
+      required:
+      - base_version_id
+      - title
+      - language
+      - canonical_text
+      - topics
+      - level
+      - content_kind
+      - culture_notes
+      - source
+      additionalProperties: false
+    MaterialVersion:
+      x-contract-status: needs-review
+      x-review-note: 旧材料版本候选；CEFR六级及集合／相邻区间、三种地区维度、用途、学习任务及课程范围未完整表达，不能据此直接实现新学习单元。
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        material_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        version_no:
+          type: integer
+          minimum: 1
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        canonical_text:
+          type: string
+          minLength: 1
+          maxLength: 50000
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicCode'
+          minItems: 1
+          uniqueItems: true
+        level:
+          deprecated: true
+          x-contract-status: legacy-needs-review
+          description: 历史参考等级，非v3.4六级集合／相邻区间；新字段与映射待冻结。
+          type:
+          - string
+          - 'null'
+          enum:
+          - pre_a1
+          - a1
+          - a2
+          - b1
+          - b2
+          - c1
+          - c2
+          - null
+        content_kind:
+          type: string
+          enum:
+          - original
+          - edited
+          - translation
+        culture_notes:
+          type: array
+          items:
+            $ref: '#/components/schemas/CultureNote'
+        source:
+          $ref: '#/components/schemas/SourceRecord'
+        status:
+          type: string
+          enum:
+          - draft
+          - pending_review
+          - published
+          - returned
+          - withdrawn
+        scope:
+          x-contract-status: needs-review
+          description: 旧private/public范围；课程教师可见与共享问答范围待单独冻结，不能以public代替。
+          type: string
+          enum:
+          - private
+          - public
+        structure:
+          $ref: '#/components/schemas/StructureSnapshot'
+        review:
+          oneOf:
+          - $ref: '#/components/schemas/AuditReview'
+          - type: 'null'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - material_id
+      - version_no
+      - title
+      - language
+      - canonical_text
+      - topics
+      - level
+      - content_kind
+      - culture_notes
+      - source
+      - status
+      - scope
+      - structure
+      - review
+      - created_at
+      - updated_at
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            status:
+              const: published
+          required:
+          - status
+        then:
+          properties:
+            level:
+              deprecated: true
+              x-contract-status: legacy-needs-review
+              description: 历史参考等级，非v3.4六级集合／相邻区间；新字段与映射待冻结。
+              $ref: '#/components/schemas/LearningLevelCode'
+            scope:
+              x-contract-status: needs-review
+              description: 旧private/public范围；课程教师可见与共享问答范围待单独冻结，不能以public代替。
+              const: public
+            culture_notes:
+              minItems: 1
+            review:
+              $ref: '#/components/schemas/AuditReview'
+            source:
+              properties:
+                rights_status:
+                  const: approved
+    MaterialCard:
+      x-contract-status: needs-review
+      x-review-note: 旧列表卡片的level为历史参考等级，不是v3.4集合／相邻区间的线级表示；新发现能力字段待冻结。
+      type: object
+      properties:
+        material_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        title:
+          type: string
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        level:
+          deprecated: true
+          x-contract-status: legacy-needs-review
+          description: 历史参考等级，非v3.4六级集合／相邻区间；新字段与映射待冻结。
+          $ref: '#/components/schemas/LearningLevelCode'
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicCode'
+          minItems: 1
+        source_publisher:
+          type: string
+        source_published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          const: published
+        review_status:
+          type: string
+          const: approved
+      required:
+      - material_id
+      - material_version_id
+      - title
+      - language
+      - level
+      - topics
+      - source_publisher
+      - source_published_at
+      - updated_at
+      - status
+      - review_status
+      additionalProperties: false
+    MaterialPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MaterialCard'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    ContentReviewPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MaterialVersion'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    AssessmentOption:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        text:
+          type: string
+          minLength: 1
+          maxLength: 20000
+      required:
+      - id
+      - text
+      additionalProperties: false
+    AssessmentQuestion:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        prompt:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentOption'
+          minItems: 2
+      required:
+      - id
+      - prompt
+      - options
+      additionalProperties: false
+    AssessmentAuthorQuestion:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        prompt:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        options:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentOption'
+          minItems: 2
+        correct_option_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        points:
+          type: integer
+          minimum: 1
+      required:
+      - id
+      - prompt
+      - options
+      - correct_option_id
+      - points
+      additionalProperties: false
+    ScoreBand:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        min_score:
+          type: integer
+          minimum: 0
+        max_score:
+          type: integer
+          minimum: 0
+        level:
+          deprecated: true
+          x-contract-status: legacy-needs-review
+          description: 历史参考等级，非v3.4六级集合／相邻区间；新字段与映射待冻结。
+          $ref: '#/components/schemas/LearningLevelCode'
+      required:
+      - min_score
+      - max_score
+      - level
+      additionalProperties: false
+    AssessmentDefinitionRequest:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        instructions:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        scoring_version:
+          type: string
+          minLength: 1
+          maxLength: 100
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentAuthorQuestion'
+          minItems: 1
+        score_bands:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScoreBand'
+          minItems: 1
+        supersedes_id:
+          type:
+          - string
+          - 'null'
+      required:
+      - title
+      - language
+      - instructions
+      - scoring_version
+      - items
+      - score_bands
+      additionalProperties: false
+    AssessmentDefinitionAdmin:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        instructions:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        scoring_version:
+          type: string
+          minLength: 1
+          maxLength: 100
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentAuthorQuestion'
+          minItems: 1
+        score_bands:
+          type: array
+          items:
+            $ref: '#/components/schemas/ScoreBand'
+          minItems: 1
+        supersedes_id:
+          type:
+          - string
+          - 'null'
+        status:
+          type: string
+          enum:
+          - draft
+          - published
+          - returned
+          - withdrawn
+        is_current:
+          type: boolean
+        review:
+          oneOf:
+          - $ref: '#/components/schemas/AuditReview'
+          - type: 'null'
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - title
+      - language
+      - instructions
+      - scoring_version
+      - items
+      - score_bands
+      - status
+      - is_current
+      - review
+      - created_at
+      additionalProperties: false
+    AssessmentDefinitionSummary:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        title:
+          type: string
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        instructions:
+          type: string
+        scoring_version:
+          type: string
+        question_count:
+          type: integer
+          minimum: 1
+        supported_levels:
+          type: array
+          items:
+            $ref: '#/components/schemas/LearningLevelCode'
+          minItems: 1
+          uniqueItems: true
+        review_status:
+          type: string
+          const: approved
+        notice:
+          type: string
+          const: 项目内部学习建议，非DELE官方考试或认证。
+      required:
+      - id
+      - title
+      - language
+      - instructions
+      - scoring_version
+      - question_count
+      - supported_levels
+      - review_status
+      - notice
+      additionalProperties: false
+    AssessmentAttemptRequest:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        definition_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+      required:
+      - definition_id
+      additionalProperties: false
+    AssessmentAttempt:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        definition_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        status:
+          type: string
+          enum:
+          - in_progress
+          - submitted
+          - invalidated
+        questions:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentQuestion'
+          minItems: 1
+        created_at:
+          type: string
+          format: date-time
+        notice:
+          type: string
+          const: 项目内部学习建议，非DELE官方考试或认证。
+      required:
+      - id
+      - definition_id
+      - language
+      - status
+      - questions
+      - created_at
+      - notice
+      additionalProperties: false
+    AssessmentAnswer:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        question_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        option_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+      required:
+      - question_id
+      - option_id
+      additionalProperties: false
+    AssessmentSubmissionRequest:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        answers:
+          type: array
+          items:
+            $ref: '#/components/schemas/AssessmentAnswer'
+          minItems: 1
+      required:
+      - answers
+      additionalProperties: false
+    AssessmentResult:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        attempt_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        definition_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        scoring_version:
+          type: string
+        score:
+          type: integer
+          minimum: 0
+        max_score:
+          type: integer
+          minimum: 1
+        learning_level:
+          $ref: '#/components/schemas/LearningLevelCode'
+        created_at:
+          type: string
+          format: date-time
+        requires_reassessment:
+          type: boolean
+        notice:
+          type: string
+          const: 项目内部学习建议，非DELE官方考试或认证。
+      required:
+      - id
+      - attempt_id
+      - definition_id
+      - scoring_version
+      - score
+      - max_score
+      - learning_level
+      - created_at
+      - requires_reassessment
+      - notice
+      additionalProperties: false
+    LearningLevel:
+      x-stage: P1
+      x-enabled-by-default: false
+      x-contract-status: needs-review
+      type: object
+      properties:
+        level:
+          deprecated: true
+          x-contract-status: legacy-needs-review
+          description: 历史参考等级，非v3.4六级集合／相邻区间；新字段与映射待冻结。
+          type:
+          - string
+          - 'null'
+          enum:
+          - pre_a1
+          - a1
+          - a2
+          - b1
+          - b2
+          - c1
+          - c2
+          - null
+        result_id:
+          type:
+          - string
+          - 'null'
+        definition_id:
+          type:
+          - string
+          - 'null'
+        valid:
+          type: boolean
+        updated_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        notice:
+          type: string
+          const: 项目内部学习建议，非DELE官方考试或认证。
+      required:
+      - level
+      - result_id
+      - definition_id
+      - valid
+      - updated_at
+      - notice
+      additionalProperties: false
+    Preferences:
+      x-contract-status: needs-review
+      x-review-note: 旧主题偏好结构；手选CEFR六级及集合／相邻区间、语种、地区、用途的请求及保存方式待冻结。
+      type: object
+      properties:
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicCode'
+          uniqueItems: true
+      required:
+      - topics
+      additionalProperties: false
+    RecommendationItem:
+      x-contract-status: needs-review
+      x-review-note: 历史初测驱动推荐响应，保留assessment_result_id必填仅供追溯；这不是P0手选难度推荐的有效响应定义，需解除初测依赖后再冻结，不伪造测评ID。
+      type: object
+      properties:
+        material_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        title:
+          type: string
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        level:
+          deprecated: true
+          x-contract-status: legacy-needs-review
+          description: 历史参考等级，非v3.4六级集合／相邻区间；新字段与映射待冻结。
+          $ref: '#/components/schemas/LearningLevelCode'
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicCode'
+          minItems: 1
+        source_publisher:
+          type: string
+        source_published_at:
+          type:
+          - string
+          - 'null'
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          const: published
+        review_status:
+          type: string
+          const: approved
+        reason_codes:
+          type: array
+          items:
+            type: string
+            enum:
+            - level_match
+            - topic_match
+          minItems: 1
+          uniqueItems: true
+        reason_text:
+          type: string
+          minLength: 1
+        assessment_result_id:
+          deprecated: true
+          x-contract-status: legacy-needs-review
+          description: 旧推荐的初测依赖字段；P0无初测推荐不得伪造此ID，需先冻结替代表示。
+          type: string
+          minLength: 1
+          maxLength: 200
+        rule_version:
+          type: string
+          minLength: 1
+      required:
+      - material_id
+      - material_version_id
+      - title
+      - language
+      - level
+      - topics
+      - source_publisher
+      - source_published_at
+      - updated_at
+      - status
+      - review_status
+      - reason_codes
+      - reason_text
+      - assessment_result_id
+      - rule_version
+      additionalProperties: false
+    RecommendationPage:
+      x-contract-status: needs-review
+      x-review-note: 历史推荐分页候选；其items引用的RecommendationItem尚不能表达P0无初测推荐。
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecommendationItem'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    ImportRequest:
+      x-contract-status: needs-review
+      x-review-note: 旧文本或网页二选一请求保留供管理端复审；内容导入权限、TXT/MD接收、受控来源、原件、源池及审核链路待最小合同，旧长度等参数不冻结新需求。学生私人材料导入已取消；管理端PDF P1、OCR P2不由本请求开放。
+      type: object
+      properties:
+        raw_text:
+          type: string
+          minLength: 1
+          maxLength: 50000
+        url:
+          type: string
+          format: uri
+        target_language:
+          $ref: '#/components/schemas/LanguageCode'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 300
+        topics:
+          type: array
+          items:
+            $ref: '#/components/schemas/TopicCode'
+          minItems: 1
+          uniqueItems: true
+        source:
+          $ref: '#/components/schemas/SourceInput'
+      required:
+      - target_language
+      - title
+      - topics
+      - source
+      additionalProperties: false
+      oneOf:
+      - required:
+        - raw_text
+        not:
+          required:
+          - url
+      - required:
+        - url
+        not:
+          required:
+          - raw_text
+      description: 旧候选仅表达JSON文本或网页URL二选一，不能代表P0管理端文字/TXT/MD及白名单网页的完整合同。管理端额外格式及批量P1、OCR P2启用前另行冻结，学生私人导入不在现行范围。
+    JobAccepted:
+      type: object
+      description: 已持久化受理的任务回执；queued为初始状态，不表示独立消息队列已接收或任务已完成。
+      properties:
+        job_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        status:
+          type: string
+          const: queued
+      required:
+      - job_id
+      - status
+      additionalProperties: false
+    Job:
+      type: object
+      description: 公开任务状态和处理摘要；租约、执行权及恢复操作属于内部机制，不增加公开字段。
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        status:
+          type: string
+          enum:
+          - queued
+          - processing
+          - succeeded
+          - failed
+        stage:
+          type: string
+        attempt_count:
+          type: integer
+          minimum: 0
+        error_code:
+          type:
+          - string
+          - 'null'
+        result_id:
+          type:
+          - string
+          - 'null'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - status
+      - stage
+      - attempt_count
+      - error_code
+      - result_id
+      - created_at
+      - updated_at
+      additionalProperties: false
+    MaterialImportResult:
+      type: object
+      properties:
+        material_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        status:
+          type: string
+          const: draft
+      required:
+      - material_id
+      - material_version_id
+      - status
+      additionalProperties: false
+    EvidenceRef:
+      type: object
+      properties:
+        source_type:
+          type: string
+          enum:
+          - material
+          - lexicon
+          - reference
+        source_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        quote:
+          type: string
+          minLength: 1
+          maxLength: 4000
+        start:
+          type: integer
+          minimum: 0
+        end:
+          type: integer
+          minimum: 1
+      required:
+      - source_type
+      - source_id
+      - quote
+      additionalProperties: false
+      description: 材料证据必须带 start/end 且与授权原文匹配；其他来源引用已登记证据。
+    Provenance:
+      type: object
+      properties:
+        source_type:
+          type: string
+          enum:
+          - ai
+          - teacher
+          - reviewed_lexicon
+        model_id:
+          type:
+          - string
+          - 'null'
+        prompt_version:
+          type:
+          - string
+          - 'null'
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - source_type
+      - model_id
+      - prompt_version
+      - created_at
+      additionalProperties: false
+    LexiconEntry:
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        lemma:
+          type: string
+        part_of_speech:
+          type: string
+        language_pair:
+          type: string
+          enum:
+          - es-zh
+          - es-en
+        definition:
+          type: string
+        source_name:
+          type: string
+        source_version:
+          type: string
+        license_reference:
+          type: string
+        review_status:
+          type: string
+          const: reviewed
+      required:
+      - id
+      - lemma
+      - part_of_speech
+      - language_pair
+      - definition
+      - source_name
+      - source_version
+      - license_reference
+      - review_status
+      additionalProperties: false
+    LanguageLookupRequest:
+      type: object
+      properties:
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        structure_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        token_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+      required:
+      - material_version_id
+      - structure_version_id
+      - token_id
+      - language
+      additionalProperties: false
+    LanguageLookup:
+      type: object
+      properties:
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        structure_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        token:
+          $ref: '#/components/schemas/Token'
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        lexicon:
+          type: array
+          items:
+            $ref: '#/components/schemas/LexiconEntry'
+        analysis_status:
+          type: string
+          enum:
+          - available
+          - unavailable
+        lemma_candidate:
+          type:
+          - string
+          - 'null'
+        uncertainties:
+          type: array
+          items:
+            type: string
+        reviewed_explanation_id:
+          type:
+          - string
+          - 'null'
+      required:
+      - material_version_id
+      - structure_version_id
+      - token
+      - language
+      - lexicon
+      - analysis_status
+      - lemma_candidate
+      - uncertainties
+      - reviewed_explanation_id
+      additionalProperties: false
+    ContextExplanationRequest:
+      x-contract-status: needs-review
+      x-review-note: 平台授权材料的私人词汇/文化追问候选；不为学生自行导入材料或笔记粘贴提供加工，尚未完整表达本人保存、课程提问和主动分享。
+      type: object
+      properties:
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        structure_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        mode:
+          type: string
+          enum:
+          - vocabulary
+          - culture
+        token_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        question:
+          type: string
+          minLength: 1
+          maxLength: 2000
+      required:
+      - material_version_id
+      - structure_version_id
+      - language
+      - mode
+      additionalProperties: false
+      oneOf:
+      - properties:
+          mode:
+            const: vocabulary
+        required:
+        - token_id
+      - properties:
+          mode:
+            const: culture
+        not:
+          required:
+          - token_id
+    ContextExplanation:
+      x-contract-status: needs-review
+      x-review-note: 旧private/public及审核状态保留；不能用public表示仅课程教师可见，课程范围与私人参考回答展示语义待冻结。
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        structure_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        token_id:
+          type:
+          - string
+          - 'null'
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        mode:
+          type: string
+          enum:
+          - vocabulary
+          - culture
+        explanation:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        evidence_refs:
+          type: array
+          items:
+            $ref: '#/components/schemas/EvidenceRef'
+        uncertainties:
+          type: array
+          items:
+            type: string
+        provenance:
+          $ref: '#/components/schemas/Provenance'
+        scope:
+          x-contract-status: needs-review
+          description: 旧private/public范围；课程教师可见与共享问答范围待单独冻结，不能以public代替。
+          type: string
+          enum:
+          - private
+          - public
+        status:
+          type: string
+          enum:
+          - ai_draft
+          - pending_review
+          - approved
+          - returned
+          - withdrawn
+        review:
+          oneOf:
+          - $ref: '#/components/schemas/AuditReview'
+          - type: 'null'
+      required:
+      - id
+      - material_version_id
+      - structure_version_id
+      - token_id
+      - language
+      - mode
+      - explanation
+      - evidence_refs
+      - uncertainties
+      - provenance
+      - scope
+      - status
+      - review
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            scope:
+              x-contract-status: needs-review
+              description: 旧private/public范围；课程教师可见与共享问答范围待单独冻结，不能以public代替。
+              const: public
+          required:
+          - scope
+        then:
+          properties:
+            status:
+              const: approved
+            review:
+              $ref: '#/components/schemas/AuditReview'
+            evidence_refs:
+              minItems: 1
+    JobResult:
+      oneOf:
+      - type: object
+        properties:
+          result_type:
+            type: string
+            const: material_import
+          data:
+            $ref: '#/components/schemas/MaterialImportResult'
+        required:
+        - result_type
+        - data
+        additionalProperties: false
+      - type: object
+        properties:
+          result_type:
+            type: string
+            const: context_explanation
+          data:
+            $ref: '#/components/schemas/ContextExplanation'
+        required:
+        - result_type
+        - data
+        additionalProperties: false
+    ExplanationReportRequest:
+      x-contract-status: needs-review
+      x-review-note: 旧解释纠错报告候选，不等于普通课程问题或完整分享授权。
+      type: object
+      properties:
+        explanation_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        reason:
+          type: string
+          enum:
+          - wrong_meaning
+          - culture_fact
+          - bad_citation
+          - other
+        share_excerpt:
+          type: boolean
+          const: true
+        comment:
+          type: string
+          maxLength: 2000
+      required:
+      - explanation_id
+      - reason
+      - share_excerpt
+      additionalProperties: false
+    ReportReceipt:
+      x-contract-status: needs-review
+      x-review-note: 旧报告回执与pending_redaction状态仅供复审；普通课程问题状态、教师答复版本和本人更新待U08冻结。
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        status:
+          type: string
+          enum:
+          - pending_redaction
+          - received
+          - reviewing
+          - resolved
+          - dismissed
+        created_at:
+          type: string
+          format: date-time
+        resolution_comment:
+          type:
+          - string
+          - 'null'
+          maxLength: 20000
+        correction_explanation_id:
+          type:
+          - string
+          - 'null'
+      required:
+      - id
+      - status
+      - created_at
+      - resolution_comment
+      - correction_explanation_id
+      additionalProperties: false
+    MyReportPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/ReportReceipt'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    MaskedReport:
+      x-contract-status: needs-review
+      x-review-note: 旧匿名报告候选，仅供追溯；原结构不含身份，未覆盖v3.4默认实名、可选匿名及专权身份审计的课程需求。新问题视图、最小身份字段与授权、名称及兼容安排待U08冻结。
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        token_id:
+          type:
+          - string
+          - 'null'
+        reason:
+          type: string
+        explanation_excerpt:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        question_excerpt:
+          type:
+          - string
+          - 'null'
+          maxLength: 2000
+        status:
+          type: string
+          enum:
+          - received
+          - reviewing
+          - resolved
+          - dismissed
+        public_correction_allowed:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - material_version_id
+      - token_id
+      - reason
+      - explanation_excerpt
+      - question_excerpt
+      - status
+      - public_correction_allowed
+      - created_at
+      additionalProperties: false
+      description: 旧匿名候选的无身份副本结构，仅供复审，不代表v3.4课程问题响应。实名／匿名两分支的最小身份表示、成员授权及审计待冻结，源私人对象和内部映射仍隔离。
+    MaskedReportPage:
+      x-contract-status: needs-review
+      x-review-note: 旧匿名报告分页，仅供复审，不覆盖v3.4课程问题列表的实名／匿名条件身份投影及当前授权。
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/MaskedReport'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+    CorrectionRequest:
+      x-contract-status: needs-review
+      x-review-note: 旧纠错候选；公共/课程共享修订需人工审核并明确可见范围。
+      type: object
+      properties:
+        explanation:
+          type: string
+          minLength: 1
+          maxLength: 20000
+        evidence_refs:
+          type: array
+          items:
+            $ref: '#/components/schemas/EvidenceRef'
+          minItems: 1
+        uncertainties:
+          type: array
+          items:
+            type: string
+      required:
+      - explanation
+      - evidence_refs
+      - uncertainties
+      additionalProperties: false
+    ReportResolutionRequest:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - resolved
+          - dismissed
+        comment:
+          type: string
+          minLength: 1
+          maxLength: 20000
+      required:
+      - status
+      - comment
+      additionalProperties: false
+    BookmarkRequest:
+      type: object
+      properties:
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        token_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        note:
+          type: string
+          maxLength: 2000
+      required:
+      - material_version_id
+      additionalProperties: false
+    Bookmark:
+      x-contract-status: needs-review
+      x-review-note: 旧收藏候选；撤回、批次暂停、来源失效与文件访问须同步限制；学生原创笔记保留，平台材料引文受限。基础笔记增查改删、重新登录找回和隔离不由此结构代替，粘贴不启动加工或AI/公共RAG。
+      type: object
+      properties:
+        id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        material_version_id:
+          type: string
+          minLength: 1
+          maxLength: 200
+        token_id:
+          type:
+          - string
+          - 'null'
+        note:
+          type: string
+          maxLength: 2000
+        excerpt:
+          type:
+          - string
+          - 'null'
+          maxLength: 4000
+        source_available:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+      required:
+      - id
+      - material_version_id
+      - token_id
+      - note
+      - excerpt
+      - source_available
+      - created_at
+      additionalProperties: false
+      allOf:
+      - if:
+          properties:
+            source_available:
+              const: false
+          required:
+          - source_available
+        then:
+          properties:
+            excerpt:
+              type: 'null'
+    BookmarkPage:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/Bookmark'
+        next_cursor:
+          type:
+          - string
+          - 'null'
+      required:
+      - items
+      - next_cursor
+      additionalProperties: false
+x-product-baseline: 2026-12-03-confirmed-requirements-v1.2
+x-stage: P0-with-P1-course-and-legacy-candidates
+x-contract-status: incomplete
+x-ready-for-implementation: false
+x-implementation-status: not-verified
+x-primary-requirements: docs/requirements/requirements-v1.2.md
+x-current-architecture: docs/architecture/v6重构版.md
+x-architecture-adopted-date: '2026-12-03'
+x-authentication-decision:
+  mode: same-origin-cookie-session
+  csrf: required-for-state-changing-requests
+  status: confirmed-direction-wire-contract-pending
+  legacy-security: historical-candidate-only
+  pending: 具体Cookie名称、CSRF交付与请求位置、认证schema及旧消费者兼容，在相应模块开发前冻结；不据根security和旧Session实现新认证。
+x-module-design-gate: 总体架构正式确定，具体接口设计是各模块开发前的必要步骤；明确路径、请求响应、授权、版本、幂等及错误并同步最小OpenAPI合同，不要求全部P0/P1一次完成。
+x-confirmed-supplements:
+  date: '2026-11-24'
+  documents:
+  - archive/交付成果/知行外语_U03_基础服务与语言资源选型解决方案_v1.7_2026-11-24.md
+  - archive/交付成果/知行外语_U05_邀请恢复分享与数据生命周期解决方案_v1.7_2026-11-24.md
+  scope: v1.7历史补充由现行需求v1.2承接，保留私人数据、分享与生命周期保护；邮件已选DirectMail，实际发信域、费用与运行证据待落实。
+x-extension-semantics:
+  sub_capabilities: 主能力与课程子能力分别登记阶段；P0主阶段不能覆盖P1子能力，启用标记仅为设计意图。
+  contract_coverage:
+    partial: 只有部分契约候选，不能据此宣称能力完整或已实现。
+    pending: 当前没有对应能力的接口与数据结构。
+  implementation_status:
+    not-verified: 本次仅同步文档，未验证实现或部署。
+  needs-review: 保留旧表示供架构与契约设计复审，不能直接按旧schema实施新增范围。
+x-pending-freeze:
+- 同源Cookie会话及CSRF的具体Cookie名称、交付请求表示、认证schema与旧Bearer消费者兼容；已确认方向与历史候选分开，模块开发前冻结。
+- 回答充分/部分充分/不足、支持范围及缺失说明、主要结论与实际引用位置的表示；零召回无文本调用，非空判不足照实计费，校验失败不伪装正常不足或自动再付费。
+- 三类反馈理由、原句位置与真实任务要求引用，正常无需修改及分类矛盾拒收；保持4000/800 token和正常路径一次文本调用，输出完整性待实测。
+- 开放邮箱验证注册、第三方邮件API自动重置、单次链接与重发失效、按邮箱共享冷却及分用途上限、认证失败与交付状态、密码重置后的会话撤销仍须冻结最小合同。
+- 三类内容主动推荐、可选等级及兴趣探索、CEFR层级内未读排序、本人打开与实际播放事件、逻辑内容更新提示、专题课独立CEFR及按语种维护的专题合集均须冻结资格、权限和响应表示。
+- 管理端内容导入权限与源池链路；已有content_editor候选保留，管理身份不自动获导入或审核发布权，学生私人材料导入及加工取消。旧raw_text/url请求不覆盖TXT/MD完整接收和原件合同，不据此冻结新字段或参数。
+- 基础文字笔记新增/查看/修改/删除、可选材料版本位置关联、重新登录找回、双账号隔离、失败保留输入及撤回后原创保留/引文受限；笔记粘贴不启动材料加工、AI或公共RAG，旧收藏结构不替代笔记合同。
+- CEFR等级集合与相邻区间、整料与chunk独立判断、自选依据与历史四档过渡的完整字段；不自动换算。
+- 整料推荐单级→多级→相邻区间端点候选与实际依据；P0不得依赖或伪造assessment_result_id。
+- 双来源源池、异步预处理、chunk四操作、固定审核批次及逐片／已抽样／未抽中批次批准表示；审核、用途、发布和索引分维度。
+- 每批采样方法、样本数量／比例及规则版本审核前固定；发现问题整批暂停、修订重审；批次放行与批量上传分开。
+- 全站当前授权公共库RAG的检索资格与实际引用；私人历史和课程问题不进公共检索；拓展仅作补充，禁作测题／标准答案及基准解释。
+- 白名单来源证据、允许用途、技术核验与管理员启停版本；一期人工重采，P1定期检查周期启用前配置。
+- P1课程匿名选择默认false、服务端固定预览与教师投影、各输出入口身份隔离、管理员专权附理由审计及本人回达。
+- P0学习选择与/me/preferences、旧P1测评/me/learning-level的唯一入口协调；不整体提升旧测评操作。
+- 保留既有/me/assessments/{attempt_id}/submissions，vNext单数路径不新增；版本／材料／批次撤回对象和并发条件先协调。
+- 新异步处理贯通业务ID、job_id、run_id与结果；同步／异步分支、错误码、幂等重放与If-Match顺序及兼容方式待相应最小合同。
+- 邮箱验证与自动重置、外部AI独立选择、专题课发布与媒体授权、笔记作品教师引用、费用预留、删除及认证防回滚等合同缺口继续完成；邮箱30分钟／60秒／各用途连续24小时5封为试跑初值，其他候选期限及停服日期未定。
+x-required-capabilities:
+  ER-01:
+    name: 邮箱验证账号与分阶段课程授权
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /auth/register
+    - /auth/sessions
+    - /auth/sessions/current
+    gap: P0开放注册、第三方邮件API自动验证与原邮箱自动重置、单次消费、重发失效、共享冷却及分用途上限、认证防回滚待冻结；P1课程成员及任课教师授权、实名／匿名投影和专权身份审计另冻结。
+    sub_capabilities:
+      email_verified_identity:
+        stage: P0
+        enabled_by_default: true
+      course_authorization:
+        stage: P1
+        enabled_by_default: false
+    requirement_source: v3.5基线及2026-11-24确认；既有v3.4及v3.3 D/R映射沿原决策记录追溯
+  ER-02:
+    name: 管理端素材导入与受控网页采集
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /material-import-jobs
+    gap: P0仅有内容导入权限的管理端操作者接收文字/TXT/MD及白名单网页，进入源池和异步预处理审核；学生及无权管理账号拒绝，导入权不自动授予审核发布权。来源三方启停、原件、源池与TXT/MD最小合同待冻结；管理端DOCX/CSV/可复制PDF及压缩包/OSS批量、定期检查P1，OCR P2。学生私人材料导入及阅读加工已取消，不后移P1。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+    sub_capabilities:
+      public_source_pipeline:
+        stage: P0
+      bulk_and_extra_formats:
+        stage: P1
+      scheduled_update:
+        stage: P1
+  ER-03:
+    name: 学习单元人工审核与发布
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /materials/{material_id}/versions
+    - /materials/{material_id}/versions/{version_id}
+    - /content-review-queue
+    gap: 基准与标准依据全审，政治及国际形势材料逐篇全审；其他拓展按定版风险规则全审或固定批次抽审，AI辅助非前置。风险未知、规则缺失、人工决定、样本、问题整批暂停及单元完整性发布均待完整表示。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+    sub_capabilities:
+      individual_benchmark_review:
+        stage: P0
+      sampled_extension_batch_release:
+        stage: P0
+      rollback_console:
+        stage: P1
+  ER-04:
+    name: 内容发现与难度选择
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /materials
+    - /recommendations
+    - /me/preferences
+    gap: P0显式语种、可选CEFR与兴趣，未选等级探索；学习单元、整篇拓展和课程按资格推荐，难度单级→多级→区间端点层内未读、主题、更新时间排序；访问状态、更新标识及响应理由待冻结，不依赖或伪造测评ID。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+    sub_capabilities:
+      cefr_selection_and_matching:
+        stage: P0
+      optional_assessment:
+        stage: P1
+        enabled_by_default: false
+  ER-05:
+    name: 阅读点词与语言文化辅助
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /language-lookups
+    - /context-explanations
+    gap: 保留西法本地查询及教师规范录音，TTS退出本轮；当前授权全站公共库RAG的资格、引用及拓展补充用途隔离、嵌入/索引/费用和最小合同待验证冻结；不替代RU-03/07，不新增独立聊天。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+    sub_capabilities:
+      authorized_public_rag:
+        stage: P0
+      query_console:
+        stage: P1
+  ER-06:
+    name: 西语样例课与预录专题课
+    stage: P0
+    contract_coverage: pending
+    implementation_status: not-verified
+    related_paths: []
+    gap: 预录稿件、字幕、来源及本人进度保留；课程独立确认CEFR、政治国际形势专题合集分语种维护与审核发布、独立开通和子内容资格仍需最小合同。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+  ER-07:
+    name: 收藏、基础文字笔记与学习记录
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /me/bookmarks
+    gap: P0本人收藏及基础文字笔记新增/查看/修改/删除、材料版本位置关联、重新登录找回及双账号隔离；撤回后学生原创保留、平台引文受限。正文成功打开与实际开播记录归本人，新版本保留逻辑内容曾看状态、标记更新且保留历史进度；旧收藏候选不覆盖这些合同，字段及路径仍待设计。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+  ER-08:
+    name: 短表达与作品反馈
+    stage: P0
+    contract_coverage: pending
+    implementation_status: not-verified
+    related_paths: []
+    gap: 原P0短表达、不可覆盖提交、绑定材料与任务版本的反馈、本人保存及外部处理选择保留，合同仍待设计。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+  ER-09:
+    name: 平台材料相关私人提问与课程提问
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /context-explanations
+    gap: P0平台材料/任务入口可查当前授权全站公共库，回答仅本人，私人问答历史、笔记、作品和课程问题不进公共RAG；学生私人导入取消不影响平台材料提问。P1固定预览含匿名选择、后端身份投影、服务端归属和专权审计待冻结。
+    sub_capabilities:
+      private_material_questions:
+        stage: P0
+        enabled_by_default: true
+      course_questions:
+        stage: P1
+        enabled_by_default: false
+      course_anonymity_choice:
+        stage: P1
+        enabled_by_default: false
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+  ER-10:
+    name: 任课教师答复修订与共享问答
+    stage: P1
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /explanation-reports
+    - /me/explanation-reports
+    gap: P1教师直接答复及本人版本更新，默认实名、可选匿名不影响正确归属和回达；离任撤权、源删除及共享FAQ人工发布继续；旧MaskedReport不能直接充当新合同。
+    enabled_by_default: false
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+  ER-11:
+    name: 异步处理与费用控制
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /jobs/{job_id}
+    - /jobs/{job_id}/result
+    gap: 保留Job/Celery/Redis/Outbox、有效执行权与原子费用预留；新增解析/索引各出口分态、批次暂停与迟到结果阻断，嵌入等新增成本另核不自动增预算。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+  ER-12:
+    name: 运行恢复与数据生命周期
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths: []
+    gap: 新增来源启停、批次暂停、索引缓存失效与恢复重放；保留全版本删除、私有文件、独立备份、日志分层与认证防回滚，真实容量和期限仍待。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+  ER-13:
+    name: 教师内容复用
+    stage: P0
+    contract_coverage: partial
+    implementation_status: not-verified
+    related_paths:
+    - /materials
+    gap: 保留按语种查找复制引用；新增授权教师维护本语种专题合集的简介、条目及人工顺序，提交固定版本人工审核，引用不替代子内容资格；完整合同待冻结。
+    requirement_source: v3.4基线及2026-11-22范围调整；v3.3的D/R映射沿原决策记录追溯
+x-v3-1-stage-notes:
+- ER-01与ER-09的stage为P0仅表示主能力，课程子能力必须读取sub_capabilities中的P1标记；登记不是已部署开关。
+- enabled_by_default与x-enabled-by-default表达启用意图，不代表功能已实现；P0也须在相应合同和证据完成后开放。
+- 学生问题转教师处理链条为P1；公共解释审核继续P0，逐操作归属，原路径和schema保留供复审。
+- 专题课投稿与教师引用尚未增加可调用路径；契约整体仍不完整。
+
+x-v3-1-pending-freeze:
+  P0:
+  - 当前材料私人提问及保存找回，不建设独立会话或教师人工派单。
+  - 预录专题课文件稿件、字幕简介、材料关联、版本审核退回发布及本人进度。
+  - 教师已审核内容查找筛选和引用复制的使用范围、来源版本及撤回表示。
+  P1:
+  - 最小课程与任课教师授权、固定预览与课程副本、教师可识别正确学生的最小字段与成员归属、未授权主体拒绝、教师直接答复及修订回达。
+  - 课程共享FAQ、教师更换及课程结束窗口、源删除对下游课程对象传播。
+
+x-v3-2-change:
+  date: '2026-11-18'
+  requirement: P1普通课程提问，当前授权任课教师可识别学生；默认仅本人及授权教师可见，同班其他学生不可读。
+  identity: 复用已有姓名或显示名及稳定课程成员标识；最小字段和来源待U08冻结，主体与成员归属由服务端确定，拒绝客户端冒用。
+  preserved_protection: 固定提交预览和身份告知、私人历史隔离、外部AI独立选择与输入去标识、共享FAQ人工发布、日志最小化、源删除与恢复保护。
+  sub_capability_mapping:
+    course_anonymous_questions: course_questions
+  legacy_candidates: [listMaskedReports, MaskedReport, MaskedReportPage]
+  contract_gap: 旧匿名报告操作与schema保留供复审，普通课程身份与问题字段、名称和兼容安排待P1开发前冻结；不代表可直接实施或已实现。
+
+x-v3-3-change:
+  date: '2026-11-21'
+  decisions_record: archive/交付成果/知行外语_v3.4_决策与同步记录_2026-11-22.md
+  scope: 需求与契约说明同步，不开发/迁移/部署；不新增paths或schema结构。
+  review: 基准逐片全覆盖；拓展固定批次配置抽审，保留实际样本及未抽中批次批准身份；问题整批暂停修订重审。
+  extension_use: 批准拓展可阅读与受限RAG补充，不能作测题答案、标准答案或基准解释。
+  difficulty: CEFR集合/相邻区间；整料与chunk分开；单级→多级→区间端点候选，不自动跨级。
+  rag: 当前材料/任务入口可查当前授权全站公共库，排除私人/课程源，无独立聊天。
+  identity: P1默认实名，匿名可选且默认关闭；后端不返回教师可反查身份，管理员仅专权附理由审计。
+  legacy_contracts:
+  - LearningLevelCode/单值level保留待复审，不能表达新等级语义
+  - RecommendationItem仍保留旧必填assessment_result_id仅供追溯，不是P0有效响应
+  - MaskedReport旧候选不等于新课程实名/匿名合同
+  legacy_history: 本段与x-v3-1和x-v3-2段保留当时日期及历史语义，现行由v3.4及x-v3-4-change承接。
+x-v3-4-change:
+  date: '2026-11-22'
+  baseline: docs/requirements/requirements-v1.2.md
+  scope: 仅同步需求、权限语义与能力缺口，不开发/迁移/部署，不增加业务路径、请求响应字段或schema；不完整和待验证状态保留。
+  removed_capability: 学生自行粘贴、上传或导入私人材料及阅读加工取消；private_import退出现行子能力，不后移P1，不删除历史原件、源码或已有私人记录。
+  admin_import: ER-02保留编号改为管理端素材导入与受控网页采集；原content_editor候选保留，普通管理身份不自动获得导入或审核发布权，学生及无权管理账号拒绝；导入产物进入源池、预处理和人工审核发布链路。
+  notes: ER-07保留本人基础文字笔记增查改删、可选材料版本位置关联、重新登录持久化、双账号隔离、失败输入保留及撤回后原创保留/引文受限；笔记粘贴不启动材料加工、AI或公共RAG。
+  preserved: 平台材料阅读、点词与句子解释、材料相关私人提问、短表达和收藏，以及私人数据、外部处理选择、P1课程和生命周期保护继续适用；管理端额外格式P1与OCR P2继续分期。
+  acceptance_trace: ACC-ER-02-01退役不改赋管理端含义；新增ACC-ER-02-04/05，VN-A01关联新例并保留旧关联追溯；ACC-ER-07-01A—D细化基础笔记，新预期均待执行。
+
+x-v3-5-change:
+  confirmed_date: '2026-11-24'
+  meeting_date: '2026-11-23'
+  identity: 任意邮箱注册并验证归属后启用学生账号，第三方邮件API自动发送验证和密码重置；单次链接30分钟，同邮箱共享60秒冷却，各用途滚动24小时最多5封均为试跑初值，重发作废同用途旧链接。
+  audio: 仅教师规范录音，TTS退出本轮；授权听审及媒体版本待验证。
+  discovery: P0推荐已发布单元、获批整篇拓展阅读及已发布专题课；等级兴趣可跳过，CEFR层级内未读优先，探索直接未读优先。成功打开正文或实际播放才记本人访问，新版本标更新不重置曾看过。
+  topic_and_review: 政治与国际形势专题按语种维护审核并独立开通，材料逐篇人工审核；区分事实及来源观点与教师分析，过时停止当前推荐，历史教学用途标注并人工复核。
+  contract_status: 新能力只登记语义缺口，旧路径和业务schema保留待复审，不代表已实现。
+
+
+x-v1-2-change:
+  confirmed_date: '2026-12-03'
+  requirements: docs/requirements/requirements-v1.2.md
+  architecture: docs/architecture/v6重构版.md
+  storage: 业务、备份、事件三类职责至少四个物理桶，教学与私人继续分桶；仅独立事件桶启用桶级WORM，保护期待确认，数据库最近七天与文件有效恢复引用规则不覆盖事件桶。
+  quality: 回答依据与引用支持、三类反馈准确性由双语标注和独立复验验证，教师不获私人通读权；程序和模型自检不保证语义正确。
+  output: 保留总输入4000和总输出800 token及正常路径一次文本调用，优先验证六类完整性；反复截断先优化结构、重复引文、提示和单次范围，仍不足再评估上限并同步最坏费用预留及复测。
+  verification: 双语质量、单机混合负载、故障恢复和输出容量随开发验证，相关开放条件保持；本次未新增业务路径或载荷schema，合同不完整且运行未验证。

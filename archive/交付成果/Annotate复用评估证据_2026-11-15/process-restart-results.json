@@ -1,0 +1,33 @@
+{
+  "writer_pid": 11964,
+  "reader_pid": 27004,
+  "same_database": true,
+  "method": "two sequential independent Python processes; normal exit; original Flask routes via test client; no HTTP server or forced termination",
+  "checks": [
+    {
+      "id": "R01",
+      "name": "独立进程重启后材料找回",
+      "assessment": "符合",
+      "actual": {
+        "status": 200
+      }
+    },
+    {
+      "id": "R02",
+      "name": "独立进程重启后笔记找回",
+      "assessment": "符合",
+      "actual": {
+        "matching_note": true
+      }
+    },
+    {
+      "id": "R03",
+      "name": "独立进程重启后会话找回",
+      "assessment": "不符合",
+      "actual": {
+        "before": 2,
+        "after": 0
+      }
+    }
+  ]
+}

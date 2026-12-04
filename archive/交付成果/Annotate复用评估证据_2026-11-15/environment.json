@@ -1,0 +1,13 @@
+{
+  "audit_root": "临时验证/Annotate复用评估_2026-11-15",
+  "evidence_root": "交付成果/Annotate复用评估证据_2026-11-15",
+  "python": "<原用户目录>/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe",
+  "source": "Annotate",
+  "excluded": [
+    "user databases",
+    "environment credentials",
+    "uploads",
+    "Git history",
+    "old build outputs"
+  ]
+}

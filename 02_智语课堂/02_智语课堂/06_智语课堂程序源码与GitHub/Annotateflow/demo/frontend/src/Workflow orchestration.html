@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>工作流编排 - Teacher Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="common.css" rel="stylesheet" />
+    <style>
+      /* Layout Overrides */
+      body { overflow: hidden; }
+      .content-wrapper { background: #f4f6fa; height: 100vh; display: flex; flex-direction: column; }
+      .main-scroll { padding: 0; overflow: hidden; display: flex; flex-direction: column; flex: 1; }
+
+      /* Sub Header */
+      .sub-header { background: #fff; padding: 16px 24px; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+      .sh-left { display: flex; flex-direction: column; gap: 8px; }
+      .sh-title-row { display: flex; align-items: center; gap: 12px; }
+      .sh-label { font-size: 12px; color: var(--text-muted); width: 60px; }
+      .sh-title { font-size: 18px; font-weight: 600; color: var(--text-main); margin: 0; display: flex; align-items: center; gap: 8px;}
+      .sh-title i { font-size: 16px; color: var(--brand); cursor: pointer; }
+      .sh-desc { font-size: 13px; color: var(--text-regular); margin: 0; }
+      
+      .sh-meta-grid { display: flex; gap: 32px; }
+      .sh-meta-item { display: flex; flex-direction: column; gap: 6px; }
+      .sh-meta-val { font-size: 13px; color: var(--text-main); font-weight: 500; display: flex; align-items: center; gap: 6px; }
+      .sh-meta-val i { color: var(--brand); }
+      .sh-meta-val.green i { color: #00b42a; }
+      .link-text { color: var(--brand); font-size: 12px; cursor: pointer; font-weight: normal; margin-left: 20px;}
+
+      .btn-outline-round { border: 1px solid var(--line); background: #fff; padding: 6px 16px; border-radius: 100px; font-size: 13px; color: var(--text-main); cursor: pointer; transition: all 0.2s; }
+      .btn-outline-round:hover { background: #f2f3f5; }
+
+      /* Board Container */
+      .board-container { display: flex; gap: 16px; padding: 16px 24px; flex: 1; overflow: hidden; }
+
+      /* Left Sidebar - Modules */
+      .mod-sidebar { width: 260px; background: #fff; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; flex-shrink: 0; overflow: hidden; }
+      .mod-header { padding: 16px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 12px; }
+      .mod-title { font-size: 15px; font-weight: 600; color: var(--text-main); }
+      .search-box { display: flex; align-items: center; background: #f2f3f5; border-radius: 6px; padding: 6px 10px; gap: 8px; }
+      .search-box i { color: var(--text-muted); font-size: 14px; }
+      .search-box input { border: none; background: transparent; outline: none; font-size: 12px; width: 100%; color: var(--text-main); }
+      
+      .mod-tabs { display: flex; gap: 16px; padding: 0 16px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--text-regular); }
+      .mod-tab { padding: 10px 0; cursor: pointer; position: relative; }
+      .mod-tab.active { color: var(--brand); font-weight: 500; }
+      .mod-tab.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; background: var(--brand); }
+
+      .mod-list { flex: 1; overflow-y: auto; padding: 12px 0; }
+      .mod-group { margin-bottom: 16px; }
+      .mod-g-title { font-size: 12px; color: var(--text-muted); font-weight: 600; padding: 0 16px; margin-bottom: 8px; }
+      .mod-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 16px; font-size: 13px; color: var(--text-main); cursor: pointer; transition: background 0.2s; }
+      .mod-item:hover { background: #f4f6fa; }
+      .mod-item-left { display: flex; align-items: center; gap: 8px; }
+      .mod-item-left i { color: var(--text-muted); font-size: 16px; }
+      .mod-item-right { color: var(--text-muted); }
+
+      .mod-footer { padding: 12px 16px; border-top: 1px solid var(--line); }
+      .btn-dashed { width: 100%; border: 1px dashed var(--brand); background: #f0f5ff; color: var(--brand); padding: 8px 0; text-align: center; border-radius: 6px; font-size: 13px; cursor: pointer; transition: all 0.2s; }
+      .btn-dashed:hover { background: var(--brand-light); }
+
+      /* Center Canvas */
+      .canvas-area { flex: 1; display: flex; flex-direction: column; min-width: 0; position: relative; }
+      .canvas-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-shrink: 0; }
+      .ch-title { font-size: 16px; font-weight: 600; color: var(--text-main); margin: 0; display: flex; align-items: center; gap: 8px;}
+      .ch-desc { font-size: 12px; color: var(--text-muted); font-weight: normal; }
+      .ch-actions { display: flex; gap: 12px; }
+      .ch-btn { display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--text-regular); background: #fff; border: 1px solid var(--line); padding: 6px 12px; border-radius: 4px; cursor: pointer; }
+      .ch-btn:hover { background: #f2f3f5; }
+
+      .canvas-board { flex: 1; display: flex; gap: 16px; overflow-x: auto; overflow-y: hidden; padding-bottom: 80px; /* space for bottom float */ }
+      
+      .stage-col { flex: 1; min-width: 280px; max-width: 360px; background: #fff; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; overflow: hidden; }
+      .stage-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 600; border-bottom: 1px solid var(--line); background: #fafbfc; }
+      .sh-left-col { display: flex; align-items: center; gap: 6px; }
+      .sh-time { font-size: 12px; color: var(--text-muted); font-weight: normal; display: flex; align-items: center; gap: 4px;}
+      
+      .stage-body { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 12px; background: #f4f6fa;}
+      
+      .node-card { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.02); cursor: grab; }
+      .nc-header { display: flex; justify-content: space-between; align-items: flex-start; }
+      .nc-title { font-size: 13px; font-weight: 600; color: var(--text-main); line-height: 1.4; display: flex; gap: 6px;}
+      .nc-title span { color: var(--text-muted); font-weight: normal; }
+      .nc-more { color: var(--text-muted); cursor: pointer; }
+      
+      .nc-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+      .n-tag { font-size: 11px; color: var(--brand); background: #f0f5ff; padding: 2px 6px; border-radius: 4px; display: flex; align-items: center; gap: 4px;}
+      .n-tag.green { color: #00b42a; background: #e8ffea; }
+      
+      .nc-desc { font-size: 12px; color: var(--text-regular); line-height: 1.5; }
+      
+      .nc-footer { display: flex; justify-content: space-between; align-items: center; padding-top: 8px; border-top: 1px dashed var(--line); margin-top: 2px;}
+      .nf-time { font-size: 12px; color: var(--text-muted); display: flex; align-items: center; gap: 4px;}
+      .nf-ai { font-size: 12px; color: #00b42a; display: flex; align-items: center; gap: 4px; font-weight: 500;}
+
+      .stage-footer { padding: 12px; background: #fafbfc; border-top: 1px solid var(--line); }
+      .btn-add-node { width: 100%; border: none; background: transparent; color: var(--brand); font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px 0;}
+      .btn-add-node:hover { background: var(--brand-light); border-radius: 4px; }
+
+      /* Floating AI Suggestion */
+      .ai-float { position: absolute; bottom: 20px; left: 0; right: 0; background: #fff; border: 1px solid #bceac5; box-shadow: 0 4px 16px rgba(0,0,0,0.06); border-radius: 8px; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; z-index: 10; }
+      .ai-f-left { display: flex; align-items: center; gap: 16px; }
+      .ai-f-tag { display: flex; align-items: center; gap: 6px; color: #00b42a; font-size: 13px; font-weight: 600; background: #e8ffea; padding: 4px 10px; border-radius: 4px; }
+      .ai-f-text { font-size: 13px; color: var(--text-main); }
+      .ai-f-actions { display: flex; gap: 12px; }
+
+      /* Right Sidebar - Properties */
+      .prop-sidebar { width: 320px; background: #fff; border: 1px solid var(--line); border-radius: 8px; display: flex; flex-direction: column; flex-shrink: 0; }
+      .prop-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; }
+      
+      .prop-section { padding: 20px; border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px;}
+      .ps-header { display: flex; justify-content: space-between; align-items: center; }
+      .ps-title { font-size: 14px; font-weight: 600; color: var(--text-main); margin: 0; }
+      .ps-action { font-size: 12px; color: var(--brand); cursor: pointer; }
+
+      .kv-list { display: flex; flex-direction: column; gap: 12px; }
+      .kv-item { display: flex; font-size: 12px; line-height: 1.4;}
+      .kv-key { width: 70px; color: var(--text-muted); flex-shrink: 0;}
+      .kv-val { color: var(--text-main); flex: 1;}
+
+      .res-list { display: flex; flex-direction: column; gap: 12px; }
+      .res-item { display: flex; justify-content: space-between; align-items: center; font-size: 12px; }
+      .ri-left { display: flex; align-items: center; gap: 8px; color: var(--text-main); overflow: hidden; }
+      .ri-left i { color: var(--brand); font-size: 14px; background: #f4f6fa; padding: 4px; border-radius: 4px; flex-shrink: 0;}
+      .ri-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .ri-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+      .r-tag { font-size: 11px; }
+      .r-meta { color: var(--text-muted); font-family: monospace; width: 36px; text-align: right;}
+
+      .prop-footer { padding: 20px; background: #fafbfc; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 16px; }
+      .pf-control { display: flex; flex-direction: column; gap: 8px; }
+      .pf-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--text-muted); }
+      .pf-inputs { display: flex; gap: 8px; }
+      .pf-select { flex: 1; border: 1px solid var(--line); border-radius: 4px; padding: 6px 8px; font-size: 12px; color: var(--text-main); background: #fff; display: flex; justify-content: space-between; align-items: center; cursor: pointer;}
+      
+      .btn-publish { width: 100%; background: var(--brand); color: #fff; border: none; border-radius: 4px; height: 40px; font-size: 14px; font-weight: 500; display: flex; justify-content: center; align-items: center; gap: 8px; cursor: pointer; transition: opacity 0.2s;}
+      .btn-publish:hover { opacity: 0.9; }
+      .btn-publish .divider { width: 1px; height: 16px; background: rgba(255,255,255,0.3); margin: 0 4px;}
+      .btn-save-tpl { width: 100%; border: none; background: transparent; color: var(--text-regular); font-size: 13px; padding: 8px 0; cursor: pointer; margin-top: 4px;}
+      .btn-save-tpl:hover { color: var(--text-main); }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <!-- Sidebar -->
+      <div class="content-wrapper">
+        <!-- Top Nav -->
+        <header class="top-nav">
+          <div class="breadcrumb">
+            <span>课程</span> <i class="ri-arrow-right-s-line"></i>
+            <span>International Business Communication</span> <i class="ri-arrow-right-s-line"></i>
+            <span>2026春季班</span> <i class="ri-arrow-right-s-line"></i>
+            <span>第5次课</span> <i class="ri-arrow-right-s-line"></i>
+            <span class="current" style="color:var(--brand); display:flex; align-items:center; gap:4px; cursor:pointer;">备课中 <i class="ri-arrow-down-s-line"></i></span>
+          </div>
+          <div class="nav-actions">
+            <i class="ri-search-line"></i>
+            <div style="position: relative;">
+              <i class="ri-notification-3-line"></i>
+              <span style="position: absolute; top: -6px; right: -8px; background: var(--red); color: #fff; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 10px; transform: scale(0.85); border: 2px solid #fff;">12</span>
+            </div>
+            <i class="ri-question-line"></i>
+            <a href="Learning Platform.html" class="nav-user" style="text-decoration:none;">
+              <img src="../picture/1.jpg" alt="周老师" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'><rect width=\'32\' height=\'32\' fill=\'#ccc\'/></svg>'"/>
+              <div style="display: flex; flex-direction: column; font-size: 13px; line-height: 1.2;">
+                <span style="color: var(--text-main); font-weight: 600;">周老师</span>
+                <span style="color: var(--text-muted); font-size: 11px; margin-top: 2px;">教师 <i class="ri-arrow-down-s-line"></i></span>
+              </div>
+            </a>
+          </div>
+        </header>
+
+        <div class="main-scroll">
+          
+          <!-- Sub Header (Course Info) -->
+          <div class="sub-header">
+            <div class="sh-left">
+              <div class="sh-title-row">
+                <div class="sh-label">课题</div>
+                <h2 class="sh-title">Negotiating Delivery Terms with Overseas Clients <i class="ri-external-link-line"></i></h2>
+              </div>
+              <div class="sh-title-row" style="align-items:flex-start;">
+                <div class="sh-label" style="padding-top:2px;">教学目标</div>
+                <p class="sh-desc">学生能够理解并运用交货条款相关表达，进行有效的商务谈判，达成双方满意的交付协议。</p>
+              </div>
+            </div>
+            <div class="sh-meta-grid">
+              <div class="sh-meta-item">
+                <div class="sh-label">班级</div>
+                <div class="sh-meta-val"><i class="ri-team-line"></i> 商务英语 202班 (32人)</div>
+              </div>
+              <div class="sh-meta-item">
+                <div class="sh-label">课时</div>
+                <div class="sh-meta-val"><i class="ri-book-open-line"></i> 2 课时 (90 分钟)</div>
+              </div>
+              <div class="sh-meta-item">
+                <div class="sh-label">当前阶段</div>
+                <div class="sh-meta-val">教学工作流编排</div>
+              </div>
+              <div class="sh-meta-item" style="justify-content: center;">
+                <div class="sh-meta-val green"><i class="ri-checkbox-circle-fill"></i> 已活化 (12 份材料)</div>
+                <span class="link-text">查看材料</span>
+              </div>
+              <div class="sh-meta-item" style="justify-content: center; margin-left: 16px;">
+                <button class="btn-outline-round">预览学生视图</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Board Workspace -->
+          <div class="board-container">
+            
+            <!-- Left: Module Library -->
+            <div class="mod-sidebar">
+              <div class="mod-header">
+                <div class="mod-title">模块库</div>
+                <div class="search-box">
+                  <i class="ri-search-line"></i>
+                  <input type="text" placeholder="搜索模块名称" />
+                  <i class="ri-filter-3-line" style="cursor:pointer;"></i>
+                </div>
+              </div>
+              
+              <div class="mod-tabs">
+                <div class="mod-tab active">全部</div>
+                <div class="mod-tab">活动</div>
+                <div class="mod-tab">讲解</div>
+                <div class="mod-tab">任务</div>
+                <div class="mod-tab">评估</div>
+              </div>
+              
+              <div class="mod-list">
+                <div class="mod-group">
+                  <div class="mod-g-title">最近使用</div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-team-line" style="color:var(--brand);"></i> 小组协商任务 (AI 参与)</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-layout-grid-line"></i> 术语预习卡片</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-mail-send-line"></i> 邮件写作任务</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                </div>
+
+                <div class="mod-group">
+                  <div class="mod-g-title">活动类</div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-chat-smile-2-line" style="color:#00b42a;"></i> 情境对话练习</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-user-star-line"></i> 角色扮演</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-team-line"></i> 小组协商任务</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-discuss-line"></i> 辩论 / 讨论</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-mic-line"></i> 演讲 / 汇报</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                </div>
+                
+                <div class="mod-group">
+                  <div class="mod-g-title">输入类</div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-play-circle-line"></i> 视频观看</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-file-text-line"></i> 阅读理解</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-folder-open-line"></i> 案例分析</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-presentation-line"></i> 知识讲解</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                </div>
+
+                <div class="mod-group">
+                  <div class="mod-g-title">输出类</div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-edit-box-line" style="color:#14c9c9;"></i> 写作任务</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                  <div class="mod-item">
+                    <div class="mod-item-left"><i class="ri-file-list-3-line"></i> 口语汇报</div>
+                    <i class="ri-arrow-right-s-line mod-item-right"></i>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="mod-footer">
+                <div class="btn-dashed">+ 新建自定义模块</div>
+              </div>
+            </div>
+
+            <!-- Center: Canvas -->
+            <div class="canvas-area">
+              <div class="canvas-header">
+                <h2 class="ch-title">教学工作流编排 <span class="ch-desc">将活动模块与学习资源拖拽到画布中，编排本课教学工作流。</span></h2>
+                <div class="ch-actions">
+                  <div class="ch-btn"><i class="ri-magic-line"></i> 智能建议</div>
+                  <div class="ch-btn"><i class="ri-delete-bin-line"></i> 清空工作流</div>
+                  <div class="ch-btn"><i class="ri-download-line"></i> 导入模板</div>
+                </div>
+              </div>
+
+              <div class="canvas-board">
+                
+                <!-- Stage 1 -->
+                <div class="stage-col">
+                  <div class="stage-header">
+                    <div class="sh-left-col"><i class="ri-hexagon-line" style="color:var(--brand); font-size:16px;"></i> 课前 <span style="font-weight:normal; font-size:13px; color:var(--text-regular);">(预习与准备)</span></div>
+                    <div class="sh-time"><i class="ri-time-line"></i> 25 分钟</div>
+                  </div>
+                  <div class="stage-body">
+                    <!-- Node 1 -->
+                    <div class="node-card">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>1</span> 术语预习：交货条款词汇卡片</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag">能力：词汇识记</div>
+                        <div class="n-tag">目标：理解核心术语</div>
+                      </div>
+                      <div class="nc-desc">学习 Incoterms 常用术语并完成释义匹配练习</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 10 分钟</div>
+                        <div class="nf-ai"><i class="ri-magic-line"></i> AI 生成</div>
+                      </div>
+                    </div>
+                    
+                    <!-- Node 2 -->
+                    <div class="node-card">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>2</span> 微课视频：Incoterms 2020 概览</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag">能力：阅读理解</div>
+                        <div class="n-tag">目标：掌握基本概念</div>
+                      </div>
+                      <div class="nc-desc">观看微课并完成 5 道理解性选择题</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 8 分钟</div>
+                        <div class="nf-ai"><i class="ri-magic-line"></i> AI 推荐</div>
+                      </div>
+                    </div>
+
+                    <!-- Node 3 -->
+                    <div class="node-card">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>3</span> 商务案例阅读与思考</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag">能力：阅读理解</div>
+                        <div class="n-tag">目标：识别问题</div>
+                      </div>
+                      <div class="nc-desc">阅读真实交易案例，回答引导问题</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 7 分钟</div>
+                        <div class="nf-ai"><i class="ri-magic-line"></i> AI 生成</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stage-footer">
+                    <button class="btn-add-node">+ 添加阶段活动</button>
+                  </div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="stage-col">
+                  <div class="stage-header">
+                    <div class="sh-left-col"><i class="ri-square-line" style="color:#00b42a; font-size:16px;"></i> 课中 <span style="font-weight:normal; font-size:13px; color:var(--text-regular);">(互动与应用)</span></div>
+                    <div class="sh-time"><i class="ri-time-line"></i> 45 分钟</div>
+                  </div>
+                  <div class="stage-body">
+                    <!-- Node 1 -->
+                    <div class="node-card">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>1</span> 情境导入：谈判场景模拟</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag">能力：口语表达</div>
+                        <div class="n-tag">目标：调动旧知</div>
+                      </div>
+                      <div class="nc-desc">AI 引导学生回顾相关术语并进入谈判情境</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 5 分钟</div>
+                        <div class="nf-ai"><i class="ri-robot-line"></i> AI 主持</div>
+                      </div>
+                    </div>
+
+                    <!-- Node 2 -->
+                    <div class="node-card">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>2</span> 核心输入：交货条款对比讲解</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag">能力：语法理解</div>
+                        <div class="n-tag">目标：理解差异</div>
+                      </div>
+                      <div class="nc-desc">PPT 讲解 FOB / CIF / DDP 等条款差异</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 15 分钟</div>
+                        <div class="nf-ai"><i class="ri-magic-line"></i> AI 辅助标注</div>
+                      </div>
+                    </div>
+
+                    <!-- Node 3 -->
+                    <div class="node-card" style="border: 2px solid var(--brand); box-shadow: 0 4px 12px rgba(22,93,255,0.1);">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>3</span> 小组协商任务 (AI 角色参与)</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag">能力：口语互动</div>
+                        <div class="n-tag">目标：达成明确议</div>
+                      </div>
+                      <div class="nc-desc">小组与 AI 客服协商交货条款并达成一致</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 15 分钟</div>
+                        <div class="nf-ai"><i class="ri-user-star-line"></i> AI 角色指派</div>
+                      </div>
+                    </div>
+
+                    <!-- Node 4 -->
+                    <div class="node-card">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>4</span> 全班汇报与点评</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag green">能力：口语输出</div>
+                        <div class="n-tag green">目标：表达与说服</div>
+                      </div>
+                      <div class="nc-desc">各组汇报结果，AI 与教师共同点评</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 10 分钟</div>
+                        <div class="nf-ai"><i class="ri-feedback-line"></i> AI 反馈建议</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stage-footer">
+                    <button class="btn-add-node">+ 添加阶段活动</button>
+                  </div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="stage-col">
+                  <div class="stage-header">
+                    <div class="sh-left-col"><i class="ri-triangle-line" style="color:#14c9c9; font-size:16px;"></i> 课后 <span style="font-weight:normal; font-size:13px; color:var(--text-regular);">(巩固与拓展)</span></div>
+                    <div class="sh-time"><i class="ri-time-line"></i> 20 分钟</div>
+                  </div>
+                  <div class="stage-body">
+                    <!-- Node 1 -->
+                    <div class="node-card">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>1</span> 写作任务：邮件确认交货条款</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag">能力：商务写作</div>
+                        <div class="n-tag">目标：规范输出</div>
+                      </div>
+                      <div class="nc-desc">撰写邮件确认交货条款，AI 语法与表达评估</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 12 分钟</div>
+                        <div class="nf-ai"><i class="ri-magic-line"></i> AI 批改</div>
+                      </div>
+                    </div>
+
+                    <!-- Node 2 -->
+                    <div class="node-card">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>2</span> 拓展阅读与讨论</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag">能力：思辨拓展</div>
+                        <div class="n-tag">目标：拓展视野</div>
+                      </div>
+                      <div class="nc-desc">阅读行业新闻并完成讨论题</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 5 分钟</div>
+                        <div class="nf-ai"><i class="ri-magic-line"></i> AI 生成</div>
+                      </div>
+                    </div>
+
+                    <!-- Node 3 -->
+                    <div class="node-card">
+                      <div class="nc-header">
+                        <div class="nc-title"><span>3</span> 自我反思与巩固测验</div>
+                        <i class="ri-more-2-fill nc-more"></i>
+                      </div>
+                      <div class="nc-tags">
+                        <div class="n-tag">能力：综合应用</div>
+                        <div class="n-tag">目标：巩固提升</div>
+                      </div>
+                      <div class="nc-desc">10 道题巩固本课重点内容</div>
+                      <div class="nc-footer">
+                        <div class="nf-time"><i class="ri-time-line"></i> 3 分钟</div>
+                        <div class="nf-ai"><i class="ri-magic-line"></i> AI 组卷</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="stage-footer">
+                    <button class="btn-add-node">+ 添加阶段活动</button>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Floating AI Suggestion -->
+              <div class="ai-float">
+                <div class="ai-f-left">
+                  <div class="ai-f-tag"><i class="ri-magic-line"></i> AI 编排建议</div>
+                  <div class="ai-f-text">检测到课中环节互动密度较高，建议在环节 2 与 3 之间加入 2-3 分钟的思考停顿，提升学生参与质量。</div>
+                </div>
+                <div class="ai-f-actions">
+                  <div class="btn-outline-round" style="color:var(--brand); border-color:var(--brand);">应用建议</div>
+                  <div class="btn-outline-round" style="color:var(--text-muted); border-color:transparent; background:transparent;">忽略</div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Right Sidebar - Properties -->
+            <div class="prop-sidebar">
+              <div class="prop-scroll">
+                
+                <!-- Block A -->
+                <div class="prop-section">
+                  <div class="ps-header">
+                    <h3 class="ps-title">课程摘要</h3>
+                    <div class="ps-action">编辑</div>
+                  </div>
+                  <div class="kv-list">
+                    <div class="kv-item"><div class="kv-key">课题主题</div><div class="kv-val">Negotiating Delivery Terms</div></div>
+                    <div class="kv-item"><div class="kv-key">语言技能</div><div class="kv-val">口语 · 阅读 · 写作</div></div>
+                    <div class="kv-item"><div class="kv-key">核心能力</div><div class="kv-val">商务谈判 · 条款理解 · 书面沟通</div></div>
+                    <div class="kv-item"><div class="kv-key">教学重点</div><div class="kv-val">交货条款比较与协商表达运用</div></div>
+                    <div class="kv-item"><div class="kv-key">总时长</div><div class="kv-val">90 分钟 (2 课时)</div></div>
+                    <div class="kv-item"><div class="kv-key">关联目标</div><div class="kv-val">3 项教学目标</div></div>
+                  </div>
+                  <div style="text-align:right;"><span style="font-size:12px; color:var(--brand); cursor:pointer;">展开 <i class="ri-arrow-down-s-line"></i></span></div>
+                </div>
+
+                <!-- Block B -->
+                <div class="prop-section">
+                  <div class="ps-header">
+                    <h3 class="ps-title">已选资源 (6)</h3>
+                    <div class="ps-action">管理全部</div>
+                  </div>
+                  <div class="res-list">
+                    <div class="res-item">
+                      <div class="ri-left"><i class="ri-play-circle-line"></i> <span class="ri-name">Incoterms 2020 概览 (视频)</span></div>
+                      <div class="ri-right"><span class="r-tag" style="color:var(--orange);">视频</span> <span class="r-meta">08:24</span></div>
+                    </div>
+                    <div class="res-item">
+                      <div class="ri-left"><i class="ri-file-text-line"></i> <span class="ri-name">FOB 与 CIF 区别解读 (文档)</span></div>
+                      <div class="ri-right"><span class="r-tag" style="color:var(--brand);">论文</span> <i class="ri-arrow-right-s-line" style="color:var(--text-muted);"></i></div>
+                    </div>
+                    <div class="res-item">
+                      <div class="ri-left"><i class="ri-folder-open-line"></i> <span class="ri-name">交货条款案例库 (案例)</span></div>
+                      <div class="ri-right"><span class="r-tag" style="color:#14c9c9;">案例</span> <i class="ri-arrow-right-s-line" style="color:var(--text-muted);"></i></div>
+                    </div>
+                    <div class="res-item">
+                      <div class="ri-left"><i class="ri-file-word-line"></i> <span class="ri-name">商务邮件范例 20 篇 (文档)</span></div>
+                      <div class="ri-right"><span class="r-tag" style="color:var(--text-regular);">文档</span> <i class="ri-arrow-right-s-line" style="color:var(--text-muted);"></i></div>
+                    </div>
+                    <div class="res-item">
+                      <div class="ri-left"><i class="ri-headphone-line"></i> <span class="ri-name">谈判对话脚本 (音频)</span></div>
+                      <div class="ri-right"><span class="r-tag" style="color:#00b42a;">音频</span> <span class="r-meta">04:12</span></div>
+                    </div>
+                    <div class="res-item">
+                      <div class="ri-left"><i class="ri-newspaper-line"></i> <span class="ri-name">行业新闻: 全球供应链波动 (新闻)</span></div>
+                      <div class="ri-right"><span class="r-tag" style="color:var(--brand);">新闻</span> <i class="ri-arrow-right-s-line" style="color:var(--text-muted);"></i></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Block C -->
+                <div class="prop-section" style="border-bottom: none;">
+                  <div class="ps-header">
+                    <h3 class="ps-title">推荐资源</h3>
+                    <div class="ps-action">换一批</div>
+                  </div>
+                  <div class="res-list">
+                    <div class="res-item">
+                      <div class="ri-left"><i class="ri-earth-line"></i> <span class="ri-name">贸易术语演变趋势研究</span></div>
+                      <div class="ri-right"><span class="r-tag" style="color:var(--brand);">论文</span> <i class="ri-arrow-right-s-line" style="color:var(--text-muted);"></i></div>
+                    </div>
+                    <div class="res-item">
+                      <div class="ri-left"><i class="ri-folder-add-line"></i> <span class="ri-name">DDP 条款下风险转移案例</span></div>
+                      <div class="ri-right"><span class="r-tag" style="color:#14c9c9;">案例</span> <i class="ri-arrow-right-s-line" style="color:var(--text-muted);"></i></div>
+                    </div>
+                    <div class="res-item">
+                      <div class="ri-left"><i class="ri-video-add-line"></i> <span class="ri-name">商务谈判实战技巧 (视频)</span></div>
+                      <div class="ri-right"><span class="r-tag" style="color:var(--orange);">视频</span> <span class="r-meta">12:35</span></div>
+                    </div>
+                  </div>
+                  <div style="text-align:center; margin-top: 8px;"><span class="link-text" style="margin:0;">查看全部资源库 <i class="ri-arrow-right-line"></i></span></div>
+                </div>
+
+              </div>
+              
+              <!-- Footer Actions -->
+              <div class="prop-footer">
+                <div class="ps-title">发布控制</div>
+                <div class="pf-control">
+                  <div class="pf-row">
+                    <span>任务可见范围</span>
+                    <span>发布时间</span>
+                  </div>
+                  <div class="pf-inputs">
+                    <div class="pf-select">商务英语 202 班 <i class="ri-arrow-down-s-line"></i></div>
+                    <div class="pf-select"><i class="ri-calendar-line" style="color:var(--text-muted);"></i> 2026-04-22 08:00 <i class="ri-arrow-down-s-line"></i></div>
+                  </div>
+                </div>
+                <div style="margin-top: 8px;">
+                  <button class="btn-publish">发布并进入课堂 <i class="ri-play-circle-line" style="font-size:16px;"></i> <span class="divider"></span> <i class="ri-arrow-down-s-line"></i></button>
+                  <button class="btn-save-tpl">保存为模板</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <script src="common.js"></script>
+  </body>
+</html>

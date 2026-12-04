@@ -1,0 +1,443 @@
+[
+  {
+    "id": "B01",
+    "name": "受邀注册边界",
+    "expected": "缺少邀请的注册应拒绝",
+    "actual": {
+      "alice": 201,
+      "bob": 201
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B02",
+    "name": "材料列表需要登录",
+    "expected": "未认证应返回401",
+    "actual": 401,
+    "assessment": "符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B03",
+    "name": "双语文本导入与本人读取",
+    "expected": "返回持久化文档和非空句词结构",
+    "actual": {
+      "es_status": 200,
+      "fr_status": 200,
+      "es_sentences": 3,
+      "fr_sentences": 3
+    },
+    "assessment": "符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B04",
+    "name": "材料详情跨账号读取",
+    "expected": "另一账号应403或404",
+    "actual": 404,
+    "assessment": "符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B05",
+    "name": "点词接口的对象授权",
+    "expected": "匿名及其他用户不能获取私人材料词句",
+    "actual": {
+      "anonymous": 200,
+      "other_user": 200,
+      "sentence_returned": "Hola, niño."
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B06",
+    "name": "收藏笔记身份隔离",
+    "expected": "其他账号和匿名请求不可读取或修改A的记录",
+    "actual": {
+      "other_user_reads": true,
+      "anonymous_reads": true,
+      "other_user_update_status": 200,
+      "stored_user": "test_user"
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B07",
+    "name": "重建应用后材料与笔记保存",
+    "expected": "数据在新应用实例可找回；只验证保存不代表授权合格",
+    "actual": {
+      "document_status": 200,
+      "bookmark_survives": true
+    },
+    "assessment": "符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B08",
+    "name": "阅读页按词找笔记",
+    "expected": "content过滤只返回所选词；否则页面取首项会改错笔记",
+    "actual": [
+      "AUDIT_NOTE_SECOND",
+      "AUDIT_NOTE_FIRST"
+    ],
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B09",
+    "name": "会话历史的主体校验",
+    "expected": "匿名请求不能读取会话",
+    "actual": {
+      "status": 200,
+      "history_count": 2
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B10",
+    "name": "会话重启保存",
+    "expected": "原会话须持久找回",
+    "actual": {
+      "old_instance_messages": 2,
+      "fresh_instance_messages": 0
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B11",
+    "name": "AI超时状态",
+    "expected": "外部失败不能作为200正常回答或空解释成功",
+    "actual": {
+      "chat_status": 200,
+      "chat_body": {
+        "reply": "AI 服务调用异常：synthetic timeout",
+        "session_id": "67f8440f8ab64a268c948e78d7a7591c"
+      },
+      "deep_status": 200,
+      "deep_body": {
+        "explanation": "",
+        "source": "llm"
+      }
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B12",
+    "name": "导入请求幂等",
+    "expected": "同主体同键同负载返回同一个对象",
+    "actual": [
+      3,
+      4
+    ],
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B13",
+    "name": "退出后的会话撤销",
+    "expected": "退出后原凭证不再访问私人数据",
+    "actual": 200,
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B14",
+    "name": "网页超时返回",
+    "expected": "失败不得报成功",
+    "actual": {
+      "status": 500,
+      "body": {
+        "detail": "网页抓取或解析失败：synthetic URL timeout"
+      }
+    },
+    "assessment": "符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B15",
+    "name": "网页地址策略",
+    "expected": "私网目标应在实际请求前拒绝",
+    "actual": {
+      "mocked_http_target": "http://127.0.0.1/synthetic-only",
+      "text": "Contenido sintético",
+      "real_network": false
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B16",
+    "name": "数据库写入失败",
+    "expected": "应失败且不留下成功文档",
+    "actual": {
+      "status": 500,
+      "before": 4,
+      "after": 4,
+      "body": {
+        "error": "SYNTHETIC_COMMIT_FAILURE"
+      }
+    },
+    "assessment": "符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B17",
+    "name": "法语模型缺失时的行为",
+    "expected": "应停用法语分析，不能换成西语",
+    "actual": {
+      "load_attempts": [
+        "fr_core_news_sm",
+        "es_core_news_sm"
+      ],
+      "returned_language": "es"
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B18",
+    "name": "未知语种",
+    "expected": "应明确拒绝或无结果",
+    "actual": {
+      "returned_language": "es"
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B19",
+    "name": "单段Unicode位置",
+    "expected": "码点半开区间切片等于token原词",
+    "actual": {
+      "es": {
+        "tokens": 9,
+        "slices_match": true,
+        "contains_decomposed_input": true,
+        "cleaner_outputs_nfc": false
+      },
+      "fr": {
+        "tokens": 9,
+        "slices_match": true,
+        "contains_decomposed_input": true,
+        "cleaner_outputs_nfc": false
+      }
+    },
+    "assessment": "符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B20",
+    "name": "规范文本NFC",
+    "expected": "输入组合字符应归一化为NFC",
+    "actual": {
+      "es": {
+        "tokens": 9,
+        "slices_match": true,
+        "contains_decomposed_input": true,
+        "cleaner_outputs_nfc": false
+      },
+      "fr": {
+        "tokens": 9,
+        "slices_match": true,
+        "contains_decomposed_input": true,
+        "cleaner_outputs_nfc": false
+      }
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B21",
+    "name": "多段位置坐标",
+    "expected": "全文位置不应在每段重置且char_pos能唯一定位首段",
+    "actual": {
+      "sentence_starts": [
+        0,
+        0
+      ],
+      "position_zero_word": "Bonjour"
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B22",
+    "name": "本地双语查词与lemma候选",
+    "expected": "西法均可本地命中，lemma查询可复用",
+    "actual": {
+      "samples": {
+        "es": [
+          {
+            "pos": "动词",
+            "definition": "谈话；说话",
+            "example": "¿Puedo hablar con la Sra. Brown?"
+          },
+          {
+            "pos": "动词",
+            "definition": "讲话说",
+            "example": "¿Puedo hablar con la Sra. Brown?"
+          }
+        ],
+        "fr": [
+          {
+            "pos": "动词",
+            "definition": "speak; talk",
+            "example": ""
+          }
+        ]
+      },
+      "lemma_matches": true
+    },
+    "assessment": "符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B23",
+    "name": "规则动词样本",
+    "expected": "hablar=hablo，parler=parle（仅两个样本）",
+    "actual": {
+      "es": "hablo",
+      "fr": "parle"
+    },
+    "assessment": "符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B24",
+    "name": "规则引擎不能冒充完整变位词典",
+    "expected": "不规则pensar/aller应正确或明确未知",
+    "actual": {
+      "es_pensar": {
+        "present": {
+          "yo": "penso",
+          "tu": "pensas",
+          "el": "pensa",
+          "nosotros": "pensamos",
+          "vosotros": "pensáis",
+          "ellos": "pensan"
+        },
+        "past": {
+          "yo": "pensé",
+          "tu": "pensaste",
+          "el": "pensó",
+          "nosotros": "pensamos",
+          "vosotros": "pensasteis",
+          "ellos": "pensaron"
+        },
+        "future": {
+          "yo": "pensaré",
+          "tu": "pensarás",
+          "el": "pensará",
+          "nosotros": "pensaremos",
+          "vosotros": "pensaréis",
+          "ellos": "pensarán"
+        }
+      },
+      "fr_aller": {
+        "present": {
+          "je": "alle",
+          "tu": "alles",
+          "il": "alle",
+          "nous": "allons",
+          "vous": "allez",
+          "ils": "allent"
+        }
+      }
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B25",
+    "name": "分析器无结果时导入状态",
+    "expected": "分析失败应有明确失败状态",
+    "actual": {
+      "status": 200,
+      "sentences": []
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B26",
+    "name": "视觉识别无输出时导入状态",
+    "expected": "所有页失败不应成功落库",
+    "actual": {
+      "status": 200,
+      "body": {
+        "id": 6,
+        "message": "Success",
+        "sentences": []
+      }
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B27",
+    "name": "声明依赖下TTS接口",
+    "expected": "声明支持的语音路由应存在",
+    "actual": 404,
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B28",
+    "name": "删除后的缓存读取",
+    "expected": "删除后不可从点词缓存继续取回正文",
+    "actual": {
+      "delete_status": 200,
+      "lookup_status": 200,
+      "sentence": "Hola, niño."
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  },
+  {
+    "id": "B29",
+    "name": "持久来源与原文版本",
+    "expected": "需保留原件/规范正文/版本及来源关联",
+    "actual": {
+      "tables": [
+        "bookmarks",
+        "document",
+        "user"
+      ],
+      "document_fields": [
+        "create_time",
+        "filename",
+        "id",
+        "level",
+        "material",
+        "ocr_language_used",
+        "original_url",
+        "purpose",
+        "source_type",
+        "target_language",
+        "text_length",
+        "title",
+        "user_id"
+      ],
+      "raw_text_in_blocks": false
+    },
+    "assessment": "不符合",
+    "kind": "runtime-schema"
+  },
+  {
+    "id": "B30",
+    "name": "网页来源保存",
+    "expected": "原始URL应持久可追溯",
+    "actual": {
+      "filename": "https://example.invalid/source",
+      "original_url": null
+    },
+    "assessment": "不符合",
+    "kind": "runtime"
+  }
+]

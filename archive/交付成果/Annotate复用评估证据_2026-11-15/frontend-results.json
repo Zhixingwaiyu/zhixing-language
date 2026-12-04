@@ -1,0 +1,129 @@
+[
+  {
+    "id": "F01",
+    "name": "材料列表语言筛选契约",
+    "expected": "后端列表应提供语言且界面映射为法语",
+    "actual": {
+      "minimalListMapping": {
+        "id": 1,
+        "title": "Synthetic French",
+        "language": "外语",
+        "languageCode": "spanish",
+        "pageCount": 1,
+        "sourceType": "file",
+        "updatedAt": "20772 天前",
+        "progressPercent": 0,
+        "createTime": 1
+      },
+      "lowercaseFrenchLabel": "french"
+    },
+    "assessment": "不符合",
+    "kind": "source-function-or-SSR"
+  },
+  {
+    "id": "F02",
+    "name": "变位响应与React渲染",
+    "expected": "时态-人称嵌套对象应正确展开为文本",
+    "actual": {
+      "flattenOutput": [
+        {
+          "pronoun": "present",
+          "form": {
+            "yo": "hablo",
+            "tu": "hablas"
+          }
+        }
+      ],
+      "renderError": "Objects are not valid as a React child (found: object with keys {yo, tu}). If you meant to render a collection of children, use an array instead."
+    },
+    "assessment": "不符合",
+    "kind": "source-function-or-SSR"
+  },
+  {
+    "id": "F03",
+    "name": "收藏语种编码",
+    "expected": "保存语种应统一为es/fr/en",
+    "actual": {
+      "spanish": "span",
+      "french": "french",
+      "english": "engl"
+    },
+    "assessment": "不符合",
+    "kind": "source-function-or-SSR"
+  },
+  {
+    "id": "F04",
+    "name": "前端收藏请求与后端默认主体",
+    "expected": "已登录请求不得落到共享test_user；结合B06评判",
+    "actual": {
+      "requests": [
+        {
+          "url": "/api/chat/bookmark",
+          "method": "POST",
+          "body": {
+            "content": "synthetic",
+            "item_type": "word",
+            "sentence": "",
+            "paragraph": "",
+            "language": "es",
+            "doc_id": null,
+            "note": ""
+          }
+        },
+        {
+          "url": "/api/chat/bookmark?page=1&per_page=50&language=es&content=synthetic",
+          "method": "GET",
+          "body": null
+        }
+      ],
+      "frontendSendsUserId": false
+    },
+    "assessment": "不符合",
+    "kind": "contract-observation-with-B06"
+  },
+  {
+    "id": "F05",
+    "name": "Markdown组件基础安全呈现",
+    "expected": "保留加粗且不生成可执行script或javascript链接",
+    "actual": {
+      "html": "<div class=\"markdown-body \"><p><strong>Hola</strong></p>\n&lt;script&gt;alert(1)&lt;/script&gt;\n<p><a href=\"\">bad</a></p></div>"
+    },
+    "assessment": "符合",
+    "kind": "source-function-or-SSR"
+  },
+  {
+    "id": "F06",
+    "name": "通用空状态和按钮组件",
+    "expected": "空状态文案可配置，禁用状态输出到按钮",
+    "actual": {
+      "html": "<div><div class=\"empty-block\"><div class=\"empty-block__title\">暂无内容</div><div class=\"empty-block__hint\">调整筛选</div></div><button class=\"button\" type=\"button\" disabled=\"\">保存</button></div>"
+    },
+    "assessment": "符合",
+    "kind": "source-function-or-SSR"
+  },
+  {
+    "id": "F07",
+    "name": "复习评分持久化",
+    "expected": "认识/模糊/不认识应保存并参与下次调度",
+    "actual": {
+      "actualRateFunction": "function rate(action) {\r\n    setStats((current) => ({ ...current, [action]: current[action] + 1 }))\r\n    setFlipped(false)\r\n    setCurrentIndex((value) => value + 1)\r\n  }",
+      "hasPersistenceCall": false
+    },
+    "assessment": "不符合",
+    "kind": "static-source-path"
+  },
+  {
+    "id": "F08",
+    "name": "学习统计的真实性",
+    "expected": "时长/连续学习天数应来自真实事件记录",
+    "actual": {
+      "derivedMetrics": [
+        "const streakDays = guestMode ? 7 : Math.max(1, stats.docs)",
+        "const learnedMinutes = guestMode ? 22 : Math.max(0, stats.docs * 8)",
+        "const progressPercent = guestMode ? 68 : Math.min(100, stats.docs * 18)"
+      ]
+    },
+    "assessment": "不符合",
+    "kind": "static-source-path"
+  }
+]

@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>智语课堂品牌视觉系统展示</title>
+    <style>
+      :root {
+        --bg: #f3f6fb;
+        --surface: rgba(255, 255, 255, 0.88);
+        --surface-strong: #ffffff;
+        --line: #d7e0f0;
+        --line-strong: #c7d4ea;
+        --text: #10275b;
+        --text-soft: #5d7197;
+        --primary: #1d4ed8;
+        --primary-dark: #0f2d6d;
+        --cyan: #27aeb9;
+        --shadow: 0 24px 60px rgba(19, 45, 105, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at top left, rgba(29, 78, 216, 0.08), transparent 32%),
+          radial-gradient(circle at top right, rgba(39, 174, 185, 0.08), transparent 28%),
+          linear-gradient(180deg, #f8fbff 0%, var(--bg) 100%);
+      }
+
+      .shell {
+        width: min(1320px, calc(100% - 48px));
+        margin: 0 auto;
+        padding: 40px 0 64px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+        padding: 36px;
+        border: 1px solid rgba(199, 212, 234, 0.72);
+        border-radius: 28px;
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(245, 249, 255, 0.94));
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: auto -10% -35% auto;
+        width: 420px;
+        height: 420px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(29, 78, 216, 0.12), transparent 70%);
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 36px;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      }
+
+      h1 {
+        margin: 0 0 14px;
+        font-size: 44px;
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+      }
+
+      .hero p {
+        margin: 0;
+        max-width: 720px;
+        color: var(--text-soft);
+        font-size: 17px;
+        line-height: 1.8;
+      }
+
+      .hero-meta {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 24px;
+      }
+
+      .meta-card {
+        padding: 16px 18px;
+        border: 1px solid rgba(199, 212, 234, 0.84);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.82);
+      }
+
+      .meta-label {
+        margin-bottom: 6px;
+        color: var(--text-soft);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .meta-value {
+        font-size: 17px;
+        font-weight: 700;
+      }
+
+      .hero-art {
+        display: grid;
+        place-items: center;
+        padding: 24px;
+        border-radius: 24px;
+        background: linear-gradient(180deg, #112a62 0%, #0c1c41 100%);
+        min-height: 320px;
+      }
+
+      .hero-art img {
+        max-width: 100%;
+        width: 360px;
+        filter: drop-shadow(0 22px 30px rgba(0, 0, 0, 0.32));
+      }
+
+      .section {
+        margin-top: 28px;
+        padding: 28px;
+        border: 1px solid rgba(199, 212, 234, 0.72);
+        border-radius: 24px;
+        background: var(--surface);
+        box-shadow: 0 20px 40px rgba(19, 45, 105, 0.06);
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        gap: 16px;
+        margin-bottom: 22px;
+      }
+
+      .section-kicker {
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      h2 {
+        margin: 6px 0 0;
+        font-size: 30px;
+        line-height: 1.18;
+      }
+
+      .section-desc {
+        max-width: 700px;
+        color: var(--text-soft);
+        font-size: 15px;
+        line-height: 1.8;
+      }
+
+      .image-panel {
+        overflow: hidden;
+        border: 1px solid rgba(199, 212, 234, 0.84);
+        border-radius: 22px;
+        background: var(--surface-strong);
+      }
+
+      .image-panel img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .asset-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .asset-card {
+        padding: 20px;
+        border: 1px solid rgba(199, 212, 234, 0.84);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .asset-card h3 {
+        margin: 0 0 10px;
+        font-size: 18px;
+      }
+
+      .asset-card p {
+        margin: 0 0 14px;
+        color: var(--text-soft);
+        font-size: 14px;
+        line-height: 1.7;
+      }
+
+      .asset-card code {
+        display: inline-block;
+        padding: 8px 10px;
+        border-radius: 12px;
+        background: #eef4ff;
+        color: var(--primary-dark);
+        font-family: "Consolas", "Courier New", monospace;
+        font-size: 12px;
+        word-break: break-all;
+      }
+
+      .preview-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+
+      .preview-card {
+        padding: 20px;
+        border: 1px solid rgba(199, 212, 234, 0.84);
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .preview-card.dark {
+        background: linear-gradient(180deg, #132a61, #0d1d41);
+      }
+
+      .preview-card h3 {
+        margin: 0 0 14px;
+        font-size: 18px;
+      }
+
+      .preview-card.dark h3 {
+        color: #e8efff;
+      }
+
+      .preview-card img {
+        display: block;
+        max-width: 100%;
+        width: 280px;
+        margin: 0 auto;
+      }
+
+      .footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-top: 28px;
+        padding: 18px 22px;
+        border-radius: 18px;
+        background: #0f2d6d;
+        color: #eef4ff;
+      }
+
+      .footer-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .footer-brand img {
+        width: 42px;
+        height: auto;
+      }
+
+      .footer-meta {
+        color: rgba(232, 239, 255, 0.8);
+        font-size: 13px;
+        letter-spacing: 0.04em;
+      }
+
+      @media (max-width: 1080px) {
+        .hero,
+        .preview-row,
+        .asset-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-meta {
+          grid-template-columns: 1fr;
+        }
+
+        .shell {
+          width: min(100% - 24px, 1320px);
+          padding-top: 20px;
+        }
+
+        h1 {
+          font-size: 34px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <div>
+          <div class="eyebrow">Brand Visual System</div>
+          <h1>智语课堂品牌视觉系统展示</h1>
+          <p>
+            当前页面已切回更适合阅读与归档的旧版滚动展示结构。后续你发来的视觉系统 PNG，
+            我会按正式命名规范收进品牌资产目录，并逐步替换成完整的品牌手册资产页。
+          </p>
+          <div class="hero-meta">
+            <div class="meta-card">
+              <div class="meta-label">主品牌</div>
+              <div class="meta-value">智语课堂</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">展示形态</div>
+              <div class="meta-value">旧版滚动资产页</div>
+            </div>
+            <div class="meta-card">
+              <div class="meta-label">更新日期</div>
+              <div class="meta-value">2026.04.20</div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-art">
+          <img
+            src="../../assets/brand/zhiyu-classroom-logo-primary-dark.png"
+            alt="智语课堂 logo"
+          />
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 System Image</div>
+            <h2>品牌标识系统</h2>
+          </div>
+          <div class="section-desc">
+            已按正式资产文件收录。当前这张图可作为后续 logo 使用规则、组合样式与禁用示例的主说明图。
+          </div>
+        </div>
+        <div class="image-panel">
+          <img
+            src="../../assets/brand/guidelines/zhiyu-classroom-brand-logo-system-v1.png"
+            alt="智语课堂品牌标识系统"
+          />
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 System Image</div>
+            <h2>品牌色彩系统</h2>
+          </div>
+          <div class="section-desc">
+            主色、辅助色、中性色阶与应用比例现已作为正式 PNG 资产存档，适合后续继续扩展到 tokens、组件主题与展示页局部规范。
+          </div>
+        </div>
+        <div class="image-panel">
+          <img
+            src="../../assets/brand/guidelines/zhiyu-classroom-brand-color-system-v1.png"
+            alt="智语课堂品牌色彩系统"
+          />
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 Asset Registry</div>
+            <h2>当前品牌资产归档</h2>
+          </div>
+          <div class="section-desc">
+            后面你继续发 PNG，我就沿着这一套目录和命名方式往下补，不会再散落在下载目录里。
+          </div>
+        </div>
+        <div class="asset-grid">
+          <article class="asset-card">
+            <h3>主 Logo</h3>
+            <p>当前已接入展示页的深色版主标，适合深色底板展示与品牌封面场景。</p>
+            <code>assets/brand/zhiyu-classroom-logo-primary-dark.png</code>
+          </article>
+          <article class="asset-card">
+            <h3>品牌标识系统图</h3>
+            <p>收录 logo 组合、深色应用、最小尺寸与禁用示例，适合作为 logo 使用规范母图。</p>
+            <code>assets/brand/guidelines/zhiyu-classroom-brand-logo-system-v1.png</code>
+          </article>
+          <article class="asset-card">
+            <h3>品牌色彩系统图</h3>
+            <p>收录主色、功能色、中性色阶与应用比例，适合作为色彩手册与界面色彩依据。</p>
+            <code>assets/brand/guidelines/zhiyu-classroom-brand-color-system-v1.png</code>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 Quick Preview</div>
+            <h2>资产预览</h2>
+          </div>
+          <div class="section-desc">
+            为了方便后续继续对照品牌资产，这里保留深色与浅色两种展示位，避免 logo 单独查看时失真。
+          </div>
+        </div>
+        <div class="preview-row">
+          <article class="preview-card dark">
+            <h3>深色承载预览</h3>
+            <img
+              src="../../assets/brand/zhiyu-classroom-logo-primary-dark.png"
+              alt="智语课堂深色版 logo"
+            />
+          </article>
+          <article class="preview-card">
+            <h3>品牌资产页预览</h3>
+            <img
+              src="../../assets/brand/guidelines/zhiyu-classroom-brand-logo-system-v1.png"
+              alt="智语课堂品牌标识系统缩略图"
+            />
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-brand">
+          <img
+            src="../../assets/brand/zhiyu-classroom-logo-primary-dark.png"
+            alt="智语课堂 logo"
+          />
+          <div>智语课堂品牌视觉系统展示</div>
+        </div>
+        <div class="footer-meta">BRAND VISUAL SYSTEM | V1.0 | 2026.04</div>
+      </footer>
+    </main>
+  </body>
+</html>

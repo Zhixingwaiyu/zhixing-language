@@ -1,0 +1,4408 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-04",
+  "timezone": "Asia/Shanghai",
+  "status": "staged_byte_identical_ready_for_first_commit_no_commit_no_remote",
+  "source_commit": "7306bd98cfd23de4c3e9d67a37f3c22017e85826",
+  "source_branch": "main",
+  "source_history_scope": "controlled_local_archive_only",
+  "source_tag": "pre-cleanup-baseline",
+  "baseline_count": 220,
+  "candidate_count_excluding_git": 222,
+  "unchanged_baseline_count": 199,
+  "modified_baseline_count": 21,
+  "added_count": 2,
+  "authorization_basis": "2026-12-04项目负责人本轮人工确认五类资源可互联网公开分发；沿用既有署名及授权条件，不新增许可证",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "status": "modified",
+      "source": {
+        "size": 186,
+        "sha256": "9470f71fc05088518787f508c13daf61dd26f94cb80c456a296b5801036152ba"
+      },
+      "public": {
+        "size": 269,
+        "sha256": "1f58fce2294a8088187dc010eedd3552227cd4b59b9581ed9e7431a28faa6bd5"
+      },
+      "reasons": [
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+      ]
+    },
+    {
+      "path": ".gitignore",
+      "status": "modified",
+      "source": {
+        "size": 3291,
+        "sha256": "d287b41d55a2bdfee7a004ac27ce4b53860d41cc38e89e46b8c8b19c9c8eeaa6"
+      },
+      "public": {
+        "size": 3610,
+        "sha256": "7dd7fbdc2d374c33c3b634b7ec7e0f8184c0f6162a1230e424fc14d316af0c6f"
+      },
+      "reasons": [
+        "更新已完成处置说明，所有忽略规则和PR资源哈希保持原值",
+        "2026-12-04最后状态同步：Word人工验收通过、公开身份已配置、安全检查已完成无阻断项；不记录实际邮箱"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/05_所依托项目_Annotate语笺/03_程序源码与GitHub/00_程序交接说明.md",
+      "status": "unchanged",
+      "source": {
+        "size": 1032,
+        "sha256": "f1e226fb025a9a2cf67605281cef4ba242654c2bc29c53cd2bdf72d2a4de5ba4"
+      },
+      "public": {
+        "sha256": "f1e226fb025a9a2cf67605281cef4ba242654c2bc29c53cd2bdf72d2a4de5ba4",
+        "size": 1032
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/05_所依托项目_Annotate语笺/03_程序源码与GitHub/GitHub仓库.url",
+      "status": "unchanged",
+      "source": {
+        "size": 65,
+        "sha256": "8c7f7688ed246fd333b1f80a7ae4c26c42e1d6dc5222af7d699b885aaacf8cee"
+      },
+      "public": {
+        "sha256": "8c7f7688ed246fd333b1f80a7ae4c26c42e1d6dc5222af7d699b885aaacf8cee",
+        "size": 65
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/00_程序交接与进度说明.md",
+      "status": "unchanged",
+      "source": {
+        "size": 823,
+        "sha256": "f6ba2dff82db0f5323344fb2bbafc58ddf31bf397a5453c0eded014283d9aafc"
+      },
+      "public": {
+        "sha256": "f6ba2dff82db0f5323344fb2bbafc58ddf31bf397a5453c0eded014283d9aafc",
+        "size": 823
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/.gitignore",
+      "status": "unchanged",
+      "source": {
+        "size": 164,
+        "sha256": "aaa0de9879a31b8f89ec9844baf12258a9d139fa195ffac77c860fedc2a6c595"
+      },
+      "public": {
+        "sha256": "aaa0de9879a31b8f89ec9844baf12258a9d139fa195ffac77c860fedc2a6c595",
+        "size": 164
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/AGENTS.md",
+      "status": "unchanged",
+      "source": {
+        "size": 1341,
+        "sha256": "90f3d4e062cffddbbb10d3c90b941b294adb3f46ef5cbab34a1b0bbb870ee857"
+      },
+      "public": {
+        "sha256": "90f3d4e062cffddbbb10d3c90b941b294adb3f46ef5cbab34a1b0bbb870ee857",
+        "size": 1341
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/README.md",
+      "status": "unchanged",
+      "source": {
+        "size": 1179,
+        "sha256": "6fd6d0242376753776e435ceb85aed6cdeb95916c5429b4b1ab407ec2e09dc6b"
+      },
+      "public": {
+        "sha256": "6fd6d0242376753776e435ceb85aed6cdeb95916c5429b4b1ab407ec2e09dc6b",
+        "size": 1179
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/README.md",
+      "status": "unchanged",
+      "source": {
+        "size": 857,
+        "sha256": "c65efc2f323b3abfccb18403ac7b37bc5dcf89626b7ffe612692372336d8ddd3"
+      },
+      "public": {
+        "sha256": "c65efc2f323b3abfccb18403ac7b37bc5dcf89626b7ffe612692372336d8ddd3",
+        "size": 857
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/brand/guidelines/zhiyu-classroom-brand-color-system-v1.pdf",
+      "status": "unchanged",
+      "source": {
+        "size": 4996743,
+        "sha256": "b213b35c2c62ddb7d31b4ea0852c66d33f844ca5cd7a1c7140ac5bc7ebae3081"
+      },
+      "public": {
+        "sha256": "b213b35c2c62ddb7d31b4ea0852c66d33f844ca5cd7a1c7140ac5bc7ebae3081",
+        "size": 4996743
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/brand/guidelines/zhiyu-classroom-brand-color-system-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 783774,
+        "sha256": "1021dd45276f26d0e7e3b620e005ae41e26b4bb2b79e5f8225a2a0a000570053"
+      },
+      "public": {
+        "sha256": "1021dd45276f26d0e7e3b620e005ae41e26b4bb2b79e5f8225a2a0a000570053",
+        "size": 783774
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/brand/guidelines/zhiyu-classroom-brand-container-system-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 674242,
+        "sha256": "730d37f5c82fe882e1a5ea24a04ff6e65a3604ce30ca6c3743c826d76a7171aa"
+      },
+      "public": {
+        "sha256": "730d37f5c82fe882e1a5ea24a04ff6e65a3604ce30ca6c3743c826d76a7171aa",
+        "size": 674242
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/brand/guidelines/zhiyu-classroom-brand-icon-system-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 735454,
+        "sha256": "3e711eebd215f6b9469ee6a3afbcec400167c8a45423436b429ca6ae94a2d4c9"
+      },
+      "public": {
+        "sha256": "3e711eebd215f6b9469ee6a3afbcec400167c8a45423436b429ca6ae94a2d4c9",
+        "size": 735454
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/brand/guidelines/zhiyu-classroom-brand-layout-spacing-system-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 793528,
+        "sha256": "2ebef80bd5c2b3dbf623092bc719c3d4c4e82d33c9f5057d0348ee9620945764"
+      },
+      "public": {
+        "sha256": "2ebef80bd5c2b3dbf623092bc719c3d4c4e82d33c9f5057d0348ee9620945764",
+        "size": 793528
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/brand/guidelines/zhiyu-classroom-brand-logo-system-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 666543,
+        "sha256": "e01b35c3265575f925e748bd98a3796be6dbd3d6883cb1a5b92afd481b3b2af8"
+      },
+      "public": {
+        "sha256": "e01b35c3265575f925e748bd98a3796be6dbd3d6883cb1a5b92afd481b3b2af8",
+        "size": 666543
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/brand/guidelines/zhiyu-classroom-brand-typography-system-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 763310,
+        "sha256": "8cd2e3c004b4fcb3e98810e16f73b610a9bd001ca3e7aee703527989dea03fe9"
+      },
+      "public": {
+        "sha256": "8cd2e3c004b4fcb3e98810e16f73b610a9bd001ca3e7aee703527989dea03fe9",
+        "size": 763310
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/brand/guidelines/zhiyu-classroom-brand-visual-motion-guidelines-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 800379,
+        "sha256": "9ea64413436ce51ec7152f460f29fef4f631f41278e162e87d84fe1f13db5309"
+      },
+      "public": {
+        "sha256": "9ea64413436ce51ec7152f460f29fef4f631f41278e162e87d84fe1f13db5309",
+        "size": 800379
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/brand/zhiyu-classroom-logo-primary-dark.png",
+      "status": "unchanged",
+      "source": {
+        "size": 272125,
+        "sha256": "101370a68f5da6976d3610a268983619c0777f944dc2cc2d463e85683c8a84fc"
+      },
+      "public": {
+        "sha256": "101370a68f5da6976d3610a268983619c0777f944dc2cc2d463e85683c8a84fc",
+        "size": 272125
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/demo-screens/zhiyu-classroom-demo-ai-plan-generation-v1.pdf",
+      "status": "unchanged",
+      "source": {
+        "size": 4498213,
+        "sha256": "32360a98e98bba16a03dcbfd81f37b3abd502ff9f47aaf37ffb21126b691a12d"
+      },
+      "public": {
+        "sha256": "32360a98e98bba16a03dcbfd81f37b3abd502ff9f47aaf37ffb21126b691a12d",
+        "size": 4498213
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/demo-screens/zhiyu-classroom-demo-ai-plan-generation-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 781501,
+        "sha256": "0f0663d09deead150b922f9ce81fc95cb8a44d9eb3b6ee2b669ca2822236050b"
+      },
+      "public": {
+        "sha256": "0f0663d09deead150b922f9ce81fc95cb8a44d9eb3b6ee2b669ca2822236050b",
+        "size": 781501
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/demo-screens/zhiyu-classroom-demo-goal-weight-setting-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 667161,
+        "sha256": "c2c3e0bf956e364496f4be3ea4dd3790a5908a8dc96e04f5fe34211b26415e4a"
+      },
+      "public": {
+        "sha256": "c2c3e0bf956e364496f4be3ea4dd3790a5908a8dc96e04f5fe34211b26415e4a",
+        "size": 667161
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/demo-screens/zhiyu-classroom-demo-in-class-realtime-assist-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 729190,
+        "sha256": "2af4f3b81fa0671ed51785be4da9980f3c86167f66b9a43288c8289dcee13d8f"
+      },
+      "public": {
+        "sha256": "2af4f3b81fa0671ed51785be4da9980f3c86167f66b9a43288c8289dcee13d8f",
+        "size": 729190
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/demo-screens/zhiyu-classroom-demo-post-class-analysis-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 760005,
+        "sha256": "0c39b3b62f7c01196303efccae07944027f036078f44b74617b536e0b398f1e9"
+      },
+      "public": {
+        "sha256": "0c39b3b62f7c01196303efccae07944027f036078f44b74617b536e0b398f1e9",
+        "size": 760005
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/demo-screens/zhiyu-classroom-demo-student-learning-page-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 641962,
+        "sha256": "3e5d671df8c58b3aa944fcb57297ee2daf8d372847ec17909d40f678579ee5fb"
+      },
+      "public": {
+        "sha256": "3e5d671df8c58b3aa944fcb57297ee2daf8d372847ec17909d40f678579ee5fb",
+        "size": 641962
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/demo-screens/zhiyu-classroom-demo-teacher-lesson-entry-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 754378,
+        "sha256": "fce98e32cdb5f12cd3f71ffebdbb29de3f0b95d899e289b978e651817cd88012"
+      },
+      "public": {
+        "sha256": "fce98e32cdb5f12cd3f71ffebdbb29de3f0b95d899e289b978e651817cd88012",
+        "size": 754378
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/assets/demo-screens/zhiyu-classroom-demo-workflow-orchestration-v1.png",
+      "status": "unchanged",
+      "source": {
+        "size": 691736,
+        "sha256": "9c3b5820b81660969e36647d30b7ed5f1f40865832e17afdf776448dc3d04ea1"
+      },
+      "public": {
+        "sha256": "9c3b5820b81660969e36647d30b7ed5f1f40865832e17afdf776448dc3d04ea1",
+        "size": 691736
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/backend/README.md",
+      "status": "unchanged",
+      "source": {
+        "size": 764,
+        "sha256": "421a063e5f6959f5fc3a15aa0e6d19c380411ffb4e282190dc7c51a707c8c659"
+      },
+      "public": {
+        "sha256": "421a063e5f6959f5fc3a15aa0e6d19c380411ffb4e282190dc7c51a707c8c659",
+        "size": 764
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/backend/architecture-note.md",
+      "status": "unchanged",
+      "source": {
+        "size": 759,
+        "sha256": "cca735035d1355f12a9d44fc7caa69d30b1e50ce8f82cfab713ed60f93d24800"
+      },
+      "public": {
+        "sha256": "cca735035d1355f12a9d44fc7caa69d30b1e50ce8f82cfab713ed60f93d24800",
+        "size": 759
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/README.md",
+      "status": "unchanged",
+      "source": {
+        "size": 677,
+        "sha256": "f88ec3136f75a8cbb286d54180c46d0ee4cf9b7bfbc50ce319b9f5e4e9a4a230"
+      },
+      "public": {
+        "sha256": "f88ec3136f75a8cbb286d54180c46d0ee4cf9b7bfbc50ce319b9f5e4e9a4a230",
+        "size": 677
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/brand-system-showcase.html",
+      "status": "unchanged",
+      "source": {
+        "size": 13109,
+        "sha256": "fc9b8406547a7683f2c7d646574d62810b070eb33e07123aa5ce665911ae3b9c"
+      },
+      "public": {
+        "sha256": "fc9b8406547a7683f2c7d646574d62810b070eb33e07123aa5ce665911ae3b9c",
+        "size": 13109
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/logo/横版",
+      "status": "unchanged",
+      "source": {
+        "size": 243223,
+        "sha256": "280b4a6a60c2de7e53d73beaf792c8200965bc5676fdaa5e3ba75b94b5598fba"
+      },
+      "public": {
+        "sha256": "280b4a6a60c2de7e53d73beaf792c8200965bc5676fdaa5e3ba75b94b5598fba",
+        "size": 243223
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/logo/竖版.png",
+      "status": "unchanged",
+      "source": {
+        "size": 395302,
+        "sha256": "09b498c04a0217a9621073165915b456c315b4612819f78397cf3f992eede6c4"
+      },
+      "public": {
+        "sha256": "09b498c04a0217a9621073165915b456c315b4612819f78397cf3f992eede6c4",
+        "size": 395302
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/picture/1.jpg",
+      "status": "unchanged",
+      "source": {
+        "size": 621992,
+        "sha256": "6f0332b10dbc2f10ef20df33b765d49489e379e6b6aeb6c489be1dcbe1194879"
+      },
+      "public": {
+        "sha256": "6f0332b10dbc2f10ef20df33b765d49489e379e6b6aeb6c489be1dcbe1194879",
+        "size": 621992
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/picture/2.png",
+      "status": "unchanged",
+      "source": {
+        "size": 674551,
+        "sha256": "5b03c8cae46ec8e587c8dad099886fb450f000efa3c40a34fde480299a63d7bc"
+      },
+      "public": {
+        "sha256": "5b03c8cae46ec8e587c8dad099886fb450f000efa3c40a34fde480299a63d7bc",
+        "size": 674551
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/Learning Platform.html",
+      "status": "unchanged",
+      "source": {
+        "size": 45806,
+        "sha256": "ebfd5adf67148a70accff1fc363151455e9778baafd349478bb5090e28a942fa"
+      },
+      "public": {
+        "sha256": "ebfd5adf67148a70accff1fc363151455e9778baafd349478bb5090e28a942fa",
+        "size": 45806
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/Live Assistant.html",
+      "status": "unchanged",
+      "source": {
+        "size": 43152,
+        "sha256": "405d3dd055c8c222f32805d42a649140d48a8f8e86d5238571cbf17783707e27"
+      },
+      "public": {
+        "sha256": "405d3dd055c8c222f32805d42a649140d48a8f8e86d5238571cbf17783707e27",
+        "size": 43152
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/My Resources.html",
+      "status": "unchanged",
+      "source": {
+        "size": 24363,
+        "sha256": "281b89d18ffae63848dcd8f24b8947262c2bea474fdc39d76b998b40f9b658c2"
+      },
+      "public": {
+        "sha256": "281b89d18ffae63848dcd8f24b8947262c2bea474fdc39d76b998b40f9b658c2",
+        "size": 24363
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/Plan Generator.html",
+      "status": "unchanged",
+      "source": {
+        "size": 34181,
+        "sha256": "ca9ce8090be4d08344d02de99ba1e79f2925eabb0310144a504c42fbb844bec1"
+      },
+      "public": {
+        "sha256": "ca9ce8090be4d08344d02de99ba1e79f2925eabb0310144a504c42fbb844bec1",
+        "size": 34181
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/Post-Class Analysis.html",
+      "status": "unchanged",
+      "source": {
+        "size": 33775,
+        "sha256": "a5d9c7007f62b091aab4787f27773925c5f8d6dbbc4a4797a92a09accdbb58a7"
+      },
+      "public": {
+        "sha256": "a5d9c7007f62b091aab4787f27773925c5f8d6dbbc4a4797a92a09accdbb58a7",
+        "size": 33775
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/Student Portal.html",
+      "status": "unchanged",
+      "source": {
+        "size": 20235,
+        "sha256": "272cf9902012bc90c59e4ba3d35ad21e06730934e33db6ba0bbb8a9fcaa3517e"
+      },
+      "public": {
+        "sha256": "272cf9902012bc90c59e4ba3d35ad21e06730934e33db6ba0bbb8a9fcaa3517e",
+        "size": 20235
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/Target Settings.html",
+      "status": "unchanged",
+      "source": {
+        "size": 29039,
+        "sha256": "7eb78f59567412877e6df3501cf6c303bada4bd2896cdb73d1f7e1306985b577"
+      },
+      "public": {
+        "sha256": "7eb78f59567412877e6df3501cf6c303bada4bd2896cdb73d1f7e1306985b577",
+        "size": 29039
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/Task Center.html",
+      "status": "unchanged",
+      "source": {
+        "size": 16778,
+        "sha256": "2321c2b30e81497d1dbb12e97fb6b72097950aaf00af230df2f0046ee4f9bfa4"
+      },
+      "public": {
+        "sha256": "2321c2b30e81497d1dbb12e97fb6b72097950aaf00af230df2f0046ee4f9bfa4",
+        "size": 16778
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/Teacher Platform.html",
+      "status": "unchanged",
+      "source": {
+        "size": 27788,
+        "sha256": "3b4f2c038e828fa2cd0a2883e22c2212084b175c482e9212c634b73753fc4ba0"
+      },
+      "public": {
+        "sha256": "3b4f2c038e828fa2cd0a2883e22c2212084b175c482e9212c634b73753fc4ba0",
+        "size": 27788
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/Workflow orchestration.html",
+      "status": "unchanged",
+      "source": {
+        "size": 41030,
+        "sha256": "57db5101e4ecde8e220d0061e60779452455210f86540edca2e5d0f0f1e273b0"
+      },
+      "public": {
+        "sha256": "57db5101e4ecde8e220d0061e60779452455210f86540edca2e5d0f0f1e273b0",
+        "size": 41030
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/common.css",
+      "status": "unchanged",
+      "source": {
+        "size": 4997,
+        "sha256": "c5700eabd144ee0ff396f0777144910337e6bb950d206255561600f76162e463"
+      },
+      "public": {
+        "sha256": "c5700eabd144ee0ff396f0777144910337e6bb950d206255561600f76162e463",
+        "size": 4997
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/common.js",
+      "status": "unchanged",
+      "source": {
+        "size": 4178,
+        "sha256": "88a918ed239d0ce734c4205a7742091e4e790af389220016372a591f79782f21"
+      },
+      "public": {
+        "sha256": "88a918ed239d0ce734c4205a7742091e4e790af389220016372a591f79782f21",
+        "size": 4178
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/demo/frontend/src/student_common.js",
+      "status": "unchanged",
+      "source": {
+        "size": 4449,
+        "sha256": "7c3f879b9f0cb032874d40faded28e6ba0825fa5d396caba3df7517831f24f75"
+      },
+      "public": {
+        "sha256": "7c3f879b9f0cb032874d40faded28e6ba0825fa5d396caba3df7517831f24f75",
+        "size": 4449
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/docs/INDEX.md",
+      "status": "unchanged",
+      "source": {
+        "size": 589,
+        "sha256": "03277add8e5eaa7a160c23e9a0a5d3a64d7c13b4aa24b606ad7368927c38a01a"
+      },
+      "public": {
+        "sha256": "03277add8e5eaa7a160c23e9a0a5d3a64d7c13b4aa24b606ad7368927c38a01a",
+        "size": 589
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/Annotateflow/outputs/module-library-template/build_module_library_template.mjs",
+      "status": "unchanged",
+      "source": {
+        "size": 16392,
+        "sha256": "6981a8c24c3915631baca44bad72099b55cb29b4488982ce6d88f78fe2f2458d"
+      },
+      "public": {
+        "sha256": "6981a8c24c3915631baca44bad72099b55cb29b4488982ce6d88f78fe2f2458d",
+        "size": 16392
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "02_智语课堂/02_智语课堂/06_智语课堂程序源码与GitHub/GitHub仓库.url",
+      "status": "unchanged",
+      "source": {
+        "size": 66,
+        "sha256": "a3ab1f6a811f4f475c73ea78ff877216f61e20bba3b84f0b7ff1d4070179890b"
+      },
+      "public": {
+        "sha256": "a3ab1f6a811f4f475c73ea78ff877216f61e20bba3b84f0b7ff1d4070179890b",
+        "size": 66
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "AGENTS.md",
+      "status": "modified",
+      "source": {
+        "size": 11150,
+        "sha256": "369f9d98cbaaf39ced92f669aa66bb77ab2757bf800c48d64ccfe3aeb7e12a09"
+      },
+      "public": {
+        "size": 12729,
+        "sha256": "e77b748e5dee20c7b3cf48387db6cccff696950e7eba8727c23c11da9f3cb4af"
+      },
+      "reasons": [
+        "承接最新公开授权、入口切换、历史保护、公开身份已配置及原件/副本区分",
+        "2026-12-04最后状态同步：Word人工验收通过、公开身份已配置、安全检查已完成无阻断项；不记录实际邮箱",
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+      ]
+    },
+    {
+      "path": "Annotate/.env.example",
+      "status": "unchanged",
+      "source": {
+        "size": 994,
+        "sha256": "4f6daa6769bb723795445cc754a9885239e7526641902ff6e9518e4522a25e45"
+      },
+      "public": {
+        "sha256": "4f6daa6769bb723795445cc754a9885239e7526641902ff6e9518e4522a25e45",
+        "size": 994
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/.gitattributes",
+      "status": "modified",
+      "source": {
+        "size": 68,
+        "sha256": "d8fb0de4792538f93822b2c0d235604921299d5e54a3d6ec7a6cb34536e8bf1e"
+      },
+      "public": {
+        "size": 73,
+        "sha256": "37b2bb96bdc03330ee1e972aa830a8320e55f482d828439f293bc5a62403719b"
+      },
+      "reasons": [
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+      ]
+    },
+    {
+      "path": "Annotate/.gitignore",
+      "status": "unchanged",
+      "source": {
+        "size": 263,
+        "sha256": "71cea15a454066426f15b278f45c3d4415d9e35e5a26be2dbab65aa1cba98d2b"
+      },
+      "public": {
+        "sha256": "71cea15a454066426f15b278f45c3d4415d9e35e5a26be2dbab65aa1cba98d2b",
+        "size": 263
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/BUY-AND-LAUNCH.md",
+      "status": "unchanged",
+      "source": {
+        "size": 6591,
+        "sha256": "b63bb04427ab2da433000994974ef0d6cebc197ed09515fe38d1a94f7cd089b2"
+      },
+      "public": {
+        "sha256": "b63bb04427ab2da433000994974ef0d6cebc197ed09515fe38d1a94f7cd089b2",
+        "size": 6591
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/HOST-NGINX-HTTP.conf.example",
+      "status": "unchanged",
+      "source": {
+        "size": 515,
+        "sha256": "735bc7ee7e499237a9bab61e3608f4b3d8f261e51ba4e52ac796095d0531f5a7"
+      },
+      "public": {
+        "sha256": "735bc7ee7e499237a9bab61e3608f4b3d8f261e51ba4e52ac796095d0531f5a7",
+        "size": 515
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/HOST-NGINX-HTTPS.conf.example",
+      "status": "unchanged",
+      "source": {
+        "size": 1246,
+        "sha256": "fb6a6777490aa880da64c21e7bead562170182a28d3206f60c7f3640f1239a04"
+      },
+      "public": {
+        "sha256": "fb6a6777490aa880da64c21e7bead562170182a28d3206f60c7f3640f1239a04",
+        "size": 1246
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/README.md",
+      "status": "unchanged",
+      "source": {
+        "size": 2892,
+        "sha256": "f1ba76f13ef9dcda0e3fcedd140d1752bfbbdc3d8e961f11a74e169bcb45d872"
+      },
+      "public": {
+        "sha256": "f1ba76f13ef9dcda0e3fcedd140d1752bfbbdc3d8e961f11a74e169bcb45d872",
+        "size": 2892
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/ROADMAP.md",
+      "status": "unchanged",
+      "source": {
+        "size": 11045,
+        "sha256": "905bfc2a8a3864dc2042686ef7178a265744f0022e834c349178d90bf167d956"
+      },
+      "public": {
+        "sha256": "905bfc2a8a3864dc2042686ef7178a265744f0022e834c349178d90bf167d956",
+        "size": 11045
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/ROADMAP.pdf",
+      "status": "unchanged",
+      "source": {
+        "size": 1097598,
+        "sha256": "e79d7e46fe12fa376fd7ee89bba725e373f543896f18c47757033f2cb47eb3f9"
+      },
+      "public": {
+        "sha256": "e79d7e46fe12fa376fd7ee89bba725e373f543896f18c47757033f2cb47eb3f9",
+        "size": 1097598
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/.dockerignore",
+      "status": "unchanged",
+      "source": {
+        "size": 448,
+        "sha256": "95bb829462e5add22893c1726d977c3860205c96c8051a03e21711d585b1259c"
+      },
+      "public": {
+        "sha256": "95bb829462e5add22893c1726d977c3860205c96c8051a03e21711d585b1259c",
+        "size": 448
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/API.md",
+      "status": "unchanged",
+      "source": {
+        "size": 23091,
+        "sha256": "bd30aeb2633a315f20d183176c8d4ed4c5447c525529bf3452bf074eac9c1b85"
+      },
+      "public": {
+        "sha256": "bd30aeb2633a315f20d183176c8d4ed4c5447c525529bf3452bf074eac9c1b85",
+        "size": 23091
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/Dockerfile",
+      "status": "unchanged",
+      "source": {
+        "size": 371,
+        "sha256": "338eeddafa9b11a6f4aa716ef32b4195e91b267926f21a56347706f14d075289"
+      },
+      "public": {
+        "sha256": "338eeddafa9b11a6f4aa716ef32b4195e91b267926f21a56347706f14d075289",
+        "size": 371
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/__init__.py",
+      "status": "modified",
+      "source": {
+        "size": 1990,
+        "sha256": "30e3af3e444a6fe5bfb1ff2eb7df30bbafeb9c024ecd9c0fdc11f837432714ff"
+      },
+      "public": {
+        "sha256": "d92d085686b69d7d969dd0f7e5108e1a22f4db9458ddc5ba5096e7deae27edf3",
+        "size": 1961
+      },
+      "reasons": [
+        "仅移除旧公网IP的CORS允许源；该源的跨域浏览器调用不再获准，localhost保留；不接通CORS_ORIGINS、不完成C4"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/config.py",
+      "status": "unchanged",
+      "source": {
+        "size": 10117,
+        "sha256": "372753bb3805fd62868a091db206979f4764841e24c9d1e5c4f7f1f209caacd1"
+      },
+      "public": {
+        "sha256": "372753bb3805fd62868a091db206979f4764841e24c9d1e5c4f7f1f209caacd1",
+        "size": 10117
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/extension.py",
+      "status": "unchanged",
+      "source": {
+        "size": 62,
+        "sha256": "5f9ab7b94bdecc149ae3bb18ba50d60b07462c4c41a3a18809adfd43f089a89c"
+      },
+      "public": {
+        "sha256": "5f9ab7b94bdecc149ae3bb18ba50d60b07462c4c41a3a18809adfd43f089a89c",
+        "size": 62
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/models/__init__.py",
+      "status": "unchanged",
+      "source": {
+        "size": 2,
+        "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      },
+      "public": {
+        "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+        "size": 2
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/models/bookmark.py",
+      "status": "unchanged",
+      "source": {
+        "size": 1694,
+        "sha256": "ccd82ce90da117cd947e751ccf70fde27c69aade7f53ff1860e0d3e086113365"
+      },
+      "public": {
+        "sha256": "ccd82ce90da117cd947e751ccf70fde27c69aade7f53ff1860e0d3e086113365",
+        "size": 1694
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/models/database_model.py",
+      "status": "unchanged",
+      "source": {
+        "size": 622,
+        "sha256": "9345b332c7fd09d3b4bec4c6ceedf879203bb7b346cddbf1674c16104b8d4e3c"
+      },
+      "public": {
+        "sha256": "9345b332c7fd09d3b4bec4c6ceedf879203bb7b346cddbf1674c16104b8d4e3c",
+        "size": 622
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/models/study.py",
+      "status": "unchanged",
+      "source": {
+        "size": 475,
+        "sha256": "ce3e1ebd48f9ec6235329aa6806a09f795fcc2ac643b803487bf96f44dc9908f"
+      },
+      "public": {
+        "sha256": "ce3e1ebd48f9ec6235329aa6806a09f795fcc2ac643b803487bf96f44dc9908f",
+        "size": 475
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/models/user.py",
+      "status": "unchanged",
+      "source": {
+        "size": 1321,
+        "sha256": "98136039ac17f13cbcfcfc9c43c205ff4b502d4a9b123fc793f2e9ae557d1814"
+      },
+      "public": {
+        "sha256": "98136039ac17f13cbcfcfc9c43c205ff4b502d4a9b123fc793f2e9ae557d1814",
+        "size": 1321
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/routes/__init__.py",
+      "status": "unchanged",
+      "source": {
+        "size": 189,
+        "sha256": "315d42bcd71257f0174682c25eaf7395dea5dc60efe34bba71832a2e0eddd000"
+      },
+      "public": {
+        "sha256": "315d42bcd71257f0174682c25eaf7395dea5dc60efe34bba71832a2e0eddd000",
+        "size": 189
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/routes/auth_routes.py",
+      "status": "unchanged",
+      "source": {
+        "size": 5582,
+        "sha256": "a3b0840871d0b6cdfa21a8585d0002913288cc4298ba78c4d88e5e1154b9af4a"
+      },
+      "public": {
+        "sha256": "a3b0840871d0b6cdfa21a8585d0002913288cc4298ba78c4d88e5e1154b9af4a",
+        "size": 5582
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/routes/chat_routes.py",
+      "status": "unchanged",
+      "source": {
+        "size": 12216,
+        "sha256": "02db5cb9a195619c7691a129ca2adaa092d992cac572d43b07abb52ed706e715"
+      },
+      "public": {
+        "sha256": "02db5cb9a195619c7691a129ca2adaa092d992cac572d43b07abb52ed706e715",
+        "size": 12216
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/routes/dictionary_routes.py",
+      "status": "unchanged",
+      "source": {
+        "size": 6323,
+        "sha256": "38c624fc850cbccdb03be9d8653088b1ec4447de6eed8c84fc246399c6a21d1b"
+      },
+      "public": {
+        "sha256": "38c624fc850cbccdb03be9d8653088b1ec4447de6eed8c84fc246399c6a21d1b",
+        "size": 6323
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/routes/files.py",
+      "status": "unchanged",
+      "source": {
+        "size": 9862,
+        "sha256": "8feb4a779e723a3648553b8b50f67e5c7552ce68a6dc4630ec906460cba6ba1e"
+      },
+      "public": {
+        "sha256": "8feb4a779e723a3648553b8b50f67e5c7552ce68a6dc4630ec906460cba6ba1e",
+        "size": 9862
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/routes/tts.py",
+      "status": "unchanged",
+      "source": {
+        "size": 1148,
+        "sha256": "5e716091d2931f8d0afb38ed63f93fa2bf72ba33dc1318ac308f7316fe736608"
+      },
+      "public": {
+        "sha256": "5e716091d2931f8d0afb38ed63f93fa2bf72ba33dc1318ac308f7316fe736608",
+        "size": 1148
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/routes/word.py",
+      "status": "unchanged",
+      "source": {
+        "size": 3716,
+        "sha256": "84d99b3997e2c4acbf8145d7435e9f938faf08c163c84bdbe352338a5abb3f9c"
+      },
+      "public": {
+        "sha256": "84d99b3997e2c4acbf8145d7435e9f938faf08c163c84bdbe352338a5abb3f9c",
+        "size": 3716
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/services/__init__.py",
+      "status": "unchanged",
+      "source": {
+        "size": 2,
+        "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      },
+      "public": {
+        "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+        "size": 2
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/services/chat_service.py",
+      "status": "unchanged",
+      "source": {
+        "size": 12011,
+        "sha256": "6f43692172bd65aa31a6c56ddf9be2b9ef7b7274c87b86235dc71fb08821a2de"
+      },
+      "public": {
+        "sha256": "6f43692172bd65aa31a6c56ddf9be2b9ef7b7274c87b86235dc71fb08821a2de",
+        "size": 12011
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/services/conjugation.py",
+      "status": "unchanged",
+      "source": {
+        "size": 2047,
+        "sha256": "9513ac15b7511a5b306254a5cb2a9cab7136a6390dc765c74e2c2384ff3d528e"
+      },
+      "public": {
+        "sha256": "9513ac15b7511a5b306254a5cb2a9cab7136a6390dc765c74e2c2384ff3d528e",
+        "size": 2047
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/services/dictionary.py",
+      "status": "unchanged",
+      "source": {
+        "size": 10952,
+        "sha256": "a680db28230b14daf6fd3190c28d665470adecfad32e4dfb04b60cdc75207750"
+      },
+      "public": {
+        "sha256": "a680db28230b14daf6fd3190c28d665470adecfad32e4dfb04b60cdc75207750",
+        "size": 10952
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/services/examples.py",
+      "status": "unchanged",
+      "source": {
+        "size": 2733,
+        "sha256": "8f0ffb7174cf33e1cc91ae8449a1cecf6d753899941860205d06416d1df81f8c"
+      },
+      "public": {
+        "sha256": "8f0ffb7174cf33e1cc91ae8449a1cecf6d753899941860205d06416d1df81f8c",
+        "size": 2733
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/services/llm_client.py",
+      "status": "unchanged",
+      "source": {
+        "size": 8104,
+        "sha256": "f6fd3e462e1cd4045eb2562033de9ef36e250b4717f521aa60441edfc09cd8e4"
+      },
+      "public": {
+        "sha256": "f6fd3e462e1cd4045eb2562033de9ef36e250b4717f521aa60441edfc09cd8e4",
+        "size": 8104
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/services/study_generator.py",
+      "status": "unchanged",
+      "source": {
+        "size": 8151,
+        "sha256": "f0c152ddc78c6ed6aa886f985834702e02b7e86594ebb7e904190d21698d0aa6"
+      },
+      "public": {
+        "sha256": "f0c152ddc78c6ed6aa886f985834702e02b7e86594ebb7e904190d21698d0aa6",
+        "size": 8151
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/services/tts_service.py",
+      "status": "unchanged",
+      "source": {
+        "size": 3268,
+        "sha256": "b50c00203a2b2c09aec910e7fd5c4d52f43c12cf6292d50ba6ff98129c63a9f9"
+      },
+      "public": {
+        "sha256": "b50c00203a2b2c09aec910e7fd5c4d52f43c12cf6292d50ba6ff98129c63a9f9",
+        "size": 3268
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/services/word_service.py",
+      "status": "unchanged",
+      "source": {
+        "size": 6269,
+        "sha256": "47a0380c111fe1987363d7781fd6d1226495de098107ea90d59203fd253dd8e8"
+      },
+      "public": {
+        "sha256": "47a0380c111fe1987363d7781fd6d1226495de098107ea90d59203fd253dd8e8",
+        "size": 6269
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/utils/__init__.py",
+      "status": "unchanged",
+      "source": {
+        "size": 2,
+        "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
+      },
+      "public": {
+        "sha256": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6",
+        "size": 2
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/utils/jwt_helper.py",
+      "status": "unchanged",
+      "source": {
+        "size": 3226,
+        "sha256": "2cdf82c503b037b1ee3b5c0b281814872f57bc70d64857051477dae6aaf81e8e"
+      },
+      "public": {
+        "sha256": "2cdf82c503b037b1ee3b5c0b281814872f57bc70d64857051477dae6aaf81e8e",
+        "size": 3226
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/utils/logger.py",
+      "status": "unchanged",
+      "source": {
+        "size": 1712,
+        "sha256": "9ab2907f043ecc4fec3cbad3cc5a5559d079f6fcb5553c87bbc8642cf9888a5a"
+      },
+      "public": {
+        "sha256": "9ab2907f043ecc4fec3cbad3cc5a5559d079f6fcb5553c87bbc8642cf9888a5a",
+        "size": 1712
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/utils/text_analyzer.py",
+      "status": "unchanged",
+      "source": {
+        "size": 3781,
+        "sha256": "f02309b772eb75b323f19f39dcb4fca0065c27d5c8902a7c258a583ee1562e57"
+      },
+      "public": {
+        "sha256": "f02309b772eb75b323f19f39dcb4fca0065c27d5c8902a7c258a583ee1562e57",
+        "size": 3781
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/app/utils/text_cleaner.py",
+      "status": "unchanged",
+      "source": {
+        "size": 2519,
+        "sha256": "166a684a9ecaa65159cc91615c185569854e127b26f02d7ee71215658139ebbc"
+      },
+      "public": {
+        "sha256": "166a684a9ecaa65159cc91615c185569854e127b26f02d7ee71215658139ebbc",
+        "size": 2519
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/assets/手写资料1.pdf",
+      "status": "unchanged",
+      "source": {
+        "size": 398244,
+        "sha256": "8a93c9777cf9cd1f6d75adee141eceff0a949ffc1f72b6a8d91c47d1c6ad12cf"
+      },
+      "public": {
+        "sha256": "8a93c9777cf9cd1f6d75adee141eceff0a949ffc1f72b6a8d91c47d1c6ad12cf",
+        "size": 398244
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/assets/手写资料2.pdf",
+      "status": "unchanged",
+      "source": {
+        "size": 1052766,
+        "sha256": "333a12bc09072a48066acdfd18d0efab661bc7f4f48ec0e1b7bcf31ce0dc35fb"
+      },
+      "public": {
+        "sha256": "333a12bc09072a48066acdfd18d0efab661bc7f4f48ec0e1b7bcf31ce0dc35fb",
+        "size": 1052766
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/assets/文章2.pdf",
+      "status": "unchanged",
+      "source": {
+        "size": 726966,
+        "sha256": "f6cdcec23d04e96364d81b06236efdafaa2113ff40e1e7ecc4db4028dcafd87b"
+      },
+      "public": {
+        "sha256": "f6cdcec23d04e96364d81b06236efdafaa2113ff40e1e7ecc4db4028dcafd87b",
+        "size": 726966
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/config/dictionaries/es.json",
+      "status": "unchanged",
+      "source": {
+        "size": 2131851,
+        "sha256": "4232049b0eb47eb757e99e39874b9c914ac655177924381f6d9dd24aa3ba5a94"
+      },
+      "public": {
+        "sha256": "4232049b0eb47eb757e99e39874b9c914ac655177924381f6d9dd24aa3ba5a94",
+        "size": 2131851
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/config/dictionaries/fr.json",
+      "status": "unchanged",
+      "source": {
+        "size": 1472314,
+        "sha256": "4d5d954b6b2b0545e9da788e0b16c60d074c84eb97060dcc0d76f433475d3bd4"
+      },
+      "public": {
+        "sha256": "4d5d954b6b2b0545e9da788e0b16c60d074c84eb97060dcc0d76f433475d3bd4",
+        "size": 1472314
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/requirements.txt",
+      "status": "unchanged",
+      "source": {
+        "size": 274,
+        "sha256": "24c69fc368c27368d37bae60379c62cefe6704adfacab230ae23d7f27d86c706"
+      },
+      "public": {
+        "sha256": "24c69fc368c27368d37bae60379c62cefe6704adfacab230ae23d7f27d86c706",
+        "size": 274
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/scripts/create_base_dict.py",
+      "status": "unchanged",
+      "source": {
+        "size": 33731,
+        "sha256": "6190b3495283678af747dfe5d9cd805774d3f2deac4f2be774ce4111be605433"
+      },
+      "public": {
+        "sha256": "6190b3495283678af747dfe5d9cd805774d3f2deac4f2be774ce4111be605433",
+        "size": 33731
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/scripts/download_freedict.py",
+      "status": "unchanged",
+      "source": {
+        "size": 15259,
+        "sha256": "f09d9b6f5b65dd47190baf72171d5a5e6d4312e1a1ee1c76c7cb3cd7b412d1c4"
+      },
+      "public": {
+        "sha256": "f09d9b6f5b65dd47190baf72171d5a5e6d4312e1a1ee1c76c7cb3cd7b412d1c4",
+        "size": 15259
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/backend/wsgi.py",
+      "status": "unchanged",
+      "source": {
+        "size": 205,
+        "sha256": "725bbf95fb99027affd5115e7bd12f757c73920364b988f2d20a484af2c669b8"
+      },
+      "public": {
+        "sha256": "725bbf95fb99027affd5115e7bd12f757c73920364b988f2d20a484af2c669b8",
+        "size": 205
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/deploy_instruction.md",
+      "status": "unchanged",
+      "source": {
+        "size": 7863,
+        "sha256": "cc987dfb6182027df7a4c00524ccb2692ec806947a0222b863b9ad79ea95d815"
+      },
+      "public": {
+        "sha256": "cc987dfb6182027df7a4c00524ccb2692ec806947a0222b863b9ad79ea95d815",
+        "size": 7863
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/docker-compose.yml",
+      "status": "unchanged",
+      "source": {
+        "size": 727,
+        "sha256": "45cda6c218e810223c3c9e9ae2cf24fd5125e7a33a789f4ab5c532b6043f8e5f"
+      },
+      "public": {
+        "sha256": "45cda6c218e810223c3c9e9ae2cf24fd5125e7a33a789f4ab5c532b6043f8e5f",
+        "size": 727
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/.dockerignore",
+      "status": "unchanged",
+      "source": {
+        "size": 464,
+        "sha256": "d8d3de304850de05c340d3bd1498b7f3252ee0f6b9477274481ac10b6dfb4d79"
+      },
+      "public": {
+        "sha256": "d8d3de304850de05c340d3bd1498b7f3252ee0f6b9477274481ac10b6dfb4d79",
+        "size": 464
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/.env.example",
+      "status": "unchanged",
+      "source": {
+        "size": 652,
+        "sha256": "9f6139cb40626e37d8ad790ba999c2489becf1cc448bee39088e48ba6f06f9a2"
+      },
+      "public": {
+        "sha256": "9f6139cb40626e37d8ad790ba999c2489becf1cc448bee39088e48ba6f06f9a2",
+        "size": 652
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/Dockerfile",
+      "status": "unchanged",
+      "source": {
+        "size": 314,
+        "sha256": "0f8477a229a8c52cda63d65a765d538bdeb203695c529bb2b5ac21824baa6e6a"
+      },
+      "public": {
+        "sha256": "0f8477a229a8c52cda63d65a765d538bdeb203695c529bb2b5ac21824baa6e6a",
+        "size": 314
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/index.html",
+      "status": "unchanged",
+      "source": {
+        "size": 694,
+        "sha256": "f2d747ce7235f0fc09b1d7d05fa7e44c037013fa01e49425eb7353a414b3711a"
+      },
+      "public": {
+        "sha256": "f2d747ce7235f0fc09b1d7d05fa7e44c037013fa01e49425eb7353a414b3711a",
+        "size": 694
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/logo-mark.png",
+      "status": "unchanged",
+      "source": {
+        "size": 39561,
+        "sha256": "8b9e47c23a35374eccd2a59154342aba40c35566e1873977cb868cf6ee5402d4"
+      },
+      "public": {
+        "sha256": "8b9e47c23a35374eccd2a59154342aba40c35566e1873977cb868cf6ee5402d4",
+        "size": 39561
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/logo.png",
+      "status": "unchanged",
+      "source": {
+        "size": 47715,
+        "sha256": "cd480b705fb13577e11ac5398fe25ae0f8bb215e0ac89e24d93fd7ce9b98038e"
+      },
+      "public": {
+        "sha256": "cd480b705fb13577e11ac5398fe25ae0f8bb215e0ac89e24d93fd7ce9b98038e",
+        "size": 47715
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/nginx.conf",
+      "status": "unchanged",
+      "source": {
+        "size": 747,
+        "sha256": "78ae67a16504e20ed864a424e10b56d2ef3cd32748b1f8728f2301c9a308b06e"
+      },
+      "public": {
+        "sha256": "78ae67a16504e20ed864a424e10b56d2ef3cd32748b1f8728f2301c9a308b06e",
+        "size": 747
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/package-lock.json",
+      "status": "unchanged",
+      "source": {
+        "size": 123148,
+        "sha256": "bf13fa6a6c2e083e8fadffc98dd2c61975a221d6e1ae00c493929c084f8ba77b"
+      },
+      "public": {
+        "sha256": "bf13fa6a6c2e083e8fadffc98dd2c61975a221d6e1ae00c493929c084f8ba77b",
+        "size": 123148
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/package.json",
+      "status": "unchanged",
+      "source": {
+        "size": 513,
+        "sha256": "efbc62740f7ece7771bd4cae77d4c3711b4ad37453af6c98b5a963c1d62bb3be"
+      },
+      "public": {
+        "sha256": "efbc62740f7ece7771bd4cae77d4c3711b4ad37453af6c98b5a963c1d62bb3be",
+        "size": 513
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/App.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 8769,
+        "sha256": "7a409e28c760e5d6f9c3b7d3c29d8351d58fee79987b51a45adfa39882452583"
+      },
+      "public": {
+        "sha256": "7a409e28c760e5d6f9c3b7d3c29d8351d58fee79987b51a45adfa39882452583",
+        "size": 8769
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/components/Loader.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 695,
+        "sha256": "7cc43d7ed5cad4282b2edf437ffbfeb5c5bc0f974a9c92eeda0d1a9384ea18bb"
+      },
+      "public": {
+        "sha256": "7cc43d7ed5cad4282b2edf437ffbfeb5c5bc0f974a9c92eeda0d1a9384ea18bb",
+        "size": 695
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/components/MarkdownRenderer.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 614,
+        "sha256": "729b1f19487c2c80f2c4c6c303cf8f28565f4327deb76f8a68812f251cd0d94d"
+      },
+      "public": {
+        "sha256": "729b1f19487c2c80f2c4c6c303cf8f28565f4327deb76f8a68812f251cd0d94d",
+        "size": 614
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/components/ShellParts.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 1980,
+        "sha256": "6e4a7c625c9e848715f575a6ecb763136b200a1c1dc58e61e1da151948e8bc15"
+      },
+      "public": {
+        "sha256": "6e4a7c625c9e848715f575a6ecb763136b200a1c1dc58e61e1da151948e8bc15",
+        "size": 1980
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/context/AppContext.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 2140,
+        "sha256": "b6c13e745b3e5ea513250ffce9d17320b80bd518f76273395fef473a2cf8403c"
+      },
+      "public": {
+        "sha256": "b6c13e745b3e5ea513250ffce9d17320b80bd518f76273395fef473a2cf8403c",
+        "size": 2140
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/lib/api.js",
+      "status": "unchanged",
+      "source": {
+        "size": 7300,
+        "sha256": "2b08f3512022d0af3a9e9d02d144e4208f0846a68ea1f9ce812d2ea38eb61930"
+      },
+      "public": {
+        "sha256": "2b08f3512022d0af3a9e9d02d144e4208f0846a68ea1f9ce812d2ea38eb61930",
+        "size": 7300
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/lib/formatters.js",
+      "status": "unchanged",
+      "source": {
+        "size": 2057,
+        "sha256": "b5250cd3cecd50f53fca5cd402e36286dd087f4aa3b6b4322c306b438f30a01a"
+      },
+      "public": {
+        "sha256": "b5250cd3cecd50f53fca5cd402e36286dd087f4aa3b6b4322c306b438f30a01a",
+        "size": 2057
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/lib/storage.js",
+      "status": "unchanged",
+      "source": {
+        "size": 1268,
+        "sha256": "4f3049929f921ae903c30abe7ce8b2fb6acc63ba2c385325b87d4b85c4ee3139"
+      },
+      "public": {
+        "sha256": "4f3049929f921ae903c30abe7ce8b2fb6acc63ba2c385325b87d4b85c4ee3139",
+        "size": 1268
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/main.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 431,
+        "sha256": "ee3abb582a737e9035874cec56e7d36bd16604e382a5dd6453887ba00a11690e"
+      },
+      "public": {
+        "sha256": "ee3abb582a737e9035874cec56e7d36bd16604e382a5dd6453887ba00a11690e",
+        "size": 431
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/pages/HomePage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 12057,
+        "sha256": "7de36af282fd9b522d26ec49cc52eb567edf68af3a7a10303c88e97009cf3cec"
+      },
+      "public": {
+        "sha256": "7de36af282fd9b522d26ec49cc52eb567edf68af3a7a10303c88e97009cf3cec",
+        "size": 12057
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/pages/LibraryPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 7688,
+        "sha256": "1ba1299d120eb25d1e84037ee25450b4f0fbbc2d3145814a887907e613a7f04a"
+      },
+      "public": {
+        "sha256": "1ba1299d120eb25d1e84037ee25450b4f0fbbc2d3145814a887907e613a7f04a",
+        "size": 7688
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/pages/LoginPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 5923,
+        "sha256": "6b1075d48684838aeeda057e0100b0d1df5ccc454f9639d30bd434fc663682dd"
+      },
+      "public": {
+        "sha256": "6b1075d48684838aeeda057e0100b0d1df5ccc454f9639d30bd434fc663682dd",
+        "size": 5923
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/pages/NotebookPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 4468,
+        "sha256": "952bfed1c3210b80ac640bc44905a1d3450da17d43b8f46996e86ce8fdfee843"
+      },
+      "public": {
+        "sha256": "952bfed1c3210b80ac640bc44905a1d3450da17d43b8f46996e86ce8fdfee843",
+        "size": 4468
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/pages/OnboardingPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 3558,
+        "sha256": "c0d2d304de537fa21498bc832d25f00fcc97bfa1e798bd448ee4c379359af1a8"
+      },
+      "public": {
+        "sha256": "c0d2d304de537fa21498bc832d25f00fcc97bfa1e798bd448ee4c379359af1a8",
+        "size": 3558
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/pages/ProfilePage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 8623,
+        "sha256": "efa8e998c5bddd1156dcc38f188e643515449a9f0c45359ec9a82cc73bad947e"
+      },
+      "public": {
+        "sha256": "efa8e998c5bddd1156dcc38f188e643515449a9f0c45359ec9a82cc73bad947e",
+        "size": 8623
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/pages/ReaderPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 20785,
+        "sha256": "8d4539a7004a787fb91a7b9db1588084da034eff2566a0916110ef9718d8ad90"
+      },
+      "public": {
+        "sha256": "8d4539a7004a787fb91a7b9db1588084da034eff2566a0916110ef9718d8ad90",
+        "size": 20785
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/pages/ReviewPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 4120,
+        "sha256": "f77fbf69718ac2c9d00ece0e4156c9768295535b6892f954a752ba3e47fb101a"
+      },
+      "public": {
+        "sha256": "f77fbf69718ac2c9d00ece0e4156c9768295535b6892f954a752ba3e47fb101a",
+        "size": 4120
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/src/styles.css",
+      "status": "unchanged",
+      "source": {
+        "size": 46610,
+        "sha256": "a3403a35472cc3ffd56787afbb607ef22a6cd4b71d73d988e9860a7a26515238"
+      },
+      "public": {
+        "sha256": "a3403a35472cc3ffd56787afbb607ef22a6cd4b71d73d988e9860a7a26515238",
+        "size": 46610
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/frontend/vite.config.js",
+      "status": "unchanged",
+      "source": {
+        "size": 485,
+        "sha256": "c6fd2ad7587a88d5426053951467fb743243d39fbfb478da7e0c9d6896a02b6a"
+      },
+      "public": {
+        "sha256": "c6fd2ad7587a88d5426053951467fb743243d39fbfb478da7e0c9d6896a02b6a",
+        "size": 485
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/index.html",
+      "status": "unchanged",
+      "source": {
+        "size": 674,
+        "sha256": "a71ab8baba23996f7013557cd79886b7ea89575dad9e80c751b5e6b4267140a2"
+      },
+      "public": {
+        "sha256": "a71ab8baba23996f7013557cd79886b7ea89575dad9e80c751b5e6b4267140a2",
+        "size": 674
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/logo-mark.png",
+      "status": "unchanged",
+      "source": {
+        "size": 39561,
+        "sha256": "8b9e47c23a35374eccd2a59154342aba40c35566e1873977cb868cf6ee5402d4"
+      },
+      "public": {
+        "sha256": "8b9e47c23a35374eccd2a59154342aba40c35566e1873977cb868cf6ee5402d4",
+        "size": 39561
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/logo.png",
+      "status": "unchanged",
+      "source": {
+        "size": 47715,
+        "sha256": "cd480b705fb13577e11ac5398fe25ae0f8bb215e0ac89e24d93fd7ce9b98038e"
+      },
+      "public": {
+        "sha256": "cd480b705fb13577e11ac5398fe25ae0f8bb215e0ac89e24d93fd7ce9b98038e",
+        "size": 47715
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/nginx.conf",
+      "status": "unchanged",
+      "source": {
+        "size": 747,
+        "sha256": "78ae67a16504e20ed864a424e10b56d2ef3cd32748b1f8728f2301c9a308b06e"
+      },
+      "public": {
+        "sha256": "78ae67a16504e20ed864a424e10b56d2ef3cd32748b1f8728f2301c9a308b06e",
+        "size": 747
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/package-lock.json",
+      "status": "unchanged",
+      "source": {
+        "size": 123148,
+        "sha256": "bf13fa6a6c2e083e8fadffc98dd2c61975a221d6e1ae00c493929c084f8ba77b"
+      },
+      "public": {
+        "sha256": "bf13fa6a6c2e083e8fadffc98dd2c61975a221d6e1ae00c493929c084f8ba77b",
+        "size": 123148
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/package.json",
+      "status": "unchanged",
+      "source": {
+        "size": 513,
+        "sha256": "efbc62740f7ece7771bd4cae77d4c3711b4ad37453af6c98b5a963c1d62bb3be"
+      },
+      "public": {
+        "sha256": "efbc62740f7ece7771bd4cae77d4c3711b4ad37453af6c98b5a963c1d62bb3be",
+        "size": 513
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/App.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 8769,
+        "sha256": "7a409e28c760e5d6f9c3b7d3c29d8351d58fee79987b51a45adfa39882452583"
+      },
+      "public": {
+        "sha256": "7a409e28c760e5d6f9c3b7d3c29d8351d58fee79987b51a45adfa39882452583",
+        "size": 8769
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/components/Loader.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 695,
+        "sha256": "7cc43d7ed5cad4282b2edf437ffbfeb5c5bc0f974a9c92eeda0d1a9384ea18bb"
+      },
+      "public": {
+        "sha256": "7cc43d7ed5cad4282b2edf437ffbfeb5c5bc0f974a9c92eeda0d1a9384ea18bb",
+        "size": 695
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/components/MarkdownRenderer.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 614,
+        "sha256": "729b1f19487c2c80f2c4c6c303cf8f28565f4327deb76f8a68812f251cd0d94d"
+      },
+      "public": {
+        "sha256": "729b1f19487c2c80f2c4c6c303cf8f28565f4327deb76f8a68812f251cd0d94d",
+        "size": 614
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/components/ShellParts.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 1980,
+        "sha256": "6e4a7c625c9e848715f575a6ecb763136b200a1c1dc58e61e1da151948e8bc15"
+      },
+      "public": {
+        "sha256": "6e4a7c625c9e848715f575a6ecb763136b200a1c1dc58e61e1da151948e8bc15",
+        "size": 1980
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/context/AppContext.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 2140,
+        "sha256": "b6c13e745b3e5ea513250ffce9d17320b80bd518f76273395fef473a2cf8403c"
+      },
+      "public": {
+        "sha256": "b6c13e745b3e5ea513250ffce9d17320b80bd518f76273395fef473a2cf8403c",
+        "size": 2140
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/lib/api.js",
+      "status": "unchanged",
+      "source": {
+        "size": 7256,
+        "sha256": "42916a086eb07c7169f49ef869170d4f00ef6fca655b272d1e8125f0f5484568"
+      },
+      "public": {
+        "sha256": "42916a086eb07c7169f49ef869170d4f00ef6fca655b272d1e8125f0f5484568",
+        "size": 7256
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/lib/formatters.js",
+      "status": "unchanged",
+      "source": {
+        "size": 1926,
+        "sha256": "3bc2fc6f6327b9eca5771ccd53ccc803ede07358d07adb2bef715e7428cd70bc"
+      },
+      "public": {
+        "sha256": "3bc2fc6f6327b9eca5771ccd53ccc803ede07358d07adb2bef715e7428cd70bc",
+        "size": 1926
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/lib/storage.js",
+      "status": "unchanged",
+      "source": {
+        "size": 1268,
+        "sha256": "4f3049929f921ae903c30abe7ce8b2fb6acc63ba2c385325b87d4b85c4ee3139"
+      },
+      "public": {
+        "sha256": "4f3049929f921ae903c30abe7ce8b2fb6acc63ba2c385325b87d4b85c4ee3139",
+        "size": 1268
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/main.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 431,
+        "sha256": "ee3abb582a737e9035874cec56e7d36bd16604e382a5dd6453887ba00a11690e"
+      },
+      "public": {
+        "sha256": "ee3abb582a737e9035874cec56e7d36bd16604e382a5dd6453887ba00a11690e",
+        "size": 431
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/pages/HomePage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 12056,
+        "sha256": "b07d72a516af23b22dbd448c3b926304b52496f3169f52e6c9d78fd8c146e5a3"
+      },
+      "public": {
+        "sha256": "b07d72a516af23b22dbd448c3b926304b52496f3169f52e6c9d78fd8c146e5a3",
+        "size": 12056
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/pages/LibraryPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 7656,
+        "sha256": "3af08484596dd31e024f417f85bdb45d3b9101f541912e0e0255c913d9d6ec13"
+      },
+      "public": {
+        "sha256": "3af08484596dd31e024f417f85bdb45d3b9101f541912e0e0255c913d9d6ec13",
+        "size": 7656
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/pages/LoginPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 5923,
+        "sha256": "6b1075d48684838aeeda057e0100b0d1df5ccc454f9639d30bd434fc663682dd"
+      },
+      "public": {
+        "sha256": "6b1075d48684838aeeda057e0100b0d1df5ccc454f9639d30bd434fc663682dd",
+        "size": 5923
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/pages/NotebookPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 4468,
+        "sha256": "952bfed1c3210b80ac640bc44905a1d3450da17d43b8f46996e86ce8fdfee843"
+      },
+      "public": {
+        "sha256": "952bfed1c3210b80ac640bc44905a1d3450da17d43b8f46996e86ce8fdfee843",
+        "size": 4468
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/pages/OnboardingPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 3558,
+        "sha256": "c0d2d304de537fa21498bc832d25f00fcc97bfa1e798bd448ee4c379359af1a8"
+      },
+      "public": {
+        "sha256": "c0d2d304de537fa21498bc832d25f00fcc97bfa1e798bd448ee4c379359af1a8",
+        "size": 3558
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/pages/ProfilePage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 8623,
+        "sha256": "efa8e998c5bddd1156dcc38f188e643515449a9f0c45359ec9a82cc73bad947e"
+      },
+      "public": {
+        "sha256": "efa8e998c5bddd1156dcc38f188e643515449a9f0c45359ec9a82cc73bad947e",
+        "size": 8623
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/pages/ReaderPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 15481,
+        "sha256": "092252eb016cce1d3efa382fd0093f1f3c973495a7d4ecc7d61e3c9c9de1b5c0"
+      },
+      "public": {
+        "sha256": "092252eb016cce1d3efa382fd0093f1f3c973495a7d4ecc7d61e3c9c9de1b5c0",
+        "size": 15481
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/pages/ReviewPage.jsx",
+      "status": "unchanged",
+      "source": {
+        "size": 4120,
+        "sha256": "f77fbf69718ac2c9d00ece0e4156c9768295535b6892f954a752ba3e47fb101a"
+      },
+      "public": {
+        "sha256": "f77fbf69718ac2c9d00ece0e4156c9768295535b6892f954a752ba3e47fb101a",
+        "size": 4120
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/src/styles.css",
+      "status": "unchanged",
+      "source": {
+        "size": 42616,
+        "sha256": "60c3ef7a0c6ed59b75062a5b677400c5e491d13d8ca185402e4d4b55da14a6c7"
+      },
+      "public": {
+        "sha256": "60c3ef7a0c6ed59b75062a5b677400c5e491d13d8ca185402e4d4b55da14a6c7",
+        "size": 42616
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/test.txt",
+      "status": "unchanged",
+      "source": {
+        "size": 1441,
+        "sha256": "e38af8d3f24eb2ffa4367f894443f3076c959a3f497f77fca1d368015ed071c0"
+      },
+      "public": {
+        "sha256": "e38af8d3f24eb2ffa4367f894443f3076c959a3f497f77fca1d368015ed071c0",
+        "size": 1441
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/test.txtpip",
+      "status": "unchanged",
+      "source": {
+        "size": 554,
+        "sha256": "f6c9c1351eb31005b08e71fb2b343064f84bc92cdfcc71aca3fc20e7408c86b8"
+      },
+      "public": {
+        "sha256": "f6c9c1351eb31005b08e71fb2b343064f84bc92cdfcc71aca3fc20e7408c86b8",
+        "size": 554
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "Annotate/vite.config.js",
+      "status": "unchanged",
+      "source": {
+        "size": 485,
+        "sha256": "c6fd2ad7587a88d5426053951467fb743243d39fbfb478da7e0c9d6896a02b6a"
+      },
+      "public": {
+        "sha256": "c6fd2ad7587a88d5426053951467fb743243d39fbfb478da7e0c9d6896a02b6a",
+        "size": 485
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "README.md",
+      "status": "modified",
+      "source": {
+        "size": 4307,
+        "sha256": "b514fd2b1c5d0032ed24435d1ce9c35982afc01c54e4f7f56dff25e65012e002"
+      },
+      "public": {
+        "size": 5142,
+        "sha256": "7d6bab414aa870cebdb17281d5d286ef8b6e13315a0144f25adc757dfea1dd8b"
+      },
+      "reasons": [
+        "声明公开副本唯一开发入口、原三提交及标签受控保存、授权承接及本轮未提交上传状态",
+        "2026-12-04最后状态同步：Word人工验收通过、公开身份已配置、安全检查已完成无阻断项；不记录实际邮箱",
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+      ]
+    },
+    {
+      "path": "archive/INDEX.md",
+      "status": "modified",
+      "source": {
+        "size": 43902,
+        "sha256": "68339ee48847bd440ee167b23b55696095b88e70fcfa19d4f676a7f7a2dc799f"
+      },
+      "public": {
+        "sha256": "5435fbb28072808ca883b3aefdf2b1b94bd6008530e7280542b951af00ade45e",
+        "size": 44821
+      },
+      "reasons": [
+        "恢复命令明确仅适用于受控历史仓库；标注脱敏副本与历史原件的哈希区别"
+      ]
+    },
+    {
+      "path": "archive/cleanup-manifest-2026-12-03.json",
+      "status": "unchanged",
+      "source": {
+        "size": 632321,
+        "sha256": "b516e826055bdab4b896f8a81cb1464dc2cb862ee75f76088af0d7129aa2426d"
+      },
+      "public": {
+        "sha256": "b516e826055bdab4b896f8a81cb1464dc2cb862ee75f76088af0d7129aa2426d",
+        "size": 632321
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/response-r1.md",
+      "status": "unchanged",
+      "source": {
+        "size": 24463,
+        "sha256": "bad47af76b76401f1d3814da20becf38c6c25363d3920df36dc8d6ec2f85e9a0"
+      },
+      "public": {
+        "sha256": "bad47af76b76401f1d3814da20becf38c6c25363d3920df36dc8d6ec2f85e9a0",
+        "size": 24463
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/response-r2.md",
+      "status": "unchanged",
+      "source": {
+        "size": 21828,
+        "sha256": "15af0edc6f8177049d7a7fa5d0526d4acd0ab6810afae61964d6d66b48ea448a"
+      },
+      "public": {
+        "sha256": "15af0edc6f8177049d7a7fa5d0526d4acd0ab6810afae61964d6d66b48ea448a",
+        "size": 21828
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/response-r3.md",
+      "status": "unchanged",
+      "source": {
+        "size": 23927,
+        "sha256": "d70d70a74e05d311c2b07afba1b3525a6f2ab88e06e29ec984230bccc4a9fc4f"
+      },
+      "public": {
+        "sha256": "d70d70a74e05d311c2b07afba1b3525a6f2ab88e06e29ec984230bccc4a9fc4f",
+        "size": 23927
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/response-r4.md",
+      "status": "modified",
+      "source": {
+        "size": 33995,
+        "sha256": "4b436e577a7f0bf5588086e96a2e129381fa5b46a4125ec663c50b07a5dfb538"
+      },
+      "public": {
+        "sha256": "e82b3a4fc8b66f1417c3dc1dc1008e37679b14256e2f83355df20ea4e914e781",
+        "size": 34025
+      },
+      "reasons": [
+        "个人电脑绝对路径改为项目相对路径或原目录占位；历史环境、文件名和判断保留"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/response-r5.md",
+      "status": "unchanged",
+      "source": {
+        "size": 9834,
+        "sha256": "a6ef07c3daeabb5df16a5f812549a363882bcdb113d536cca9fd601fe6280f23"
+      },
+      "public": {
+        "sha256": "a6ef07c3daeabb5df16a5f812549a363882bcdb113d536cca9fd601fe6280f23",
+        "size": 9834
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/review-r1.md",
+      "status": "unchanged",
+      "source": {
+        "size": 33753,
+        "sha256": "d95221577dc8e636e410c5c21a67f4f4b2c90aab6b3ef3a9a9eaaa2e8044eb66"
+      },
+      "public": {
+        "sha256": "d95221577dc8e636e410c5c21a67f4f4b2c90aab6b3ef3a9a9eaaa2e8044eb66",
+        "size": 33753
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/review-r2.md",
+      "status": "unchanged",
+      "source": {
+        "size": 14484,
+        "sha256": "327d15c047d9961c7e2d598f184548ffa8a40562b9c3a53e032cbf2f7cf04382"
+      },
+      "public": {
+        "sha256": "327d15c047d9961c7e2d598f184548ffa8a40562b9c3a53e032cbf2f7cf04382",
+        "size": 14484
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/review-r3.md",
+      "status": "unchanged",
+      "source": {
+        "size": 34665,
+        "sha256": "ad41065cafdb529b07c5a9c09741f2f79df96549df8b3f7f26a06c6c355f8b23"
+      },
+      "public": {
+        "sha256": "ad41065cafdb529b07c5a9c09741f2f79df96549df8b3f7f26a06c6c355f8b23",
+        "size": 34665
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/review-r4.md",
+      "status": "unchanged",
+      "source": {
+        "size": 29816,
+        "sha256": "baabf40ab7b4350ecb90b6d95f62fe120a3d9b61edd91405d6c1f6ad4f84fb2d"
+      },
+      "public": {
+        "sha256": "baabf40ab7b4350ecb90b6d95f62fe120a3d9b61edd91405d6c1f6ad4f84fb2d",
+        "size": 29816
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/review-r5.md",
+      "status": "unchanged",
+      "source": {
+        "size": 32517,
+        "sha256": "1a57e6e89ee9d9063444fddbc062e1560956da0867fa4895eaaa6a32ba85ca4d"
+      },
+      "public": {
+        "sha256": "1a57e6e89ee9d9063444fddbc062e1560956da0867fa4895eaaa6a32ba85ca4d",
+        "size": 32517
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/review1.md",
+      "status": "modified",
+      "source": {
+        "size": 20321,
+        "sha256": "6bf03b71262c7f503ea8ffb3d59d9294c5ea8bcef06ad7286943cdfdb8a470b4"
+      },
+      "public": {
+        "sha256": "03d52f619041c68bbbc8c184594f72cb84fd75915c8584048e5b0994d0a4956c",
+        "size": 20313
+      },
+      "reasons": [
+        "个人电脑绝对路径改为项目相对路径或原目录占位；历史环境、文件名和判断保留"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/v0-assessment.md",
+      "status": "unchanged",
+      "source": {
+        "size": 17172,
+        "sha256": "6a100cbb905be07aa1b159e0ae11c10de0eea4ac4103781f92d50cba8fe47f8c"
+      },
+      "public": {
+        "sha256": "6a100cbb905be07aa1b159e0ae11c10de0eea4ac4103781f92d50cba8fe47f8c",
+        "size": 17172
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/v6重构修订说明.md",
+      "status": "modified",
+      "source": {
+        "size": 31013,
+        "sha256": "a07295f5bdd9163832dbe2c3cd0aac9a3f0a4f53fd6f862c69d30e103be30d58"
+      },
+      "public": {
+        "sha256": "85baa2b42cb2fead988dd8f2ff469dc310d1b6e1bbe4981874bbb863d3ac28a3",
+        "size": 30989
+      },
+      "reasons": [
+        "个人电脑绝对路径改为项目相对路径或原目录占位；历史环境、文件名和判断保留"
+      ]
+    },
+    {
+      "path": "archive/docs/architecture/知行外语U01-U08待确认技术问题解决方案_修订版.docx",
+      "status": "unchanged",
+      "source": {
+        "size": 60831,
+        "sha256": "1922bb38ee9cc0764c1d2f70dc2d9ccd358fae1df2327e6a25a0f7d579cb3b8b"
+      },
+      "public": {
+        "sha256": "1922bb38ee9cc0764c1d2f70dc2d9ccd358fae1df2327e6a25a0f7d579cb3b8b",
+        "size": 60831
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate功能复用评估报告_2026-11-15.md",
+      "status": "modified",
+      "source": {
+        "size": 40980,
+        "sha256": "a304239bfcfabd24f3c162b78cb366d00ca973de763039b7166bbae9541426e4"
+      },
+      "public": {
+        "sha256": "26f366b74a66a595bc47637bf2bf7ed8904d21eaf7b33d180d90d730ee636a31",
+        "size": 40934
+      },
+      "reasons": [
+        "个人电脑绝对路径改为项目相对路径或原目录占位；历史环境、文件名和判断保留"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/behavior-results.json",
+      "status": "unchanged",
+      "source": {
+        "size": 10833,
+        "sha256": "037098f692f9fd8dfbb0cb2ee7973c1df2da07883d6d3a6fe9f681ead611974b"
+      },
+      "public": {
+        "sha256": "037098f692f9fd8dfbb0cb2ee7973c1df2da07883d6d3a6fe9f681ead611974b",
+        "size": 10833
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/behavior_checks.py",
+      "status": "unchanged",
+      "source": {
+        "size": 16725,
+        "sha256": "57d0fb93cde8aaf23802718d69af6a38660f0f657d070b534b286f300daa0760"
+      },
+      "public": {
+        "sha256": "57d0fb93cde8aaf23802718d69af6a38660f0f657d070b534b286f300daa0760",
+        "size": 16725
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/environment.json",
+      "status": "modified",
+      "source": {
+        "size": 579,
+        "sha256": "4b5877238063fa55ac94b70a1b47f05cd7aa92f2bf947823f9d793bc6afdc4b1"
+      },
+      "public": {
+        "sha256": "0d975c899ecd4d4e0e44f9fc60cfbfecd086b87385d81b4f970a4fcdc99e7cda",
+        "size": 415
+      },
+      "reasons": [
+        "个人电脑绝对路径改为项目相对路径或原目录占位；历史环境、文件名和判断保留"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/frontend-results.json",
+      "status": "unchanged",
+      "source": {
+        "size": 4047,
+        "sha256": "1fa1f40dd068a9a07e9e530e437af56be1bd9c8389a5192ca76c85269b29504c"
+      },
+      "public": {
+        "sha256": "1fa1f40dd068a9a07e9e530e437af56be1bd9c8389a5192ca76c85269b29504c",
+        "size": 4047
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/frontend_checks.mjs",
+      "status": "unchanged",
+      "source": {
+        "size": 5702,
+        "sha256": "74925c181fa87a9982e15626d8d5cb98f63e4221b9407eb6b401ae132aecf2cb"
+      },
+      "public": {
+        "sha256": "74925c181fa87a9982e15626d8d5cb98f63e4221b9407eb6b401ae132aecf2cb",
+        "size": 5702
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/process-restart-results.json",
+      "status": "unchanged",
+      "source": {
+        "size": 784,
+        "sha256": "fc374f63273579dcc57432ca59068274552491148748816097aa0bb581ff5c68"
+      },
+      "public": {
+        "sha256": "fc374f63273579dcc57432ca59068274552491148748816097aa0bb581ff5c68",
+        "size": 784
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/process_restart_check.py",
+      "status": "unchanged",
+      "source": {
+        "size": 4737,
+        "sha256": "0083904e8cf02721262740f6e9c78d140d5acd3b87c0612e7a64cb53807dac9e"
+      },
+      "public": {
+        "sha256": "0083904e8cf02721262740f6e9c78d140d5acd3b87c0612e7a64cb53807dac9e",
+        "size": 4737
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/python-resolved-requirements.txt",
+      "status": "unchanged",
+      "source": {
+        "size": 1176,
+        "sha256": "4c09a9b807a15c498ec37a7ab97acf058be52c63209f1021c532ae1562826833"
+      },
+      "public": {
+        "sha256": "4c09a9b807a15c498ec37a7ab97acf058be52c63209f1021c532ae1562826833",
+        "size": 1176
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/source_hashes_before.json",
+      "status": "unchanged",
+      "source": {
+        "size": 12526,
+        "sha256": "f58c91f34c6aacc6f527466a3f892e0895893eb876328ab6f7217ac636904a53"
+      },
+      "public": {
+        "sha256": "f58c91f34c6aacc6f527466a3f892e0895893eb876328ab6f7217ac636904a53",
+        "size": 12526
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用评估证据_2026-11-15/static-inventory.json",
+      "status": "modified",
+      "source": {
+        "size": 24487,
+        "sha256": "24503bf11f5ac2fa90fa242d6009028ff4519542c8222f477de991abc02654bb"
+      },
+      "public": {
+        "sha256": "98fe87d5ee5645e6f8c0eb277dad339402ce5293a18d600ba59da496fe30c8e3",
+        "size": 24422
+      },
+      "reasons": [
+        "个人电脑绝对路径改为项目相对路径或原目录占位；历史环境、文件名和判断保留"
+      ]
+    },
+    {
+      "path": "archive/交付成果/Annotate复用验证记录_2026-11-15.md",
+      "status": "modified",
+      "source": {
+        "size": 18670,
+        "sha256": "9e8bb8ae8edad05d3ea5c9df318a5605237f7bc6d46d3c5609512f3647d67148"
+      },
+      "public": {
+        "sha256": "1b21f2e704e94d97a1071037d0adaa77329ed44367b4aa1cf22a5f007717f2ad",
+        "size": 18532
+      },
+      "reasons": [
+        "个人电脑绝对路径改为项目相对路径或原目录占位；历史环境、文件名和判断保留"
+      ]
+    },
+    {
+      "path": "archive/交付成果/知行外语_U03_基础服务与语言资源选型解决方案_v1.7_2026-11-24.md",
+      "status": "unchanged",
+      "source": {
+        "size": 36260,
+        "sha256": "dd1c15dcbfd38c6902f00b3e489a1c73730be9ada83f35885b1e6a44e0c98a20"
+      },
+      "public": {
+        "sha256": "dd1c15dcbfd38c6902f00b3e489a1c73730be9ada83f35885b1e6a44e0c98a20",
+        "size": 36260
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/知行外语_U05_邀请恢复分享与数据生命周期解决方案_v1.7_2026-11-24.md",
+      "status": "unchanged",
+      "source": {
+        "size": 46959,
+        "sha256": "22826c8f9e95c176c673e6dee3c4e10277eba1a2b507f7c979a510c7c88c682b"
+      },
+      "public": {
+        "sha256": "22826c8f9e95c176c673e6dee3c4e10277eba1a2b507f7c979a510c7c88c682b",
+        "size": 46959
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/知行外语_v3.4_决策与同步记录_2026-11-22.md",
+      "status": "unchanged",
+      "source": {
+        "size": 18546,
+        "sha256": "282ecf84d22ad5bebf089a4c9ea9a7fda4edfd2b30c8d0ac3155e13b3d31a217"
+      },
+      "public": {
+        "sha256": "282ecf84d22ad5bebf089a4c9ea9a7fda4edfd2b30c8d0ac3155e13b3d31a217",
+        "size": 18546
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/知行外语_v3.5_决策与同步记录_2026-11-24.md",
+      "status": "unchanged",
+      "source": {
+        "size": 11999,
+        "sha256": "fa2228ab85120cbe90807e17359567b24a2ef311e9e4d634fb1a9b0b79f64896"
+      },
+      "public": {
+        "sha256": "fa2228ab85120cbe90807e17359567b24a2ef311e9e4d634fb1a9b0b79f64896",
+        "size": 11999
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/交付成果/迁移前评估_2026-12-02/01—12覆盖与差异矩阵.md",
+      "status": "unchanged",
+      "source": {
+        "size": 20024,
+        "sha256": "d6a52198cf526562149af99c0eeb2e9436ed94de7aaf60cd3e8e62ee98ae43bc"
+      },
+      "public": {
+        "sha256": "d6a52198cf526562149af99c0eeb2e9436ed94de7aaf60cd3e8e62ee98ae43bc",
+        "size": 20024
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "archive/老师的指导和建议/11月3号与老师的谈话总结.docx",
+      "status": "modified",
+      "source": {
+        "size": 520039,
+        "sha256": "5ba84d532395e52931ba0247e9847811c9d1eb405be1f1a6e061f9271a0578a4"
+      },
+      "public": {
+        "sha256": "f351648ec462ec7590a830705ec173801007a3653dd3c1c04c1f4c9d13875eeb",
+        "size": 444807
+      },
+      "reasons": [
+        "仅清除隐藏creator/lastModifiedBy、WPS ICV/账号保存记录及应用实例标识；正文、图片、署名及其他ZIP条目逐字节保留"
+      ]
+    },
+    {
+      "path": "archive/老师的指导和建议/11月8号老师建议.docx",
+      "status": "modified",
+      "source": {
+        "size": 12327,
+        "sha256": "70ddf8fd5af2d31e3aecc6d89dd53171fa49464b630db6910291af44323e9844"
+      },
+      "public": {
+        "sha256": "24a9c3dfbc9d578b131a545900a72a7abd8f6d852989d6f9bfe5b1ca16076d76",
+        "size": 11330
+      },
+      "reasons": [
+        "仅清除隐藏creator/lastModifiedBy、WPS ICV/账号保存记录及应用实例标识；正文、图片、署名及其他ZIP条目逐字节保留"
+      ]
+    },
+    {
+      "path": "docs/01-项目范围与开发需求.md",
+      "status": "unchanged",
+      "source": {
+        "size": 25010,
+        "sha256": "f40be2a3c1de14bbcd7b8ec0f639ad1dd68674915eec5d1852a5435d2f2e3607"
+      },
+      "public": {
+        "sha256": "f40be2a3c1de14bbcd7b8ec0f639ad1dd68674915eec5d1852a5435d2f2e3607",
+        "size": 25010
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/02-架构与模块边界.md",
+      "status": "unchanged",
+      "source": {
+        "size": 32261,
+        "sha256": "35a00b547029586f3c8fe43440146c487ff19e843e8bc99c58a0388dec1fe87d"
+      },
+      "public": {
+        "sha256": "35a00b547029586f3c8fe43440146c487ff19e843e8bc99c58a0388dec1fe87d",
+        "size": 32261
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/03-数据与权限设计规范.md",
+      "status": "unchanged",
+      "source": {
+        "size": 27423,
+        "sha256": "1c204d5a4fe030c5bf50f75c06682de2a67e4111253e18d685646ecb5ffa8643"
+      },
+      "public": {
+        "sha256": "1c204d5a4fe030c5bf50f75c06682de2a67e4111253e18d685646ecb5ffa8643",
+        "size": 27423
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/04-统一接口与错误处理规范.md",
+      "status": "unchanged",
+      "source": {
+        "size": 29081,
+        "sha256": "469d71a5cac4d58b27064a8416a5b610543410aeb0a612b71fba58a0efc63d6c"
+      },
+      "public": {
+        "sha256": "469d71a5cac4d58b27064a8416a5b610543410aeb0a612b71fba58a0efc63d6c",
+        "size": 29081
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/05-语料入库与结构化处理规范.md",
+      "status": "unchanged",
+      "source": {
+        "size": 18541,
+        "sha256": "20612469f6ec11496fdb6a1d7fb42be1d57c967fc46089e6b6c11cf5189b6be0"
+      },
+      "public": {
+        "sha256": "20612469f6ec11496fdb6a1d7fb42be1d57c967fc46089e6b6c11cf5189b6be0",
+        "size": 18541
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/06-词典语言工具与大模型协作规范.md",
+      "status": "modified",
+      "source": {
+        "size": 22768,
+        "sha256": "7929dcc2564797bc7781028073cf64dcc3cd4d7f34d1802755bcc90418752237"
+      },
+      "public": {
+        "sha256": "1cafd74f249213231d8d88d06437aa5cbd92affa341282e41b75e261bd9fd4e5",
+        "size": 22724
+      },
+      "reasons": [
+        "缺省不公开的模型链接转向原PR受控恢复记录，资源版本、路径与采用范围不变"
+      ]
+    },
+    {
+      "path": "docs/07-难度改写推荐与复习规范.md",
+      "status": "unchanged",
+      "source": {
+        "size": 12509,
+        "sha256": "7335e221c9173fae102651e5b8e5a793112f9df9d14f9601e7e21ad9420965a1"
+      },
+      "public": {
+        "sha256": "7335e221c9173fae102651e5b8e5a793112f9df9d14f9601e7e21ad9420965a1",
+        "size": 12509
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/08-教师内容维护与审核规范.md",
+      "status": "unchanged",
+      "source": {
+        "size": 21195,
+        "sha256": "582423fbe2a7fafabc9330d9871e950c0514376a6570a0787bbf6b0fe5dba2e1"
+      },
+      "public": {
+        "sha256": "582423fbe2a7fafabc9330d9871e950c0514376a6570a0787bbf6b0fe5dba2e1",
+        "size": 21195
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/09-第二阶段AI语伴规范.md",
+      "status": "unchanged",
+      "source": {
+        "size": 5991,
+        "sha256": "48699c746152af4a09b8de1a44138f4cd90eaac671a0ab621dfb0083e31c99af"
+      },
+      "public": {
+        "sha256": "48699c746152af4a09b8de1a44138f4cd90eaac671a0ab621dfb0083e31c99af",
+        "size": 5991
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/10-运行保障、支付与技术验收规范.md",
+      "status": "unchanged",
+      "source": {
+        "size": 48511,
+        "sha256": "14ba0624e957dc5c48a42791f913d882134710082602efdb25dd6cfdedc22b14"
+      },
+      "public": {
+        "sha256": "14ba0624e957dc5c48a42791f913d882134710082602efdb25dd6cfdedc22b14",
+        "size": 48511
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/11-实施步骤与验收标准.md",
+      "status": "unchanged",
+      "source": {
+        "size": 63563,
+        "sha256": "c2d801208f1a9bf81231dadfcf4cbf52d77e17489982d1b67b655ce5b06eeb48"
+      },
+      "public": {
+        "sha256": "c2d801208f1a9bf81231dadfcf4cbf52d77e17489982d1b67b655ce5b06eeb48",
+        "size": 63563
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/12-源码复用与实施约束.md",
+      "status": "modified",
+      "source": {
+        "size": 40949,
+        "sha256": "463caabdb704cd5a8cff7c793c35c887e7600cd070ceff39461407441b44d145"
+      },
+      "public": {
+        "sha256": "1e6acf9336b0d369485741a163a7b185a8153e13d94e27713fcdce6e4915ac61",
+        "size": 41683
+      },
+      "reasons": [
+        "登记副本来源差异；保持RU核心采用、源码目标和资源哈希基线",
+        "缺省不公开的模型链接转向原PR受控恢复记录，资源版本、路径与采用范围不变"
+      ]
+    },
+    {
+      "path": "docs/README.md",
+      "status": "modified",
+      "source": {
+        "size": 3167,
+        "sha256": "656d3a1146b533d1d8b49c904e76d5572a539046b08762446dd3c726554c5182"
+      },
+      "public": {
+        "sha256": "0f2107abf29d62867b881cb36c97ee1de541972afeadc3259f98020f4a4a4274",
+        "size": 3471
+      },
+      "reasons": [
+        "导航明确历史恢复范围",
+        "补充公开基线交接入口"
+      ]
+    },
+    {
+      "path": "docs/architecture/constraints1.md",
+      "status": "modified",
+      "source": {
+        "size": 25242,
+        "sha256": "129b05724e016b39cd977530f5b6bb2600b5228be4814d9f7d839bbee627d8a5"
+      },
+      "public": {
+        "sha256": "03be6344b2157297f85d5578e1fcdd5f296bcfaa4137443f4133604dbf4ac72c",
+        "size": 25396
+      },
+      "reasons": [
+        "只同步历史恢复位置，不改变现行架构或约束条款",
+        "纠正公开仓库与受控历史仓库边界"
+      ]
+    },
+    {
+      "path": "docs/architecture/v6重构版.md",
+      "status": "unchanged",
+      "source": {
+        "size": 249096,
+        "sha256": "c023d3fd315b99ec606fa29713254fbcec156752b701132b4a1e04c08051b590"
+      },
+      "public": {
+        "sha256": "c023d3fd315b99ec606fa29713254fbcec156752b701132b4a1e04c08051b590",
+        "size": 249096
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/development/README.md",
+      "status": "modified",
+      "source": {
+        "size": 41358,
+        "sha256": "739d568271d18c2f1a560fea70ef272892160cb14f811fdbc70b6e203bcbf7f6"
+      },
+      "public": {
+        "size": 43555,
+        "sha256": "69def2dc733c79de8ee55fa31deb4bc6280d02fbedb953fb01b5da327143d4f7"
+      },
+      "reasons": [
+        "更新开发入口、五类授权确认、公开身份已配置/资源待落实、历史统计和副本哈希语境；保留PR编号/哈希及C1—C6边界",
+        "2026-12-04最后状态同步：Word人工验收通过、公开身份已配置、安全检查已完成无阻断项；不记录实际邮箱",
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+      ]
+    },
+    {
+      "path": "docs/requirements/requirements-v1.2.md",
+      "status": "unchanged",
+      "source": {
+        "size": 92318,
+        "sha256": "926e43d71cdb7a74ba6c522fc4f72634dadfce68c15e760b5d736f193fcad2bd"
+      },
+      "public": {
+        "sha256": "926e43d71cdb7a74ba6c522fc4f72634dadfce68c15e760b5d736f193fcad2bd",
+        "size": 92318
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "ops/backup/README.md",
+      "status": "unchanged",
+      "source": {
+        "size": 9623,
+        "sha256": "dc20117ff855772cfb8fd5521d81ea93ea8bb877f7a777858891b1f4ff5ab9a3"
+      },
+      "public": {
+        "sha256": "dc20117ff855772cfb8fd5521d81ea93ea8bb877f7a777858891b1f4ff5ab9a3",
+        "size": 9623
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "ops/backup/backup.py",
+      "status": "unchanged",
+      "source": {
+        "size": 10808,
+        "sha256": "7878504efb6c817b821063604be88ddd459c6accf83f344651bc8e48d2183e45"
+      },
+      "public": {
+        "sha256": "7878504efb6c817b821063604be88ddd459c6accf83f344651bc8e48d2183e45",
+        "size": 10808
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "ops/backup/config.example.json",
+      "status": "unchanged",
+      "source": {
+        "size": 523,
+        "sha256": "2cb4eb0c995163a942c826754850a2fdfed059c7ddf174b73526fae6aa85c31c"
+      },
+      "public": {
+        "sha256": "2cb4eb0c995163a942c826754850a2fdfed059c7ddf174b73526fae6aa85c31c",
+        "size": 523
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "ops/backup/environment.example",
+      "status": "unchanged",
+      "source": {
+        "size": 366,
+        "sha256": "41fcb7d3d042b25d9400a1d91c98815dfdc2ee1b1f18a0dc4895af63d3faa82a"
+      },
+      "public": {
+        "sha256": "41fcb7d3d042b25d9400a1d91c98815dfdc2ee1b1f18a0dc4895af63d3faa82a",
+        "size": 366
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "ops/backup/requirements.txt",
+      "status": "unchanged",
+      "source": {
+        "size": 91,
+        "sha256": "92d61304628720bb5c5d1e9a850e1dabf6c38373073f981bb38a0e48c3e2f0ec"
+      },
+      "public": {
+        "sha256": "92d61304628720bb5c5d1e9a850e1dabf6c38373073f981bb38a0e48c3e2f0ec",
+        "size": 91
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "ops/backup/restore-drill.md",
+      "status": "unchanged",
+      "source": {
+        "size": 675,
+        "sha256": "aa8ea1b9770cca3dbb3ac4a569d1849c8a8dc9ee83c831d860d89518bd48dba6"
+      },
+      "public": {
+        "sha256": "aa8ea1b9770cca3dbb3ac4a569d1849c8a8dc9ee83c831d860d89518bd48dba6",
+        "size": 675
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "ops/backup/run-cron.sh",
+      "status": "unchanged",
+      "source": {
+        "size": 268,
+        "sha256": "93ec3012280656c354d1574e5fbb4a43f391cb0ca4474cb62206b635e755d1e7"
+      },
+      "public": {
+        "sha256": "93ec3012280656c354d1574e5fbb4a43f391cb0ca4474cb62206b635e755d1e7",
+        "size": 268
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "ops/backup/tests/test_backup.py",
+      "status": "unchanged",
+      "source": {
+        "size": 7910,
+        "sha256": "00e3d6e477dff0c3cb5e1da1e49541d387776a3737d5f302fdc7849afe3f1f70"
+      },
+      "public": {
+        "sha256": "00e3d6e477dff0c3cb5e1da1e49541d387776a3737d5f302fdc7849afe3f1f70",
+        "size": 7910
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "交付成果/知行外语_API_v1.yaml",
+      "status": "unchanged",
+      "source": {
+        "size": 147894,
+        "sha256": "7ff349df080220e050aed7b5c80a69023d133a3ff33950d7f50fc3fd0b795051"
+      },
+      "public": {
+        "sha256": "7ff349df080220e050aed7b5c80a69023d133a3ff33950d7f50fc3fd0b795051",
+        "size": 147894
+      },
+      "reasons": [
+        "原样复制"
+      ]
+    },
+    {
+      "path": "docs/development/public-baseline-2026-12-04.md",
+      "status": "added",
+      "public": {
+        "size": 11829,
+        "sha256": "53260783666f827f5b099d0389cf171ea2009e513a2050c3f21286cc73e1ad32"
+      },
+      "reasons": [
+        "本轮处置与人工验收与检查批准记录",
+        "2026-12-04最后状态同步：Word人工验收通过、公开身份已配置、安全检查已完成无阻断项；不记录实际邮箱",
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+      ]
+    },
+    {
+      "path": "archive/public-baseline-manifest-2026-12-04.json",
+      "status": "added",
+      "reasons": [
+        "逐文件来源/公开哈希与处置依据；自身哈希在受控目录摘要中单独记录"
+      ]
+    }
+  ],
+  "excluded_originals": [
+    {
+      "path": "Annotate/backend/app/learn.db",
+      "source": {
+        "size": 49152,
+        "sha256": "580022baefbe93731f5e25d4216abfccf21fa93c2bcfb3b1a856e1b3b84b49d8"
+      },
+      "category": "controlled_database",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/backend/config/dictionaries/en.json",
+      "source": {
+        "size": 12567157,
+        "sha256": "6653950576226cdf51ca46771423257282ff11820f88ed0aded7de36705efeb8"
+      },
+      "category": "controlled_dictionary",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/backend/config/dictionaries/ru.json",
+      "source": {
+        "size": 323310,
+        "sha256": "2d2b908371cdf5dd041a97618ab66f86f4fc664013f18f4f9303fef76570189c"
+      },
+      "category": "controlled_dictionary",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/backend/spacy_models/en_core_web_sm-3.8.0-py3-none-any.whl",
+      "source": {
+        "size": 12806118,
+        "sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85"
+      },
+      "category": "controlled_model",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/backend/spacy_models/es_core_news_sm-3.8.0-py3-none-any.whl",
+      "source": {
+        "size": 12884212,
+        "sha256": "e451a83d6df79b87e9eed0cb553f03e99e36a3bab18a7b79f0dcfd1fdf875e12"
+      },
+      "category": "controlled_model",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/backend/spacy_models/fr_core_news_sm-3.8.0-py3-none-any.whl",
+      "source": {
+        "size": 16271721,
+        "sha256": "7d6ad14cd5078e53147bfbf70fb9d433c6a3865b695fda2657140bbc59a27e29"
+      },
+      "category": "controlled_model",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/dist/assets/index-Ce5JkC6V.css",
+      "source": {
+        "size": 31578,
+        "sha256": "b0ea428423d96f1d32ab828a1893a3928c371312dd82f450c8e37f70710e2f4b"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/dist/assets/index-DcPKnEJn.js",
+      "source": {
+        "size": 434194,
+        "sha256": "d091460f475f65f5ed8498845f5fce20cb7ed46ad246bf9ff0a295987119a082"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/dist/assets/index-DZJMhFQp.js",
+      "source": {
+        "size": 434087,
+        "sha256": "cebc1f8b81f0c3d9383d3cee1e0135a07208daedd83da3c88a9f868f906c0ff4"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/dist/assets/logo-mark-BiH-kTKy.png",
+      "source": {
+        "size": 39561,
+        "sha256": "8b9e47c23a35374eccd2a59154342aba40c35566e1873977cb868cf6ee5402d4"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/dist/index.html",
+      "source": {
+        "size": 772,
+        "sha256": "23649b4e1e86972b1e05577b9eadd6886228754e30c662742a9cf2103b7b56c5"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/frontend/dist/assets/index-Ce5JkC6V.css",
+      "source": {
+        "size": 31578,
+        "sha256": "b0ea428423d96f1d32ab828a1893a3928c371312dd82f450c8e37f70710e2f4b"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/frontend/dist/assets/index-CJ-mBNp7.js",
+      "source": {
+        "size": 439039,
+        "sha256": "7572a5cdf89a5ee912a08e64f54066bff90ac7e427496600586e503a1898bc6a"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/frontend/dist/assets/index-CK-CcqUu.css",
+      "source": {
+        "size": 33353,
+        "sha256": "6bf4a854b55ea776b61ef0f16b895149b5a47578d77636c3dfe27b9aaa44fe66"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/frontend/dist/assets/index-DZJMhFQp.js",
+      "source": {
+        "size": 434087,
+        "sha256": "cebc1f8b81f0c3d9383d3cee1e0135a07208daedd83da3c88a9f868f906c0ff4"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/frontend/dist/assets/logo-mark-BiH-kTKy.png",
+      "source": {
+        "size": 39561,
+        "sha256": "8b9e47c23a35374eccd2a59154342aba40c35566e1873977cb868cf6ee5402d4"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "Annotate/frontend/dist/index.html",
+      "source": {
+        "size": 773,
+        "sha256": "48d7f6f94a7268dee62f6b734f544dc3d5233d435e39dd550bdde67765a39b17"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/_yaml/__init__.py",
+      "source": {
+        "size": 1402,
+        "sha256": "d3801eff9a2cc5a8692476b75c165401fe308ba5d7df6811f03e97ea9eb81840"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/_yaml/__pycache__/__init__.cpython-312.pyc",
+      "source": {
+        "size": 862,
+        "sha256": "0c87822b455cab497da8d94598fc063ad2da47987d070753847920f17f29d7e4"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/pyyaml-6.0.3.dist-info/INSTALLER",
+      "source": {
+        "size": 4,
+        "sha256": "ceebae7b8927a3227e5303cf5e0f1f7b34bb542ad7250ac03fbcde36ec2f1508"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/pyyaml-6.0.3.dist-info/licenses/LICENSE",
+      "source": {
+        "size": 1101,
+        "sha256": "8d3928f9dc4490fd635707cb88eb26bd764102a7282954307d3e5167a577e8a4"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/pyyaml-6.0.3.dist-info/METADATA",
+      "source": {
+        "size": 2410,
+        "sha256": "847a701020334386852b6e07bad1053cb0ce3da9ee1846e7e9d02b24e8bb3f8d"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/pyyaml-6.0.3.dist-info/RECORD",
+      "source": {
+        "size": 2690,
+        "sha256": "ddb5792142fcc6b1172efce12ff3f2e81400ddb6c6ba7a653c58032bc185d291"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/pyyaml-6.0.3.dist-info/REQUESTED",
+      "source": {
+        "size": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/pyyaml-6.0.3.dist-info/top_level.txt",
+      "source": {
+        "size": 11,
+        "sha256": "ae98f42153138ac02387fd6f1b709c7fdbf98e9090c00cfa703d48554e597614"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/pyyaml-6.0.3.dist-info/WHEEL",
+      "source": {
+        "size": 115,
+        "sha256": "e386588c0fe2768c0a78bfef7c0d204bef8deaf12c6305faf0021669e61cbcf8"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__init__.py",
+      "source": {
+        "size": 12311,
+        "sha256": "b19dfcc333d6a75dfd73073901164507252f271b41d3b5f7d85510033a0547a7"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/__init__.cpython-312.pyc",
+      "source": {
+        "size": 15594,
+        "sha256": "1214fb8566b52063378f2d8e78b08ea8724ff44220de5e2941036e06ad8100da"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/composer.cpython-312.pyc",
+      "source": {
+        "size": 6525,
+        "sha256": "fab75acd4e4e0b379ac6e8e99e0a90339a95e9e48ebfc4bb9529d0fdf80184b1"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/constructor.cpython-312.pyc",
+      "source": {
+        "size": 34847,
+        "sha256": "2ad7b74d0dc76f82b8356ca4f6456c7e3db438ffa9f52bb8fcc01dd427bdb01d"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/cyaml.cpython-312.pyc",
+      "source": {
+        "size": 4626,
+        "sha256": "d60aeef07d4e095264609ee935e18479a94821d6b6176a8a01089b70620e0ea4"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/dumper.cpython-312.pyc",
+      "source": {
+        "size": 2462,
+        "sha256": "7d40078549e999d058db67a721247206177e1576a3d3c16fe380f96fc42e5ed1"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/emitter.cpython-312.pyc",
+      "source": {
+        "size": 50109,
+        "sha256": "b8e908dc74d5de66dcbb96fbe30c59985aba2244a7ff67a585adb4756145110e"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/error.cpython-312.pyc",
+      "source": {
+        "size": 4268,
+        "sha256": "8c5be95d43c4b1400c08191fae9a1921840af71d74456d113a32197e8ab61752"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/events.cpython-312.pyc",
+      "source": {
+        "size": 4716,
+        "sha256": "56978bdd907ffe8fbc3d77608f9ed1bffd99429d6150289b70482baf8337362f"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/loader.cpython-312.pyc",
+      "source": {
+        "size": 3524,
+        "sha256": "2bacc04952cea9b890855fead0fb7dcaca9f8a480498246344620c559926f17a"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/nodes.cpython-312.pyc",
+      "source": {
+        "size": 2209,
+        "sha256": "841ddfb3bd4174f2b89b1967dd950248d49f3620750c0585d2bd5459c89797db"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/parser.cpython-312.pyc",
+      "source": {
+        "size": 24704,
+        "sha256": "30a8369e95b6689c3ba1577c1a05a6087562145d4fa4012b6b77aea9b4cdb434"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/reader.cpython-312.pyc",
+      "source": {
+        "size": 8844,
+        "sha256": "2f5ed3d467263391a6cce64d7fa547bc51784f2e4d396f6d3ac75cbc4fc49f18"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/representer.cpython-312.pyc",
+      "source": {
+        "size": 16898,
+        "sha256": "2470d63bd73f47bb58beea5d295f993203e9d4af7de6ae5f54dc78139c175176"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/resolver.cpython-312.pyc",
+      "source": {
+        "size": 9025,
+        "sha256": "db829615ce4aade591be1c377e51e742125b2d28d05dbb29be72b945bd0295e7"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/scanner.cpython-312.pyc",
+      "source": {
+        "size": 49825,
+        "sha256": "157552ce2c8543aa1e4506c03964835fb0e0f65150a3f58502d320acaf73b6ea"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/serializer.cpython-312.pyc",
+      "source": {
+        "size": 6179,
+        "sha256": "6e7edcebe5deb89b0b18eb1765f2b1f3ad45bf392f96fcbffcf0f4a649e944b1"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/__pycache__/tokens.cpython-312.pyc",
+      "source": {
+        "size": 5783,
+        "sha256": "15c9855fa5691fc64078a942739e21d1643c6c6dacfbc790c59347dd0ab5e734"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/composer.py",
+      "source": {
+        "size": 4883,
+        "sha256": "fcaa37d16afa783594794a5ab94193dcb720f503c19ce3d59539c8311189f453"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/constructor.py",
+      "source": {
+        "size": 28639,
+        "sha256": "90d8247da78b524c10618fd0e857f54f3d97570fe91b5c5513d024ef3faf88b0"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/cyaml.py",
+      "source": {
+        "size": 3851,
+        "sha256": "e99ac01bd7c062f7557b614aff0d21997a06ed962ca185306a91bc0a20bbd87d"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/dumper.py",
+      "source": {
+        "size": 2837,
+        "sha256": "3cb72d66563064ba7b5e679477046ebf89d8399d940670c8532f3e94a7cb17ea"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/emitter.py",
+      "source": {
+        "size": 43006,
+        "sha256": "8e086d694ede170837d5b1b407b45979aff6f40762f422a65eafd08e04290a44"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/error.py",
+      "source": {
+        "size": 2533,
+        "sha256": "021f73fada072546c4f63f8cf18a7181244ce4280b09cc15cc980b2d1176171a"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/events.py",
+      "source": {
+        "size": 2445,
+        "sha256": "e74fd392c810884e2ea7e94aa3f57e9c1cbeb402319083d0c58e6a0e1282787c"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/loader.py",
+      "source": {
+        "size": 2061,
+        "sha256": "5156becc8aa6905482218abf3e04869b835226db4763645fff3438fdbd5f1cdd"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/nodes.py",
+      "source": {
+        "size": 1440,
+        "sha256": "80f28d8fca4a09d87677882bde021820d9cf39a3b11a12405226211919cf13ce"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/parser.py",
+      "source": {
+        "size": 25495,
+        "sha256": "8a55a9e6fbe0a07146cef3990c8b45a068c3e83e369e1959ad9ca30306b4a09a"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/reader.py",
+      "source": {
+        "size": 6794,
+        "sha256": "d1d9b38ab3a20c6e17a38d519ee412ecaf6b918df18c78956ac7c330d4ea08dc"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/representer.py",
+      "source": {
+        "size": 14190,
+        "sha256": "22e58ff9c016f6c1ca1274b4802a926bcf78935060e1c813c5a0f021c6d143e6"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/resolver.py",
+      "source": {
+        "size": 9004,
+        "sha256": "f4bf9561f9b89961f1503d558385fbae30d12bfed565de9bf76c33abb63620a6"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/scanner.py",
+      "source": {
+        "size": 51279,
+        "sha256": "60433788b652690c17710460da5d91e0c753d3318fd85f5e1e42862a71f25906"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/serializer.py",
+      "source": {
+        "size": 4165,
+        "sha256": "0a1b85826854d35863e31808f0668abfabdf33606e8f06bd8bb7761401e3edc0"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/U03_U05_2026-11-17/check_deps/yaml/tokens.py",
+      "source": {
+        "size": 2573,
+        "sha256": "953408cd2570f0c83dc2fe39f7e4e388e41eeb05738aa69196a5f6ffcf6ba79e"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__init__.py",
+      "source": {
+        "size": 12311,
+        "sha256": "b19dfcc333d6a75dfd73073901164507252f271b41d3b5f7d85510033a0547a7"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/__init__.cpython-312.pyc",
+      "source": {
+        "size": 15623,
+        "sha256": "9e02d25796aa4d75922fa5e4d50303b972b9384ef85d40c1fe9320d44347a9ba"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/composer.cpython-312.pyc",
+      "source": {
+        "size": 6554,
+        "sha256": "18c5e99260c8d11d7ef8e721b8e4f9b81bf5ece0576035e665d8353d68e3e579"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/constructor.cpython-312.pyc",
+      "source": {
+        "size": 34876,
+        "sha256": "5929a62fc7f2ba4ee7009ee05ce4d40cf1c8a5df3c7f090ed7c7d6ef95d0c9ce"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/cyaml.cpython-312.pyc",
+      "source": {
+        "size": 4655,
+        "sha256": "8b6105089e86636cf41b627989972a2c73838788e45a466a2564c5bdcb0bf037"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/dumper.cpython-312.pyc",
+      "source": {
+        "size": 2491,
+        "sha256": "95ebfd84859d498fb947ec4a15d808980852e2c192966a065972a0c3cb81c83c"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/emitter.cpython-312.pyc",
+      "source": {
+        "size": 50138,
+        "sha256": "569109d1f16d67b56bfec3fddf1bb97ff8b9e19221f048bdf6036c18799230b1"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/error.cpython-312.pyc",
+      "source": {
+        "size": 4297,
+        "sha256": "3da8f2fdeb3ad80004f83d0808c12f151b67fc238ce360beefca4c9c11b689b2"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/events.cpython-312.pyc",
+      "source": {
+        "size": 4745,
+        "sha256": "ae62ef7f24e416d942919294a832c0c705e37102cc237fff245bab2abf7ff19e"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/loader.cpython-312.pyc",
+      "source": {
+        "size": 3553,
+        "sha256": "91f13c7826ae7747a7d7a25520a2ed604372862f07bae4af6fd5f6b934d88a83"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/nodes.cpython-312.pyc",
+      "source": {
+        "size": 2238,
+        "sha256": "34c62945c4c89900ecf5731664ff93db06194f0c5d69f8ec9a7d766facb0be77"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/parser.cpython-312.pyc",
+      "source": {
+        "size": 24733,
+        "sha256": "0f1b6a57bea15d612b9f51f4ed1128d10222e5eb2fd66f8e0283199ce3776c1e"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/reader.cpython-312.pyc",
+      "source": {
+        "size": 8873,
+        "sha256": "1debf08f5c88e28fa42b59b105cc1181536624040791298ac3c293b34db47668"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/representer.cpython-312.pyc",
+      "source": {
+        "size": 16927,
+        "sha256": "1b7d56303399b666f70b24761f877dd8630bc08754b821dba73cdb05817683a5"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/resolver.cpython-312.pyc",
+      "source": {
+        "size": 9054,
+        "sha256": "07e3aff70eb5324ba08a51096fe61d63a06380e96b0249cd203bbf18083f3aeb"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/scanner.cpython-312.pyc",
+      "source": {
+        "size": 49854,
+        "sha256": "4464d8cf74ec1984f6fd5eac25afee26ff097160628dc13b9830c4f8e009003e"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/serializer.cpython-312.pyc",
+      "source": {
+        "size": 6208,
+        "sha256": "812fa9efad883fafa3ca32309d7437db9ad7911f369dae1d141436269c2d587a"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/__pycache__/tokens.cpython-312.pyc",
+      "source": {
+        "size": 5812,
+        "sha256": "4d7fc218d5489936c17e488d3ae67817e861a9dbbf79a494017597df2b8c3101"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/composer.py",
+      "source": {
+        "size": 4883,
+        "sha256": "fcaa37d16afa783594794a5ab94193dcb720f503c19ce3d59539c8311189f453"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/constructor.py",
+      "source": {
+        "size": 28639,
+        "sha256": "90d8247da78b524c10618fd0e857f54f3d97570fe91b5c5513d024ef3faf88b0"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/cyaml.py",
+      "source": {
+        "size": 3851,
+        "sha256": "e99ac01bd7c062f7557b614aff0d21997a06ed962ca185306a91bc0a20bbd87d"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/dumper.py",
+      "source": {
+        "size": 2837,
+        "sha256": "3cb72d66563064ba7b5e679477046ebf89d8399d940670c8532f3e94a7cb17ea"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/emitter.py",
+      "source": {
+        "size": 43006,
+        "sha256": "8e086d694ede170837d5b1b407b45979aff6f40762f422a65eafd08e04290a44"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/error.py",
+      "source": {
+        "size": 2533,
+        "sha256": "021f73fada072546c4f63f8cf18a7181244ce4280b09cc15cc980b2d1176171a"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/events.py",
+      "source": {
+        "size": 2445,
+        "sha256": "e74fd392c810884e2ea7e94aa3f57e9c1cbeb402319083d0c58e6a0e1282787c"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/loader.py",
+      "source": {
+        "size": 2061,
+        "sha256": "5156becc8aa6905482218abf3e04869b835226db4763645fff3438fdbd5f1cdd"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/nodes.py",
+      "source": {
+        "size": 1440,
+        "sha256": "80f28d8fca4a09d87677882bde021820d9cf39a3b11a12405226211919cf13ce"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/parser.py",
+      "source": {
+        "size": 25495,
+        "sha256": "8a55a9e6fbe0a07146cef3990c8b45a068c3e83e369e1959ad9ca30306b4a09a"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/reader.py",
+      "source": {
+        "size": 6794,
+        "sha256": "d1d9b38ab3a20c6e17a38d519ee412ecaf6b918df18c78956ac7c330d4ea08dc"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/representer.py",
+      "source": {
+        "size": 14190,
+        "sha256": "22e58ff9c016f6c1ca1274b4802a926bcf78935060e1c813c5a0f021c6d143e6"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/resolver.py",
+      "source": {
+        "size": 9004,
+        "sha256": "f4bf9561f9b89961f1503d558385fbae30d12bfed565de9bf76c33abb63620a6"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/scanner.py",
+      "source": {
+        "size": 51279,
+        "sha256": "60433788b652690c17710460da5d91e0c753d3318fd85f5e1e42862a71f25906"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/serializer.py",
+      "source": {
+        "size": 4165,
+        "sha256": "0a1b85826854d35863e31808f0668abfabdf33606e8f06bd8bb7761401e3edc0"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.1_2026-11-17/check_deps/yaml/tokens.py",
+      "source": {
+        "size": 2573,
+        "sha256": "953408cd2570f0c83dc2fe39f7e4e388e41eeb05738aa69196a5f6ffcf6ba79e"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.2_2026-11-18/__pycache__/update.cpython-312.pyc",
+      "source": {
+        "size": 51005,
+        "sha256": "6eb496372a088959b78a06d62e5798add3a9004a77d8aa398945692a8fd04ccc"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    },
+    {
+      "path": "临时验证/基线v3.3_2026-11-21/__pycache__/update.cpython-312.pyc",
+      "source": {
+        "size": 50750,
+        "sha256": "b19a21c03e7e11cd4f8bbe4e52a81eac3a3f4e658616ca32f5c48244645c1faa"
+      },
+      "category": "local_generated_dependency_cache",
+      "action": "not_copied_original_retained"
+    }
+  ],
+  "manifest_self_hash": "omitted_to_avoid_self_reference",
+  "checks": {
+    "current_markdown_files": 22,
+    "current_local_links": 293,
+    "broken_current_links": 0,
+    "controlled_resource_hash_duplicates": 0,
+    "personal_computer_path_findings": 0,
+    "original_files_to_compare": 316,
+    "original_git_files_to_compare": 132,
+    "word_visual_render": "tool_render_not_performed_missing_libreoffice_historical_fact",
+    "word_other_zip_entries": "byte_identical",
+    "git_identity": "configured_public_name_and_github_privacy_email_verified_for_author_and_committer",
+    "word_manual_acceptance": "passed_confirmed_by_user_2026-12-04",
+    "public_distribution_safety_review": "completed_no_blockers",
+    "final_check_result": "approved_by_project_owner_2026-12-04",
+    "status_sync_changed_file_count": 6,
+    "status_sync_other_candidate_files_unchanged": 216,
+    "eol_policy": "raw_baseline_bytes_text_unset_except_ops_shell_text_eol_lf",
+    "staged_candidate_count": 222,
+    "stage_zero_blob_vs_worktree_byte_mismatches": 0,
+    "public_checksum_vs_staged_byte_mismatches": 0,
+    "pr_07_pr_08_original_checksums_valid": true,
+    "shell_lf_no_bom": true,
+    "windows_linux_eol_checkout_simulation_byte_mismatches": 0,
+    "retained_preexisting_trailing_whitespace_lines": 399,
+    "retained_preexisting_eof_blank_lines": 3,
+    "whitespace_findings": "approved_legacy_formatting_not_a_commit_blocker",
+    "whitespace_rule": "cr-at-eol_distinguishes_preserved_crlf_real_legacy_whitespace_still_reported"
+  },
+  "status_synchronization": {
+    "date": "2026-12-04",
+    "basis": "负责人批准最终检查，确认两份Word人工验收通过和公开身份已配置；仅同步状态及对应校验",
+    "candidate_count": 222,
+    "changed_file_count": 6,
+    "unchanged_other_candidate_count": 216,
+    "public_distribution_safety_review": "已完成，未发现阻断项",
+    "word_manual_acceptance": "人工验收通过",
+    "public_git_identity": "已配置公开署名及GitHub隐私邮箱；不记录实际邮箱地址",
+    "files": [
+      {
+        "path": "README.md",
+        "before": {
+          "size": 4599,
+          "sha256": "54206bee2cf731a4f611fbbc5b300617666259f87743dce41804c6b5ec66a7e5"
+        },
+        "after": {
+          "size": 4789,
+          "sha256": "84d6acb5f9015bce33d7f8aa85ab538a102676c30ccb1cf81e9af78057bd7727"
+        }
+      },
+      {
+        "path": "AGENTS.md",
+        "before": {
+          "size": 12369,
+          "sha256": "95e9ed1e46f17dd83501dc8e59565442a838f5896a7eb0bb651520ef6861a8a9"
+        },
+        "after": {
+          "size": 12481,
+          "sha256": "0a193d1227da9389127574b7686ee9380ae6d880e98c5261802bddd721c99d9c"
+        }
+      },
+      {
+        "path": ".gitignore",
+        "before": {
+          "size": 3489,
+          "sha256": "ca3d380da229ab9840a20ad47d5240d45709394a7e295ac5acc4a4be900a8415"
+        },
+        "after": {
+          "size": 3610,
+          "sha256": "7dd7fbdc2d374c33c3b634b7ec7e0f8184c0f6162a1230e424fc14d316af0c6f"
+        }
+      },
+      {
+        "path": "docs/development/README.md",
+        "before": {
+          "size": 42123,
+          "sha256": "779ddbe48093c2e948124864ebd38fcbc568ff457767e0a1bdd2e1457326db76"
+        },
+        "after": {
+          "size": 42813,
+          "sha256": "a3fe1c3b9e30c379e1dcfeaf77d9edb5e64e2cb64615ef0b715e53b1c1c7514b"
+        }
+      },
+      {
+        "path": "docs/development/public-baseline-2026-12-04.md",
+        "before": {
+          "size": 7721,
+          "sha256": "1717cb83709905e81ebd90bd7b1f533bae8dd717626a25dae1ac0ac8063c0a59"
+        },
+        "after": {
+          "size": 8792,
+          "sha256": "68e59ca52850047563d3f5c957d96d5122eb072e88689cbb36ed429de5538aaf"
+        }
+      },
+      {
+        "path": "archive/public-baseline-manifest-2026-12-04.json",
+        "before": {
+          "size": 131840,
+          "sha256": "7263d620500690a857c865ea26ac92807110242e3ca4c430ece88c58deef49ee"
+        },
+        "after_hash": "omitted_to_avoid_self_reference"
+      }
+    ],
+    "scope": "historical_status_sync_snapshot_before_eol_fix"
+  },
+  "eol_consistency_update": {
+    "date": "2026-12-04",
+    "basis": "负责人批准保留原始字节，允许修改必要Git属性及相关记录并重新暂存；保留既有空白，不提交或上传",
+    "candidate_count": 222,
+    "changed_file_count": 7,
+    "other_candidate_files_unchanged": 215,
+    "original_resource_checksum_records": "preserved_without_replacing_recorded_values",
+    "attributes": {
+      "root": "* -text whitespace=cr-at-eol; /ops/**/*.sh text eol=lf",
+      "Annotate": "* -text"
+    },
+    "checkout_verification_scope": "isolated Git checkout using Windows/Linux EOL settings; not real Linux application runtime",
+    "files": [
+      {
+        "path": ".gitattributes",
+        "before": {
+          "size": 186,
+          "sha256": "9470f71fc05088518787f508c13daf61dd26f94cb80c456a296b5801036152ba"
+        },
+        "after": {
+          "size": 269,
+          "sha256": "1f58fce2294a8088187dc010eedd3552227cd4b59b9581ed9e7431a28faa6bd5"
+        }
+      },
+      {
+        "path": "Annotate/.gitattributes",
+        "before": {
+          "size": 68,
+          "sha256": "d8fb0de4792538f93822b2c0d235604921299d5e54a3d6ec7a6cb34536e8bf1e"
+        },
+        "after": {
+          "size": 73,
+          "sha256": "37b2bb96bdc03330ee1e972aa830a8320e55f482d828439f293bc5a62403719b"
+        }
+      },
+      {
+        "path": "README.md",
+        "before": {
+          "size": 4789,
+          "sha256": "84d6acb5f9015bce33d7f8aa85ab538a102676c30ccb1cf81e9af78057bd7727"
+        },
+        "after": {
+          "size": 5142,
+          "sha256": "7d6bab414aa870cebdb17281d5d286ef8b6e13315a0144f25adc757dfea1dd8b"
+        }
+      },
+      {
+        "path": "AGENTS.md",
+        "before": {
+          "size": 12481,
+          "sha256": "0a193d1227da9389127574b7686ee9380ae6d880e98c5261802bddd721c99d9c"
+        },
+        "after": {
+          "size": 12729,
+          "sha256": "e77b748e5dee20c7b3cf48387db6cccff696950e7eba8727c23c11da9f3cb4af"
+        }
+      },
+      {
+        "path": "docs/development/README.md",
+        "before": {
+          "size": 42813,
+          "sha256": "a3fe1c3b9e30c379e1dcfeaf77d9edb5e64e2cb64615ef0b715e53b1c1c7514b"
+        },
+        "after": {
+          "size": 43555,
+          "sha256": "69def2dc733c79de8ee55fa31deb4bc6280d02fbedb953fb01b5da327143d4f7"
+        }
+      },
+      {
+        "path": "docs/development/public-baseline-2026-12-04.md",
+        "before": {
+          "size": 8792,
+          "sha256": "68e59ca52850047563d3f5c957d96d5122eb072e88689cbb36ed429de5538aaf"
+        },
+        "after": {
+          "size": 11829,
+          "sha256": "53260783666f827f5b099d0389cf171ea2009e513a2050c3f21286cc73e1ad32"
+        }
+      },
+      {
+        "path": "archive/public-baseline-manifest-2026-12-04.json",
+        "before": {
+          "size": 135478,
+          "sha256": "eebcf18336fe40ed958dfb62579032106178959a80861ac994927284e4bccbc3"
+        },
+        "after_hash": "omitted_to_avoid_self_reference"
+      }
+    ]
+  }
+}

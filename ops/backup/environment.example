@@ -1,0 +1,9 @@
+# Store the real file outside the project at /etc/zhixing-backup/environment, mode 600.
+# Set these for both the SDK and the separately configured ossutil 2.x profile.
+OSS_ACCESS_KEY_ID='replace-me'
+OSS_ACCESS_KEY_SECRET='replace-me'
+PGHOST='127.0.0.1'
+PGPORT='5432'
+PGUSER='replace-backup-role'
+PGDATABASE='replace-database'
+PGPASSFILE='/etc/zhixing-backup/pgpass'

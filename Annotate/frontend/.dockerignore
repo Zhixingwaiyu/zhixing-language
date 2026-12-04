@@ -1,0 +1,23 @@
+# Context: Annotate/frontend. Keep src, public assets, manifests and nginx.conf.
+# The unchanged Dockerfile builds with the default same-origin API setting.
+# Local Vite env files are not Docker build inputs; no build args are wired.
+**/.env
+**/.env.*
+**/.npmrc
+**/.netrc
+**/.pgpass
+**/.pgpass.conf
+**/.ossutilconfig
+**/*.pem
+**/*.key
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/node_modules
+**/dist
+**/__pycache__
+**/*.pyc
+**/*.log

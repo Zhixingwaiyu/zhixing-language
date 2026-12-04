@@ -1,0 +1,2 @@
+# Preserve baseline bytes; keep the root no-conversion policy.
+* -text

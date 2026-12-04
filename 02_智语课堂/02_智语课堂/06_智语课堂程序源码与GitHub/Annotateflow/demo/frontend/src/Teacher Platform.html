@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Teacher Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="common.css" rel="stylesheet" />
+    <style>
+      .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); padding: 20px; margin-bottom: 24px; }
+      .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+      .card-title { font-size: 16px; font-weight: 600; color: var(--text-main); display:flex; align-items:center; gap: 8px;}
+      .card-extra { font-size: 13px; color: var(--text-muted); }
+      
+      /* Top Section */
+      .course-hero { display: flex; gap: 24px; }
+      .course-img-wrapper { position: relative; width: 220px; height: 130px; border-radius: 8px; overflow: hidden; flex-shrink: 0; }
+      .course-img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+      .course-img-tag { position: absolute; top: 8px; left: 8px; background: rgba(22, 93, 255, 0.9); color: #fff; font-size: 12px; padding: 2px 8px; border-radius: 4px; backdrop-filter: blur(4px); }
+      .course-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+      .status-tag { display: inline-flex; align-items: center; background: #e8ffea; color: var(--green); font-size: 12px; padding: 4px 10px; border-radius: 4px; width: fit-content; margin-bottom: 12px; font-weight: 500;}
+      .course-title { font-size: 24px; font-weight: 600; margin: 0 0 8px 0; color: var(--text-main); }
+      .course-subtitle { font-size: 15px; color: var(--text-main); margin: 0 0 16px 0; font-weight: 500; }
+      .course-meta { display: flex; gap: 24px; font-size: 13px; color: var(--text-regular); flex-wrap: wrap; }
+      .course-meta span { display: flex; align-items: center; gap: 6px; }
+      .course-meta i { font-size: 16px; color: var(--text-muted); }
+      
+      .course-stats { width: 300px; border-left: 1px solid var(--line); padding-left: 24px; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+      .stat-row { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--text-regular); }
+      .stat-val { font-size: 22px; font-weight: 700; color: var(--text-main); }
+      .avatars { display: flex; align-items: center; margin-top: 4px; }
+      .avatars img { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #fff; margin-left: -8px; }
+      .avatars img:first-child { margin-left: 0; }
+      .avatars .more { width: 26px; height: 26px; border-radius: 50%; background: #f2f3f5; color: var(--text-muted); font-size: 12px; display: flex; align-items: center; justify-content: center; border: 2px solid #fff; margin-left: -8px; z-index: 10; }
+      .progress-bar-bg { height: 6px; background: #eef0f5; border-radius: 3px; overflow: hidden; margin-top: 8px; }
+      .progress-bar-fill { height: 100%; background: #00b42a; width: 92%; }
+      .btn-group { display: flex; gap: 12px; margin-top: 8px; }
+      .btn { flex: 1; height: 36px; border-radius: 4px; font-size: 14px; font-weight: 500; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; transition: all 0.2s;}
+      .btn-primary { background: var(--brand); color: #fff; gap: 6px; }
+      .btn-primary:hover { background: #0e42d2; }
+      .btn-outline { background: #fff; border: 1px solid var(--line); color: var(--text-main); }
+      .btn-outline:hover { background: #f2f3f5; }
+      
+      /* 3 Columns Section */
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+      .grid-3 > .card { display: flex; flex-direction: column; }
+      .grid-3 > .card > a.card-link { margin-top: auto; }
+      
+      /* Column 1: Material Status */
+      .material-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px;}
+      .material-item { display: flex; justify-content: space-between; align-items: center; font-size: 14px; color: var(--text-main); }
+      .material-item-left { display: flex; align-items: center; gap: 10px; }
+      .material-item-left i { font-size: 18px; color: #00b42a; background: #e8ffea; padding: 4px; border-radius: 4px;}
+      .material-item-left i.blue-icon { color: var(--brand); background: var(--brand-light); }
+      .material-item-right { display: flex; align-items: center; gap: 10px; color: var(--text-regular); font-size: 13px;}
+      .check-icon { color: var(--green); font-size: 18px; }
+      .material-summary { padding: 12px 16px; background: #f7f8fa; border-radius: 6px; font-size: 13px; color: #00b42a; font-weight: 500; line-height: 1.5; margin-bottom: 16px;}
+      
+      /* Column 2: Todos */
+      .todo-list { display: flex; flex-direction: column; gap: 16px; margin-bottom: 16px;}
+      .todo-item { display: flex; align-items: flex-start; gap: 10px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+      .todo-item:last-child { border-bottom: none; padding-bottom: 0; }
+      .todo-item input[type="checkbox"] { margin-top: 4px; width: 16px; height: 16px; cursor: pointer; }
+      .todo-content { flex: 1; }
+      .todo-title { font-size: 14px; font-weight: 500; color: var(--text-main); margin-bottom: 6px; }
+      .todo-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+      .todo-time { font-size: 12px; display: flex; align-items: center; gap: 4px; white-space: nowrap;}
+      .time-red { color: var(--red); }
+      .time-orange { color: var(--orange); }
+      .time-blue { color: var(--brand); }
+      .time-gray { color: var(--text-muted); }
+
+      /* Column 3: Insights */
+      .insight-list { display: flex; flex-direction: column; gap: 20px; margin-bottom: 16px;}
+      .insight-item { display: flex; align-items: flex-start; gap: 12px; }
+      .insight-icon { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+      .insight-icon.blue { background: #e8f3ff; color: var(--brand); }
+      .insight-icon.green { background: #e8ffea; color: var(--green); }
+      .insight-icon.orange { background: #fff3e8; color: var(--orange); }
+      .insight-icon.teal { background: #e8f8f5; color: #00b42a; }
+      .insight-content { flex: 1; }
+      .insight-title { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
+      .insight-desc { font-size: 12px; color: var(--text-regular); line-height: 1.6; }
+      
+      .card-link { color: var(--brand); font-size: 13px; text-decoration: none; display: inline-block; cursor: pointer; font-weight: 500; }
+      
+      /* Bottom Section */
+      .grid-bottom { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; align-items: stretch; }
+      .grid-bottom > .card { display: flex; flex-direction: column; }
+      .grid-bottom > .card > a.card-link { margin-top: auto; }
+      
+      /* Timeline Preview */
+      .timeline-flow { margin-top: 24px; margin-bottom: 24px; }
+      .flow-steps { display: flex; justify-content: space-between; align-items: flex-start; position: relative; padding: 0 40px;}
+      .flow-steps::before { content: ''; position: absolute; top: 12px; left: 60px; right: 50%; height: 2px; background: var(--brand); z-index: 1; }
+      .flow-steps::after { content: ''; position: absolute; top: 12px; left: 50%; right: 60px; height: 2px; background: #e5e6eb; z-index: 1; }
+      .flow-step { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; background: #fff; padding: 0 10px; }
+      .step-num { width: 26px; height: 26px; border-radius: 50%; background: #e5e6eb; color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+      .step-num.active { background: var(--brand); color: #fff; }
+      .step-name { font-size: 14px; font-weight: 600; color: var(--text-main); margin-bottom: 6px;}
+      .step-desc { font-size: 12px; color: var(--text-regular); line-height: 1.5; }
+      
+      .flow-details { display: flex; justify-content: space-between; padding-top: 24px; border-top: 1px dashed #e5e6eb; }
+      .detail-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+      .detail-time { font-size: 14px; color: var(--text-main); font-weight: 600; }
+      .detail-name { font-size: 13px; color: var(--text-regular); }
+      .detail-dur { font-size: 12px; color: var(--text-muted); }
+      
+      /* Quick Actions */
+      .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      .action-item { border: 1px solid var(--line); border-radius: 8px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; text-align: center; position: relative; transition: all 0.2s; }
+      .action-item:hover { border-color: var(--brand); background: #fafbfc; }
+      .action-item i { font-size: 22px; color: var(--brand); }
+      .action-item span { font-size: 13px; color: var(--text-main); font-weight: 500;}
+      .action-item:hover span { color: var(--brand); }
+      .tag-new { position: absolute; top: -8px; right: -8px; background: var(--brand); color: #fff; font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; transform: scale(0.85); box-shadow: 0 2px 4px rgba(22, 93, 255, 0.2); }
+      
+      /* Session Info */
+      .info-list { display: flex; flex-direction: column; gap: 16px; }
+      .info-row { display: flex; gap: 12px; font-size: 13px; align-items: flex-start; }
+      .info-label { color: var(--text-muted); width: 85px; display: flex; align-items: center; gap: 6px; flex-shrink: 0;}
+      .info-val { color: var(--text-main); flex: 1; font-weight: 500;}
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <div class="content-wrapper">
+        <header class="top-nav">
+          <div class="breadcrumb">
+            <span>课程</span> <i class="ri-arrow-right-s-line"></i>
+            <span>International Business Communication</span> <i class="ri-arrow-right-s-line"></i>
+            <span>2026春季班</span> <i class="ri-arrow-right-s-line"></i>
+            <span class="current">第5次课</span>
+          </div>
+          <div class="nav-actions">
+            <i class="ri-search-line"></i>
+            <div style="position: relative;">
+              <i class="ri-notification-3-line"></i>
+              <span style="position: absolute; top: -6px; right: -8px; background: var(--red); color: #fff; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 10px; transform: scale(0.85); border: 2px solid #fff;">12</span>
+            </div>
+            <i class="ri-question-line"></i>
+            <a href="Learning Platform.html" class="nav-user">
+              <img src="../picture/1.jpg" alt="周老师" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'><rect width=\'32\' height=\'32\' fill=\'#ccc\'/></svg>'"/>
+              <div style="display: flex; flex-direction: column; font-size: 13px; line-height: 1.2;">
+                <span style="color: var(--text-main); font-weight: 600;">周老师</span>
+                <span style="color: var(--brand); font-size: 11px; margin-top: 2px; font-weight: 500;">切至学生端 <i class="ri-arrow-right-s-line"></i></span>
+              </div>
+            </a>
+          </div>
+        </header>
+
+        <main class="main-content">
+          <!-- Top Card -->
+          <section class="card course-hero">
+            <div class="course-img-wrapper">
+              <img src="../picture/2.png" alt="Cargo Ship" />
+              <div class="course-img-tag">第5次课</div>
+            </div>
+            <div class="course-info">
+              <div class="status-tag">正在备课中</div>
+              <h1 class="course-title">Negotiating Delivery Terms with Overseas Clients</h1>
+              <p class="course-subtitle">与海外客户协商交货条款</p>
+              <div class="course-meta">
+                <span><i class="ri-calendar-line"></i>2026-04-26 (周六) 10:00 - 11:40</span>
+                <span><i class="ri-team-line"></i>国际商务英语2026春季班</span>
+                <span><i class="ri-user-3-line"></i>周老师 (主讲)</span>
+                <span style="color: var(--text-muted);">课时类型: 专题课</span>
+                <span style="color: var(--text-muted);">教学模式: 混合式 (线下+平台)</span>
+              </div>
+            </div>
+            <div class="course-stats">
+              <div>
+                <div class="stat-row">
+                  <span>班级人数</span>
+                  <span class="stat-val">48 <span style="font-size:14px; color:var(--text-muted); font-weight:normal;">/ 52 人</span></span>
+                </div>
+                <div class="avatars">
+                  <img src="../picture/1.jpg" />
+                  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><rect width='26' height='26' fill='#b6c8f8'/></svg>" />
+                  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><rect width='26' height='26' fill='#d8b6f8'/></svg>" />
+                  <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='26' height='26'><rect width='26' height='26' fill='#b6f8d1'/></svg>" />
+                  <div class="more">+43</div>
+                </div>
+              </div>
+              <div style="margin-top: 4px;">
+                <div class="stat-row">
+                  <span>出勤率 <span style="color:var(--text-muted); font-size:12px;">(近4次课)</span></span>
+                  <span class="stat-val">92%</span>
+                </div>
+                <div class="progress-bar-bg">
+                  <div class="progress-bar-fill"></div>
+                </div>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-primary"><i class="ri-play-circle-line" style="font-size:16px;"></i>继续备课 / 进入本课次</button>
+              </div>
+              <div class="btn-group">
+                <button class="btn btn-outline">课次设置</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- Middle 3 Columns -->
+          <div class="grid-3">
+            <!-- Col 1 -->
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">材料活化状态</div>
+                <div style="background:#e8ffea; color:#00b42a; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:500;">AI 已完成</div>
+              </div>
+              <div class="material-list">
+                <div class="material-item">
+                  <div class="material-item-left"><i class="ri-file-text-line"></i>教材文本</div>
+                  <div class="material-item-right">2/2 <i class="ri-checkbox-circle-fill check-icon"></i></div>
+                </div>
+                <div class="material-item">
+                  <div class="material-item-left"><i class="ri-file-ppt-2-fill blue-icon"></i>课件 PPT</div>
+                  <div class="material-item-right">1/1 <i class="ri-checkbox-circle-fill check-icon"></i></div>
+                </div>
+                <div class="material-item">
+                  <div class="material-item-left"><i class="ri-file-list-3-line blue-icon"></i>案例文档</div>
+                  <div class="material-item-right">3/3 <i class="ri-checkbox-circle-fill check-icon"></i></div>
+                </div>
+                <div class="material-item">
+                  <div class="material-item-left"><i class="ri-play-circle-line"></i>音频/视频</div>
+                  <div class="material-item-right">2/2 <i class="ri-checkbox-circle-fill check-icon"></i></div>
+                </div>
+                <div class="material-item">
+                  <div class="material-item-left"><i class="ri-global-line"></i>外部资源检索</div>
+                  <div class="material-item-right">已完成 <i class="ri-checkbox-circle-fill check-icon"></i></div>
+                </div>
+              </div>
+              <div class="material-summary">
+                已为本课次识别 186 个知识点，生成 74 个可教学片段
+              </div>
+              <a class="card-link">查看材料活化报告 ></a>
+            </section>
+
+            <!-- Col 2 -->
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">当前待办事项</div>
+                <div class="card-extra">4 项待完成</div>
+              </div>
+              <div class="todo-list">
+                <div class="todo-item">
+                  <input type="checkbox" />
+                  <div class="todo-content">
+                    <div class="todo-title">完善课中讨论活动设计</div>
+                    <div class="todo-desc">建议补充分组角色与讨论问题</div>
+                  </div>
+                  <div class="todo-time time-red"><i class="ri-time-line"></i>今天 18:00 截止</div>
+                </div>
+                <div class="todo-item">
+                  <input type="checkbox" />
+                  <div class="todo-content">
+                    <div class="todo-title">从推荐资源中选择并加入案例</div>
+                    <div class="todo-desc">系统为你推荐了 6 个相关新闻与案例</div>
+                  </div>
+                  <div class="todo-time time-orange"><i class="ri-time-line"></i>明天 12:00 截止</div>
+                </div>
+                <div class="todo-item">
+                  <input type="checkbox" />
+                  <div class="todo-content">
+                    <div class="todo-title">设置随堂小测题 (3-5题)</div>
+                    <div class="todo-desc">建议围绕交货条款词汇与表达</div>
+                  </div>
+                  <div class="todo-time time-blue"><i class="ri-time-line"></i>后天 20:00 截止</div>
+                </div>
+                <div class="todo-item">
+                  <input type="checkbox" />
+                  <div class="todo-content">
+                    <div class="todo-title">发布课前预习任务</div>
+                    <div class="todo-desc">已创建预习材料，需确认发布范围</div>
+                  </div>
+                  <div class="todo-time time-gray"><i class="ri-time-line"></i>本周日 12:00 截止</div>
+                </div>
+              </div>
+              <a class="card-link">查看全部待办 ></a>
+            </section>
+
+            <!-- Col 3 -->
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">上次课后建议摘要 <span style="font-weight:normal; color:var(--text-muted); font-size:13px; margin-left:4px;">(第4次课)</span></div>
+                <a class="card-link" style="margin-top:0;">查看完整报告 ></a>
+              </div>
+              <div class="insight-list">
+                <div class="insight-item">
+                  <div class="insight-icon blue"><i class="ri-focus-3-line"></i></div>
+                  <div class="insight-content">
+                    <div class="insight-title">教学重点强化</div>
+                    <div class="insight-desc">学生对 Incoterms 关键术语掌握较好，可增加情境应用深度，建议在本课强化交货条款谈判策略。</div>
+                  </div>
+                </div>
+                <div class="insight-item">
+                  <div class="insight-icon green"><i class="ri-user-smile-line"></i></div>
+                  <div class="insight-content">
+                    <div class="insight-title">学生表现</div>
+                    <div class="insight-desc">小组讨论参与度较高（平均 82%），但 12 名学生发言较少，建议在本课中分配明确角色。</div>
+                  </div>
+                </div>
+                <div class="insight-item">
+                  <div class="insight-icon orange"><i class="ri-bar-chart-grouped-line"></i></div>
+                  <div class="insight-content">
+                    <div class="insight-title">共性薄弱点</div>
+                    <div class="insight-desc">15 名学生在“责任划分”与“风险转移时间点”理解存在偏差，建议通过对比表格和情境案例巩固。</div>
+                  </div>
+                </div>
+                <div class="insight-item">
+                  <div class="insight-icon teal"><i class="ri-edit-box-line"></i></div>
+                  <div class="insight-content">
+                    <div class="insight-title">作业反馈</div>
+                    <div class="insight-desc">写作任务平均分 83/100，建议提供写作句式库与谈判邮件模板作为支架。</div>
+                  </div>
+                </div>
+              </div>
+              <a class="card-link">应用建议到本课次 ></a>
+            </section>
+          </div>
+
+          <!-- Bottom 3 Columns -->
+          <div class="grid-bottom">
+            <!-- Flow -->
+            <section class="card">
+              <div class="card-header" style="margin-bottom:0;">
+                <div class="card-title">教学流程预览 <span style="font-weight:normal; color:var(--text-muted); font-size:13px; margin-left:4px;">(本课次)</span></div>
+              </div>
+              <div class="timeline-flow">
+                <div class="flow-steps">
+                  <div class="flow-step">
+                    <div class="step-num active">1</div>
+                    <div class="step-name" style="color: var(--brand);">课前</div>
+                    <div class="step-desc">预习引导 + 材料学习<br/>2 个任务</div>
+                  </div>
+                  <div class="flow-step">
+                    <div class="step-num active">2</div>
+                    <div class="step-name" style="color: var(--brand);">课中 <span style="color:var(--text-muted); font-weight:normal; font-size:12px;">(计划 80 分钟)</span></div>
+                    <div class="step-desc">案例解析 + 小组谈判 + 随堂测<br/>5 个活动</div>
+                  </div>
+                  <div class="flow-step">
+                    <div class="step-num">3</div>
+                    <div class="step-name">课后</div>
+                    <div class="step-desc">写作输出 + 拓展阅读 + 复盘<br/>3 个任务</div>
+                  </div>
+                </div>
+                <div class="flow-details">
+                  <div class="detail-item">
+                    <div class="detail-time">10:00</div>
+                    <div class="detail-name">课程导入</div>
+                    <div class="detail-dur">(10')</div>
+                  </div>
+                  <div class="detail-item">
+                    <div class="detail-time">10:10</div>
+                    <div class="detail-name">案例解析</div>
+                    <div class="detail-dur">(20')</div>
+                  </div>
+                  <div class="detail-item">
+                    <div class="detail-time">10:30</div>
+                    <div class="detail-name">小组谈判</div>
+                    <div class="detail-dur">(30')</div>
+                  </div>
+                  <div class="detail-item">
+                    <div class="detail-time">11:00</div>
+                    <div class="detail-name">随堂测验</div>
+                    <div class="detail-dur">(10')</div>
+                  </div>
+                  <div class="detail-item">
+                    <div class="detail-time">11:10</div>
+                    <div class="detail-name">课堂总结</div>
+                    <div class="detail-dur">(10')</div>
+                  </div>
+                </div>
+              </div>
+              <a class="card-link" style="margin-top: 24px;">查看工作流详情 ></a>
+            </section>
+
+            <!-- Actions -->
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">快捷操作</div>
+              </div>
+              <div class="action-grid">
+                <div class="action-item">
+                  <i class="ri-flow-chart"></i>
+                  <span>进入工作流编排</span>
+                </div>
+                <div class="action-item">
+                  <i class="ri-star-line"></i>
+                  <span>查看推荐资源</span>
+                </div>
+                <div class="action-item">
+                  <i class="ri-file-text-line"></i>
+                  <span>生成教学文书</span>
+                </div>
+                <div class="action-item">
+                  <div class="tag-new">NEW</div>
+                  <i class="ri-team-line"></i>
+                  <span>课堂共授准备</span>
+                </div>
+                <div class="action-item">
+                  <i class="ri-stack-line"></i>
+                  <span>随堂活动库</span>
+                </div>
+                <div class="action-item">
+                  <i class="ri-survey-line"></i>
+                  <span>题库 / 小测生成</span>
+                </div>
+              </div>
+            </section>
+
+            <!-- Info -->
+            <section class="card">
+              <div class="card-header">
+                <div class="card-title">课次信息</div>
+              </div>
+              <div class="info-list">
+                <div class="info-row">
+                  <div class="info-label"><i class="ri-book-read-line"></i> 课程名称</div>
+                  <div class="info-val">International Business Communication</div>
+                </div>
+                <div class="info-row">
+                  <div class="info-label"><i class="ri-team-line"></i> 班级名称</div>
+                  <div class="info-val">国际商务英语2026春季班</div>
+                </div>
+                <div class="info-row">
+                  <div class="info-label"><i class="ri-calendar-todo-line"></i> 教学周</div>
+                  <div class="info-val">第 6 周</div>
+                </div>
+                <div class="info-row">
+                  <div class="info-label"><i class="ri-map-pin-line"></i> 授课地点</div>
+                  <div class="info-val">教学楼 A-305</div>
+                </div>
+                <div class="info-row">
+                  <div class="info-label"><i class="ri-archive-line"></i> 关联资源包</div>
+                  <div class="info-val">交货条款谈判专题包 v1.2</div>
+                </div>
+                <div class="info-row">
+                  <div class="info-label"><i class="ri-time-line"></i> 更新时间</div>
+                  <div class="info-val">2026-04-24 16:35 (周老师)</div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+        </main>
+      </div>
+    </div>
+
+    <script src="common.js"></script>
+  </body>
+</html>

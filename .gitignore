@@ -1,0 +1,90 @@
+# 本机环境变量；保留可共享模板
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.*.example
+
+# 本地凭证及备份工具的实际部署配置
+.pgpass
+.pgpass.conf
+.ossutilconfig
+.netrc
+/ops/backup/config.json
+/ops/backup/environment
+/ops/backup/ossutil.ini
+/ops/backup/webhook-url
+
+# 可重新安装的依赖与虚拟环境
+node_modules/
+.venv/
+venv/
+/临时验证/**/check_deps/
+
+# Python 缓存
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# 已确认的前端构建输出
+/Annotate/dist/
+/Annotate/frontend/dist/
+
+# 本地运行数据库及 SQLite 伴随文件
+/Annotate/backend/app/learn.db
+/Annotate/backend/app/learn.db-journal
+/Annotate/backend/app/learn.db-wal
+/Annotate/backend/app/learn.db-shm
+
+# 运行日志；历史证据目录中的日志继续保留
+*.log
+!/交付成果/**/*.log
+!/docs/**/*.log
+!/临时验证/**/*.log
+
+# 操作系统、编辑器与临时文件
+.DS_Store
+Thumbs.db
+Desktop.ini
+~$*
+*.swp
+*.swo
+*.tmp
+
+# 2026-12-03 首次拟共享历史的暂缓资源清单
+# 以下均保留本地原件，仅暂不随 Git 克隆提供；不改变源码/资源复用采用决定。
+# 克隆者：缺少的模型及英俄词库可能影响原代码的加载、分析与查词能力。
+# 获取：向项目维护者申请有权使用的受控原件，放回下列相对路径并核对 SHA-256。
+# 不要将 learn.db 或项目外的原 Git 历史备份放入拟共享仓库。
+# 恢复跟踪：补齐相应来源/许可/隐私复核记录，经确认后移除对应精确规则。
+
+# 英语、俄语词库：来源、实际版本、下载地址及许可待补；当前无可靠公开获取地址。
+# SHA-256: 6653950576226cdf51ca46771423257282ff11820f88ed0aded7de36705efeb8
+/Annotate/backend/config/dictionaries/en.json
+# SHA-256: 2d2b908371cdf5dd041a97618ab66f86f4fc664013f18f4f9303fef76570189c
+/Annotate/backend/config/dictionaries/ru.json
+
+# spaCy 原模型：保留三个 3.8.0 原包；分发条件及隐私复核未完成。
+# 同版本官方发布入口：https://github.com/explosion/spacy-models/releases
+# 也可由维护者提供受控原件；下载/取回后核对版本和下列哈希，不自行换版本或替代模型。
+# SHA-256: 1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85
+/Annotate/backend/spacy_models/en_core_web_sm-3.8.0-py3-none-any.whl
+# SHA-256: e451a83d6df79b87e9eed0cb553f03e99e36a3bab18a7b79f0dcfd1fdf875e12
+/Annotate/backend/spacy_models/es_core_news_sm-3.8.0-py3-none-any.whl
+# SHA-256: 7d6ad14cd5078e53147bfbf70fb9d433c6a3865b695fda2657140bbc59a27e29
+/Annotate/backend/spacy_models/fr_core_news_sm-3.8.0-py3-none-any.whl
+
+# 2026-12-03 人工补充确认：版式规范 PNG、含该图的品牌规范 PDF 和素材 ZIP
+# 均已确认授权，取消三项排除，纳入候选范围；小截图的机器识别限制仍保留为检查事实。
+
+# 2026-12-04 独立公开副本：7份档案个人路径及Word隐藏个人元数据已处理，
+# 旧CORS公网IP已最小移除，Logo必要作者/来源保留；逐文件差异见公开基线清单。
+# 两套源码、西法词库、手写PDF/教材扫描页、人物照片/图片/品牌素材及教师指导
+# 与相关历史材料的互联网公开分发已经人工确认；沿用必要署名及既有授权条件。
+# 英俄词库、三份模型及learn.db的上述精确排除与受控恢复规则继续有效。
+# 已配置公开署名及GitHub隐私邮箱；Word人工验收通过，最终检查已获负责人批准。
+# 公开分发安全检查已完成，未发现阻断项；首次提交未执行，原三个提交及旧标签不公开。

@@ -1,0 +1,15 @@
+Flask==2.3.3
+Werkzeug==2.3.7
+pdfplumber==0.11.4
+Pillow==10.2.0
+requests==2.31.0
+beautifulsoup4==4.12.3
+python-dotenv==1.0.1
+Flask-SQLAlchemy==2.5.1
+flask_cors==6.0.2
+numpy>=1.26.0
+spacy==3.8.11
+sqlalchemy==1.4.52
+PyJWT>=2.8.0
+gunicorn==23.0.0
+PyMuPDF==1.24.0

@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学生端 - 任务中心</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="common.css" rel="stylesheet" />
+    <style>
+      /* Global Resets & Variables */
+      :root {
+        --bg-color: #f4f6fa;
+        --card-bg: #ffffff;
+        --border-color: #e5e6eb;
+        --brand-primary: #165dff;
+        --brand-light: #e8f3ff;
+        --brand-hover: #0e42d2;
+        --success: #00b42a;
+        --success-light: #e8ffea;
+        --warning: #ff7d00;
+        --warning-light: #fff7e8;
+        --danger: #ff5e66;
+        --danger-light: #ffece8;
+        --purple: #722ed1;
+        --purple-light: #f3e8ff;
+        --text-primary: #1d2129;
+        --text-secondary: #4e5969;
+        --text-tertiary: #86909c;
+      }
+      
+      body { background: var(--bg-color); margin: 0; overflow: hidden; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;}
+      
+      .content-wrapper { display: flex; flex-direction: column; height: 100vh; overflow: hidden; margin-left: 240px; /* Sidebar width from student_common.js */ transition: margin-left 0.3s cubic-bezier(0.2, 0, 0, 1);}
+      /* Account for sidebar collapsed state if needed via JS, but for now we'll just let common.js handle it or assume shell takes care of layout */
+      .shell { display: flex; height: 100vh; overflow: hidden; width: 100%; }
+      .content-wrapper { flex: 1; margin-left: 0; } /* Reset because shell uses flex */
+
+      .main-scroll { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 24px; max-width: 1400px; margin: 0 auto; width: 100%; }
+
+      /* Top Nav */
+      .top-nav { background: #fff; height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--border-color); flex-shrink: 0;}
+      .breadcrumb { font-size: 14px; color: var(--text-secondary); display: flex; gap: 8px; align-items: center; }
+      .breadcrumb .current { color: var(--text-primary); font-weight: 500; }
+      .user-actions { display: flex; gap: 20px; align-items: center; color: var(--text-secondary); }
+      .user-info { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+      .user-info img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+      .user-info-text { display: flex; flex-direction: column; font-size: 13px; line-height: 1.2; }
+      .user-info-text strong { color: var(--text-primary); }
+      .user-info-text span { color: var(--text-tertiary); font-size: 11px; }
+
+      /* Cards */
+      .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+      
+      /* Stats Banner */
+      .stats-banner { display: flex; justify-content: space-between; align-items: center; padding: 24px 32px; }
+      .sb-left { display: flex; flex-direction: column; gap: 8px; }
+      .sb-title { font-size: 20px; font-weight: 600; color: var(--text-primary); margin: 0; display: flex; align-items: center; gap: 8px; }
+      .sb-desc { font-size: 13px; color: var(--text-secondary); margin: 0; }
+      .highlight-text { color: var(--danger); font-weight: 600; background: var(--danger-light); padding: 0 6px; border-radius: 4px; }
+      
+      .sb-right { display: flex; gap: 32px; }
+      .stat-item { display: flex; flex-direction: column; gap: 4px; position: relative; }
+      .stat-item:not(:first-child)::before { content: ''; position: absolute; left: -16px; top: 10%; height: 80%; width: 1px; background: var(--border-color); }
+      .stat-label { font-size: 12px; color: var(--text-secondary); }
+      .stat-val { font-size: 28px; font-weight: 600; line-height: 1; }
+      .val-blue { color: var(--brand-primary); }
+      .val-red { color: var(--danger); }
+      .val-green { color: var(--success); }
+
+      /* Filter Bar */
+      .filter-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: -4px; }
+      .fb-tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border-color); width: 100%; margin-right: 24px;}
+      .fb-tab { font-size: 14px; color: var(--text-secondary); padding-bottom: 12px; cursor: pointer; position: relative; }
+      .fb-tab:hover { color: var(--brand-primary); }
+      .fb-tab.active { color: var(--brand-primary); font-weight: 600; }
+      .fb-tab.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: var(--brand-primary); border-radius: 3px 3px 0 0; }
+      
+      .fb-actions { display: flex; gap: 12px; align-items: center; flex-shrink: 0; margin-bottom: 12px;}
+      .select-box { display: flex; align-items: center; justify-content: space-between; background: #fff; border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 6px; font-size: 13px; color: var(--text-primary); cursor: pointer; min-width: 140px; transition: all 0.2s;}
+      .select-box:hover { border-color: var(--brand-primary); }
+      .select-box i { color: var(--text-tertiary); font-size: 16px; }
+      
+      .search-input { display: flex; align-items: center; background: #fff; border: 1px solid var(--border-color); padding: 6px 12px; border-radius: 6px; font-size: 13px; transition: all 0.2s; min-width: 200px;}
+      .search-input:focus-within { border-color: var(--brand-primary); box-shadow: 0 0 0 2px var(--brand-light); }
+      .search-input i { color: var(--text-tertiary); margin-right: 8px; font-size: 16px; }
+      .search-input input { border: none; outline: none; background: transparent; font-size: 13px; width: 100%; color: var(--text-primary); }
+      .search-input input::placeholder { color: var(--text-tertiary); }
+
+      /* Task Cards Grid */
+      .task-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+      
+      .task-card { background: #fff; border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 12px; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.01); cursor: pointer;}
+      .task-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(22,93,255,0.08); border-color: #bce1ff; }
+      
+      .tc-header { display: flex; justify-content: space-between; align-items: flex-start; }
+      .t-tag { font-size: 11px; padding: 4px 8px; border-radius: 4px; font-weight: 500; display: inline-flex; align-items: center; gap: 4px;}
+      
+      /* Tag Colors */
+      .tag-purple { background: var(--purple-light); color: var(--purple); }
+      .tag-orange { background: var(--warning-light); color: var(--warning); }
+      .tag-blue { background: var(--brand-light); color: var(--brand-primary); }
+      .tag-green { background: var(--success-light); color: var(--success); }
+      
+      .tc-deadline { font-size: 12px; display: flex; align-items: center; gap: 4px; }
+      .dl-danger { color: var(--danger); font-weight: 500; }
+      .dl-gray { color: var(--text-tertiary); }
+      .dl-success { color: var(--success); font-weight: 500; }
+      .dl-overdue { background: var(--danger); color: #fff; padding: 2px 6px; border-radius: 4px; font-weight: 500; font-size: 11px;}
+      
+      .blink-dot { width: 6px; height: 6px; background: var(--danger); border-radius: 50%; animation: blink 1.5s infinite; }
+      @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0.3; } 100% { opacity: 1; } }
+
+      .tc-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin: 4px 0 0 0; line-height: 1.4; }
+      .tc-course { font-size: 12px; color: var(--text-tertiary); margin: 0; }
+      .tc-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; margin: 4px 0 12px 0; background: #f8f9fc; padding: 10px 12px; border-radius: 6px;}
+      
+      .tc-footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border-color); }
+      
+      .tc-hint { font-size: 12px; display: flex; align-items: center; gap: 4px; font-weight: 500;}
+      .hint-purple { color: var(--purple); }
+      .hint-green { color: var(--success); }
+      
+      .btn { padding: 6px 16px; border-radius: 6px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: all 0.2s; outline: none;}
+      .btn-primary { background: var(--brand-primary); color: #fff; }
+      .btn-primary:hover { background: var(--brand-hover); }
+      
+      .btn-outline { background: #fff; border-color: var(--brand-primary); color: var(--brand-primary); }
+      .btn-outline:hover { background: var(--brand-light); }
+      
+      .btn-gray { background: #f2f3f5; color: var(--text-secondary); }
+      .btn-gray:hover { background: #e5e6eb; color: var(--text-primary); }
+      
+      .btn-outline-red { background: #fff; border-color: var(--danger); color: var(--danger); }
+      .btn-outline-red:hover { background: var(--danger-light); }
+
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <!-- Sidebar will be injected by student_common.js -->
+      
+      <div class="content-wrapper">
+        <!-- Top Nav -->
+        <header class="top-nav">
+          <div class="breadcrumb">
+            <span>首页</span> <i class="ri-arrow-right-s-line"></i>
+            <span class="current">任务中心</span>
+          </div>
+          <div class="user-actions">
+            <i class="ri-notification-3-line" style="font-size: 20px; cursor: pointer; position: relative;">
+              <span style="position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; background: var(--danger); border-radius: 50%; border: 1.5px solid #fff; font-size: 9px; color: #fff; display: flex; justify-content: center; align-items: center; font-weight: bold;">8</span>
+            </i>
+            <div class="user-info">
+              <img src="../picture/1.jpg" alt="李小明" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'><rect width=\'32\' height=\'32\' fill=\'#165dff\'/><text x=\'50%\' y=\'50%\' fill=\'#fff\' font-size=\'12\' text-anchor=\'middle\' dominant-baseline=\'middle\'>小明</text></svg>'"/>
+              <div class="user-info-text">
+                <strong>李小明</strong>
+                <span>学生</span>
+              </div>
+              <i class="ri-arrow-down-s-line"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Scroll Area -->
+        <div class="main-scroll">
+          
+          <!-- Stats Banner -->
+          <div class="card stats-banner">
+            <div class="sb-left">
+              <h1 class="sb-title"><i class="ri-todo-line" style="color:var(--brand-primary);"></i> 任务中心</h1>
+              <p class="sb-desc">你有 8 个待办任务，其中 <span class="highlight-text">2 个即将截止</span>，请抓紧时间！</p>
+            </div>
+            <div class="sb-right">
+              <div class="stat-item">
+                <span class="stat-label">待完成</span>
+                <span class="stat-val val-blue">8</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">已逾期</span>
+                <span class="stat-val val-red">1</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">本周已完成</span>
+                <span class="stat-val val-green">12</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Filter Bar -->
+          <div class="filter-bar">
+            <div class="fb-tabs">
+              <div class="fb-tab">全部</div>
+              <div class="fb-tab active">待完成</div>
+              <div class="fb-tab">已完成</div>
+              <div class="fb-tab">已逾期</div>
+            </div>
+            
+            <div class="fb-actions">
+              <div class="select-box">
+                <span>全部课程</span> <i class="ri-arrow-down-s-line"></i>
+              </div>
+              <div class="select-box">
+                <span>所有任务类型</span> <i class="ri-arrow-down-s-line"></i>
+              </div>
+              <div class="search-input">
+                <i class="ri-search-line"></i>
+                <input type="text" placeholder="搜索任务名称..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Task Cards Grid -->
+          <div class="task-grid">
+            
+            <!-- Card 1: AI Interactive (Upcoming Deadline) -->
+            <div class="task-card">
+              <div class="tc-header">
+                <span class="t-tag tag-purple"><i class="ri-robot-line"></i> AI 互动</span>
+                <span class="tc-deadline dl-danger"><div class="blink-dot"></div> 今天 23:59 截止</span>
+              </div>
+              <div>
+                <h3 class="tc-title">买方/卖方角色扮演对话</h3>
+                <p class="tc-course">International Business Communication · 第5次课</p>
+              </div>
+              <p class="tc-desc">系统已为你匹配 AI 采购商角色，请完成不少于 10 轮的议价谈判。</p>
+              <div class="tc-footer">
+                <div class="tc-hint hint-purple"><i class="ri-sparkling-fill"></i> AI 陪练已就绪</div>
+                <button class="btn btn-primary">开始演练</button>
+              </div>
+            </div>
+
+            <!-- Card 2: Objective Quiz (Normal) -->
+            <div class="task-card">
+              <div class="tc-header">
+                <span class="t-tag tag-orange"><i class="ri-list-check-2"></i> 客观题</span>
+                <span class="tc-deadline dl-gray"><i class="ri-time-line"></i> 明天 18:00 截止</span>
+              </div>
+              <div>
+                <h3 class="tc-title">Incoterms 2020 概念测验</h3>
+                <p class="tc-course">International Business Communication · 第5次课</p>
+              </div>
+              <p class="tc-desc">包含 10 道单选题和 5 道判断题，限时 15 分钟。</p>
+              <div class="tc-footer">
+                <div></div> <!-- Spacer -->
+                <button class="btn btn-outline">去完成</button>
+              </div>
+            </div>
+
+            <!-- Card 3: Writing Task (Completed/Graded) -->
+            <div class="task-card" style="opacity: 0.85;">
+              <div class="tc-header">
+                <span class="t-tag tag-blue"><i class="ri-edit-box-line"></i> 写作任务</span>
+                <span class="tc-deadline dl-success"><i class="ri-checkbox-circle-fill"></i> 已完成</span>
+              </div>
+              <div>
+                <h3 class="tc-title">商务询盘邮件撰写</h3>
+                <p class="tc-course">International Business Communication · 第4次课</p>
+              </div>
+              <p class="tc-desc">要求使用正式商务英语向供应商询价。</p>
+              <div class="tc-footer">
+                <div class="tc-hint hint-green"><i class="ri-magic-line"></i> AI 智能批改得分：88/100</div>
+                <button class="btn btn-gray">查看报告</button>
+              </div>
+            </div>
+
+            <!-- Card 4: Group Collab (Overdue) -->
+            <div class="task-card" style="border-color: #ffccc7;">
+              <div class="tc-header">
+                <span class="t-tag tag-green"><i class="ri-team-line"></i> 小组协作</span>
+                <span class="tc-deadline dl-overdue">已逾期</span>
+              </div>
+              <div>
+                <h3 class="tc-title">FOB/CIF 风险节点讨论</h3>
+                <p class="tc-course">International Business Communication · 第4次课</p>
+              </div>
+              <p class="tc-desc">请在小组讨论板中提交至少一条你的核心观点。</p>
+              <div class="tc-footer">
+                <div><span style="font-size:12px; color:var(--danger);"><i class="ri-error-warning-line"></i> 逾期 1 天</span></div>
+                <button class="btn btn-outline-red">补交作业</button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+    
+    <!-- Unified Student Sidebar Script -->
+    <script src="student_common.js"></script>
+  </body>
+</html>

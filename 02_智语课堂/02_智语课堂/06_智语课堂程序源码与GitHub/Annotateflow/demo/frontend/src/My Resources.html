@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>学生端 - 我的资料</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="common.css" rel="stylesheet" />
+    <style>
+      /* Global Resets & Variables */
+      :root {
+        --bg-color: #f4f6fa;
+        --card-bg: #ffffff;
+        --border-color: #e5e6eb;
+        --brand-primary: #165dff;
+        --brand-light: #e8f3ff;
+        --brand-hover: #0e42d2;
+        --success: #00b42a;
+        --success-light: #e8ffea;
+        --warning: #ff7d00;
+        --warning-light: #fff7e8;
+        --danger: #ff5e66;
+        --danger-light: #ffece8;
+        --purple: #722ed1;
+        --purple-light: #f3e8ff;
+        --text-primary: #1d2129;
+        --text-secondary: #4e5969;
+        --text-tertiary: #86909c;
+      }
+      
+      body { background: var(--bg-color); margin: 0; overflow: hidden; font-family: "PingFang SC", "Microsoft YaHei", sans-serif;}
+      
+      /* Base Layout inherited from common structure */
+      .shell { display: flex; height: 100vh; overflow: hidden; width: 100%; }
+      .content-wrapper { display: flex; flex-direction: column; height: 100vh; overflow: hidden; flex: 1; }
+
+      .main-scroll { flex: 1; overflow-y: auto; padding: 24px; display: flex; flex-direction: column; gap: 24px; max-width: 1400px; margin: 0 auto; width: 100%; }
+
+      /* Top Nav */
+      .top-nav { background: #fff; height: 60px; display: flex; justify-content: space-between; align-items: center; padding: 0 24px; border-bottom: 1px solid var(--border-color); flex-shrink: 0;}
+      .breadcrumb { font-size: 14px; color: var(--text-secondary); display: flex; gap: 8px; align-items: center; }
+      .breadcrumb .current { color: var(--text-primary); font-weight: 500; }
+      .user-actions { display: flex; gap: 20px; align-items: center; color: var(--text-secondary); }
+      .user-info { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+      .user-info img { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; }
+      .user-info-text { display: flex; flex-direction: column; font-size: 13px; line-height: 1.2; }
+      .user-info-text strong { color: var(--text-primary); }
+      .user-info-text span { color: var(--text-tertiary); font-size: 11px; }
+
+      /* General Card */
+      .card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+      
+      /* 1. AI Search Banner */
+      .search-banner { 
+        background: linear-gradient(135deg, rgba(114,46,209,0.05) 0%, rgba(255,255,255,1) 100%); 
+        padding: 32px 40px; 
+        display: flex; 
+        flex-direction: column; 
+        align-items: center; 
+        text-align: center; 
+        gap: 20px;
+        position: relative;
+        overflow: hidden;
+      }
+      .search-banner::before { content: '\f199'; font-family: 'remixicon'; position: absolute; top: -10px; left: 20px; font-size: 100px; color: rgba(114,46,209,0.03); line-height: 1; pointer-events: none; transform: rotate(-15deg); }
+      .search-banner::after { content: '\f199'; font-family: 'remixicon'; position: absolute; bottom: -20px; right: 40px; font-size: 80px; color: rgba(22,93,255,0.03); line-height: 1; pointer-events: none; transform: rotate(15deg); }
+      
+      .sb-title-wrap { position: relative; z-index: 2; }
+      .sb-title { font-size: 24px; font-weight: 600; color: var(--text-primary); margin: 0 0 8px 0; letter-spacing: 0.5px;}
+      .sb-desc { font-size: 14px; color: var(--text-secondary); margin: 0; }
+      
+      .search-bar { 
+        width: 100%; 
+        max-width: 680px; 
+        display: flex; 
+        background: #fff; 
+        border: 2px solid var(--border-color); 
+        border-radius: 100px; 
+        padding: 6px 6px 6px 20px; 
+        box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        transition: all 0.3s;
+        position: relative;
+        z-index: 2;
+      }
+      .search-bar:focus-within { border-color: var(--brand-primary); box-shadow: 0 8px 24px rgba(22,93,255,0.1); }
+      .search-bar i { color: var(--brand-primary); font-size: 18px; display: flex; align-items: center; margin-right: 12px;}
+      .search-bar input { flex: 1; border: none; outline: none; font-size: 14px; color: var(--text-primary); }
+      .search-bar input::placeholder { color: var(--text-tertiary); font-size: 13px; }
+      .btn-search { background: var(--brand-primary); color: #fff; border: none; border-radius: 100px; padding: 0 24px; height: 40px; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; white-space: nowrap;}
+      .btn-search:hover { background: var(--brand-hover); }
+
+      /* Main Workspace: Left & Right Columns */
+      .workspace { display: flex; gap: 24px; align-items: flex-start; }
+      @media (max-width: 900px) { .workspace { flex-direction: column; } }
+
+      /* Left Sidebar: Category Nav */
+      .cat-sidebar { width: 240px; background: #fff; border-radius: 8px; border: 1px solid var(--border-color); padding: 12px; flex-shrink: 0; }
+      @media (max-width: 900px) { .cat-sidebar { width: 100%; } }
+      .cat-list { display: flex; flex-direction: column; gap: 4px; }
+      .cat-item { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; border-radius: 6px; color: var(--text-secondary); font-size: 14px; cursor: pointer; transition: all 0.2s; text-decoration: none; }
+      .cat-item:hover { background: #f4f6fa; }
+      .cat-item.active { background: var(--brand-light); color: var(--brand-primary); font-weight: 600; }
+      
+      .ci-left { display: flex; align-items: center; gap: 10px; }
+      .ci-left i { font-size: 18px; color: var(--text-tertiary); }
+      .cat-item.active .ci-left i { color: var(--brand-primary); }
+      
+      .cat-item.ai-focus { color: var(--text-secondary); }
+      .cat-item.ai-focus .ci-left i { color: var(--purple); }
+      .cat-item.ai-focus:hover { background: var(--purple-light); color: var(--purple); }
+      .cat-item.ai-focus.active { background: var(--purple-light); color: var(--purple); font-weight: 600;}
+      
+      .cat-badge { font-size: 12px; background: #f2f3f5; color: var(--text-tertiary); padding: 2px 8px; border-radius: 100px; font-weight: 500; }
+      .cat-item.ai-focus .cat-badge { background: var(--purple); color: #fff; }
+
+      /* Right Area: Content */
+      .content-area { flex: 1; display: flex; flex-direction: column; gap: 24px; min-width: 0;}
+
+      /* Section Header */
+      .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+      .sh-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin: 0; display: flex; align-items: center; gap: 8px;}
+      .sh-link { font-size: 13px; color: var(--brand-primary); cursor: pointer; display: flex; align-items: center; gap: 4px; text-decoration: none; }
+      .sh-link:hover { text-decoration: underline; }
+
+      /* AI Archives Grid */
+      .archive-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+      .arc-card { background: #fff; border: 1px solid var(--border-color); border-radius: 8px; padding: 16px; display: flex; flex-direction: column; gap: 12px; transition: all 0.2s; box-shadow: 0 2px 4px rgba(0,0,0,0.01); position: relative;}
+      .arc-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0,0,0,0.06); border-color: #c9cdd4; }
+      
+      .ac-top { display: flex; gap: 12px; align-items: flex-start; }
+      .ac-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+      .icon-purple { background: var(--purple-light); color: var(--purple); }
+      .icon-red { background: var(--danger-light); color: var(--danger); }
+      .icon-orange { background: var(--warning-light); color: var(--warning); }
+      
+      .ac-info { display: flex; flex-direction: column; gap: 6px; flex: 1; overflow: hidden;}
+      .ac-title { font-size: 14px; font-weight: 600; color: var(--text-primary); margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4;}
+      .ac-course { font-size: 11px; color: var(--text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      
+      .ac-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px;}
+      .a-tag { font-size: 10px; padding: 2px 6px; border-radius: 4px; background: #f2f3f5; color: var(--text-secondary); }
+      .a-tag.highlight { background: var(--purple-light); color: var(--purple); border: 1px solid #dcb5ff;}
+
+      .ac-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--border-color); }
+      .ac-btn { width: 28px; height: 28px; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary); background: #f4f6fa; cursor: pointer; transition: all 0.2s; border: none; outline: none;}
+      .ac-btn:hover { background: var(--brand-light); color: var(--brand-primary); }
+
+      /* File List View */
+      .list-card { background: #fff; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; }
+      
+      .list-controls { padding: 16px 20px; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background: #fafbfc;}
+      .lc-title { font-size: 15px; font-weight: 600; color: var(--text-primary); margin: 0; }
+      .lc-filters { display: flex; gap: 12px; }
+      .filter-btn { font-size: 12px; color: var(--text-secondary); background: #fff; border: 1px solid var(--border-color); padding: 4px 12px; border-radius: 4px; cursor: pointer; display: flex; align-items: center; gap: 4px; transition: all 0.2s;}
+      .filter-btn:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
+
+      .file-table { width: 100%; border-collapse: collapse; text-align: left; }
+      .file-table th { padding: 12px 20px; font-size: 12px; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid var(--border-color); }
+      .file-table td { padding: 12px 20px; font-size: 13px; color: var(--text-primary); border-bottom: 1px solid #f2f3f5; transition: background 0.2s; vertical-align: middle;}
+      .file-row:last-child td { border-bottom: none; }
+      .file-row:hover td { background: #f8f9fc; }
+      
+      .f-name-cell { display: flex; align-items: center; gap: 12px; }
+      .f-icon { font-size: 20px; }
+      .f-icon.word { color: #165dff; }
+      .f-icon.excel { color: #00b42a; }
+      .f-icon.pdf { color: #ff5e66; }
+      .f-icon.ppt { color: #ff7d00; }
+      
+      .f-name { font-weight: 500; cursor: pointer; }
+      .f-name:hover { color: var(--brand-primary); text-decoration: underline; }
+      
+      .f-course { color: var(--text-tertiary); font-size: 12px; }
+      .f-meta { color: var(--text-secondary); font-size: 12px; }
+      
+      .f-actions { display: flex; gap: 8px; justify-content: flex-end; opacity: 0; transition: opacity 0.2s; }
+      .file-row:hover .f-actions { opacity: 1; }
+      .fa-btn { color: var(--text-tertiary); cursor: pointer; font-size: 16px; padding: 4px; border-radius: 4px; transition: all 0.2s;}
+      .fa-btn:hover { background: #e5e6eb; color: var(--text-primary); }
+
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <!-- Sidebar will be injected by student_common.js -->
+      
+      <div class="content-wrapper">
+        <!-- Top Nav -->
+        <header class="top-nav">
+          <div class="breadcrumb">
+            <span>首页</span> <i class="ri-arrow-right-s-line"></i>
+            <span class="current">我的资料</span>
+          </div>
+          <div class="user-actions">
+            <i class="ri-notification-3-line" style="font-size: 20px; cursor: pointer; position: relative;">
+              <span style="position: absolute; top: -2px; right: -2px; width: 14px; height: 14px; background: var(--danger); border-radius: 50%; border: 1.5px solid #fff; font-size: 9px; color: #fff; display: flex; justify-content: center; align-items: center; font-weight: bold;">8</span>
+            </i>
+            <div class="user-info">
+              <img src="../picture/1.jpg" alt="李小明" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'><rect width=\'32\' height=\'32\' fill=\'#165dff\'/><text x=\'50%\' y=\'50%\' fill=\'#fff\' font-size=\'12\' text-anchor=\'middle\' dominant-baseline=\'middle\'>小明</text></svg>'"/>
+              <div class="user-info-text">
+                <strong>李小明</strong>
+                <span>学生</span>
+              </div>
+              <i class="ri-arrow-down-s-line"></i>
+            </div>
+          </div>
+        </header>
+
+        <!-- Main Scroll Area -->
+        <div class="main-scroll">
+          
+          <!-- 1. AI Search Banner -->
+          <div class="card search-banner" style="border:none;">
+            <div class="sb-title-wrap">
+              <h1 class="sb-title">智能知识库</h1>
+              <p class="sb-desc">你的所有课件、笔记与 AI 总结都存放在这里。</p>
+            </div>
+            
+            <div class="search-bar">
+              <i class="ri-sparkling-fill"></i>
+              <input type="text" placeholder="✨ AI 知识检索：输入知识点，一键定位课件、笔记与片段..." />
+              <button class="btn-search">智能搜索</button>
+            </div>
+          </div>
+
+          <!-- 2. Main Workspace -->
+          <div class="workspace">
+            
+            <!-- Left: Category Sidebar -->
+            <aside class="cat-sidebar">
+              <div class="cat-list">
+                <a href="#" class="cat-item active">
+                  <div class="ci-left"><i class="ri-folder-open-fill"></i> 全部资料</div>
+                </a>
+                <a href="#" class="cat-item">
+                  <div class="ci-left"><i class="ri-slideshow-line"></i> 课程课件</div>
+                </a>
+                <a href="#" class="cat-item">
+                  <div class="ci-left"><i class="ri-edit-box-line"></i> 我的笔记</div>
+                </a>
+                <a href="#" class="cat-item ai-focus">
+                  <div class="ci-left"><i class="ri-magic-line"></i> AI 课堂总结</div>
+                  <span class="cat-badge">12</span>
+                </a>
+                <a href="#" class="cat-item">
+                  <div class="ci-left"><i class="ri-file-list-3-line"></i> 错题与解析</div>
+                </a>
+                <a href="#" class="cat-item">
+                  <div class="ci-left"><i class="ri-star-line"></i> 收藏的拓展</div>
+                </a>
+              </div>
+            </aside>
+
+            <!-- Right: Content Area -->
+            <div class="content-area">
+              
+              <!-- Block A: AI Smart Archives -->
+              <div>
+                <div class="section-header">
+                  <h2 class="sh-title"><i class="ri-sparkling-2-line" style="color:var(--purple);"></i> 近期 AI 总结与图谱</h2>
+                  <a class="sh-link">查看全部 <i class="ri-arrow-right-s-line"></i></a>
+                </div>
+                
+                <div class="archive-grid">
+                  
+                  <!-- Card 1 -->
+                  <div class="arc-card">
+                    <div class="ac-top">
+                      <div class="ac-icon icon-purple"><i class="ri-magic-line"></i></div>
+                      <div class="ac-info">
+                        <h3 class="ac-title" title="第5次课：交货条款核心对比">第5次课：交货条款核心对比</h3>
+                        <span class="ac-course">International Business Communication</span>
+                      </div>
+                    </div>
+                    <div class="ac-tags">
+                      <span class="a-tag">思维导图</span>
+                      <span class="a-tag highlight">AI生成</span>
+                    </div>
+                    <div class="ac-footer">
+                      <button class="ac-btn" title="预览"><i class="ri-eye-line"></i></button>
+                      <button class="ac-btn" title="下载"><i class="ri-download-line"></i></button>
+                    </div>
+                  </div>
+
+                  <!-- Card 2 -->
+                  <div class="arc-card">
+                    <div class="ac-top">
+                      <div class="ac-icon icon-red"><i class="ri-file-pdf-2-line"></i></div>
+                      <div class="ac-info">
+                        <h3 class="ac-title" title="第4次课：询盘邮件高频句型">第4次课：询盘邮件高频句型</h3>
+                        <span class="ac-course">International Business Communication</span>
+                      </div>
+                    </div>
+                    <div class="ac-tags">
+                      <span class="a-tag">PDF</span>
+                      <span class="a-tag highlight" style="color:var(--danger); border-color:#ffccc7; background:var(--danger-light);">高频考点</span>
+                    </div>
+                    <div class="ac-footer">
+                      <button class="ac-btn" title="预览"><i class="ri-eye-line"></i></button>
+                      <button class="ac-btn" title="下载"><i class="ri-download-line"></i></button>
+                    </div>
+                  </div>
+
+                  <!-- Card 3 -->
+                  <div class="arc-card">
+                    <div class="ac-top">
+                      <div class="ac-icon icon-orange"><i class="ri-play-circle-line"></i></div>
+                      <div class="ac-info">
+                        <h3 class="ac-title" title="重点片段：DDP 风险解析">重点片段：DDP 风险解析</h3>
+                        <span class="ac-course">International Business Communication</span>
+                      </div>
+                    </div>
+                    <div class="ac-tags">
+                      <span class="a-tag">视频切片</span>
+                      <span class="a-tag highlight" style="color:var(--warning); border-color:#ffe4ba; background:var(--warning-light);">智能剪辑</span>
+                    </div>
+                    <div class="ac-footer">
+                      <button class="ac-btn" title="预览"><i class="ri-eye-line"></i></button>
+                      <button class="ac-btn" title="下载"><i class="ri-download-line"></i></button>
+                    </div>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- Block B: File List View -->
+              <div class="list-card">
+                <div class="list-controls">
+                  <h2 class="lc-title">全部文件</h2>
+                  <div class="lc-filters">
+                    <button class="filter-btn">按时间排序 <i class="ri-arrow-down-s-line"></i></button>
+                    <button class="filter-btn">全部格式 <i class="ri-arrow-down-s-line"></i></button>
+                  </div>
+                </div>
+                
+                <table class="file-table">
+                  <thead>
+                    <tr>
+                      <th width="45%">文件名</th>
+                      <th width="20%">归属课程</th>
+                      <th width="15%">大小</th>
+                      <th width="15%">修改时间</th>
+                      <th width="5%"></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    
+                    <tr class="file-row">
+                      <td>
+                        <div class="f-name-cell">
+                          <i class="ri-file-word-2-fill f-icon word"></i>
+                          <span class="f-name">商务谈判常用词汇表.docx</span>
+                        </div>
+                      </td>
+                      <td><span class="f-course">第5次课</span></td>
+                      <td><span class="f-meta">2.4 MB</span></td>
+                      <td><span class="f-meta">今天 11:45</span></td>
+                      <td>
+                        <div class="f-actions">
+                          <i class="ri-share-forward-line fa-btn" title="分享"></i>
+                          <i class="ri-download-2-line fa-btn" title="下载"></i>
+                          <i class="ri-more-2-fill fa-btn" title="更多"></i>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr class="file-row">
+                      <td>
+                        <div class="f-name-cell">
+                          <i class="ri-file-excel-2-fill f-icon excel"></i>
+                          <span class="f-name">Incoterms_成本对比速查表.xlsx</span>
+                        </div>
+                      </td>
+                      <td><span class="f-course">第5次课</span></td>
+                      <td><span class="f-meta">1.1 MB</span></td>
+                      <td><span class="f-meta">昨天 16:30</span></td>
+                      <td>
+                        <div class="f-actions">
+                          <i class="ri-share-forward-line fa-btn" title="分享"></i>
+                          <i class="ri-download-2-line fa-btn" title="下载"></i>
+                          <i class="ri-more-2-fill fa-btn" title="更多"></i>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr class="file-row">
+                      <td>
+                        <div class="f-name-cell">
+                          <i class="ri-file-pdf-2-fill f-icon pdf"></i>
+                          <span class="f-name">Unit 4: Inquiry & Offer 课件.pdf</span>
+                        </div>
+                      </td>
+                      <td><span class="f-course">第4次课</span></td>
+                      <td><span class="f-meta">5.8 MB</span></td>
+                      <td><span class="f-meta">2026-04-18</span></td>
+                      <td>
+                        <div class="f-actions">
+                          <i class="ri-share-forward-line fa-btn" title="分享"></i>
+                          <i class="ri-download-2-line fa-btn" title="下载"></i>
+                          <i class="ri-more-2-fill fa-btn" title="更多"></i>
+                        </div>
+                      </td>
+                    </tr>
+
+                    <tr class="file-row">
+                      <td>
+                        <div class="f-name-cell">
+                          <i class="ri-file-ppt-2-fill f-icon ppt"></i>
+                          <span class="f-name">外贸函电书写规范与案例.pptx</span>
+                        </div>
+                      </td>
+                      <td><span class="f-course">第4次课</span></td>
+                      <td><span class="f-meta">12.5 MB</span></td>
+                      <td><span class="f-meta">2026-04-15</span></td>
+                      <td>
+                        <div class="f-actions">
+                          <i class="ri-share-forward-line fa-btn" title="分享"></i>
+                          <i class="ri-download-2-line fa-btn" title="下载"></i>
+                          <i class="ri-more-2-fill fa-btn" title="更多"></i>
+                        </div>
+                      </td>
+                    </tr>
+
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+          </div>
+          
+        </div>
+      </div>
+    </div>
+    
+    <!-- Unified Student Sidebar Script -->
+    <script src="student_common.js"></script>
+  </body>
+</html>

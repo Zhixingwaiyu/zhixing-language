@@ -1,0 +1,1057 @@
+{
+  "frontend": {
+    "App.jsx": "same",
+    "components/Loader.jsx": "same",
+    "components/MarkdownRenderer.jsx": "same",
+    "components/ShellParts.jsx": "same",
+    "context/AppContext.jsx": "same",
+    "lib/api.js": "different",
+    "lib/formatters.js": "different",
+    "lib/storage.js": "same",
+    "main.jsx": "same",
+    "pages/HomePage.jsx": "same",
+    "pages/LibraryPage.jsx": "same",
+    "pages/LoginPage.jsx": "same",
+    "pages/NotebookPage.jsx": "same",
+    "pages/OnboardingPage.jsx": "same",
+    "pages/ProfilePage.jsx": "same",
+    "pages/ReaderPage.jsx": "different",
+    "pages/ReviewPage.jsx": "same",
+    "styles.css": "different"
+  },
+  "frontend_byte_differences": [
+    "lib/api.js",
+    "lib/formatters.js",
+    "pages/HomePage.jsx",
+    "pages/LibraryPage.jsx",
+    "pages/ReaderPage.jsx",
+    "styles.css"
+  ],
+  "symbols": {
+    "backend/app/__init__.py": [
+      {
+        "name": "create_app",
+        "line": 10,
+        "end_line": 61,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "health_check",
+        "line": 58,
+        "end_line": 59,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/config.py": [
+      {
+        "name": "Config",
+        "line": 4,
+        "end_line": 289,
+        "type": "ClassDef"
+      }
+    ],
+    "backend/app/extension.py": [],
+    "backend/app/models/__init__.py": [],
+    "backend/app/models/bookmark.py": [
+      {
+        "name": "Bookmark",
+        "line": 6,
+        "end_line": 42,
+        "type": "ClassDef"
+      },
+      {
+        "name": "to_dict",
+        "line": 29,
+        "end_line": 42,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/models/database_model.py": [
+      {
+        "name": "Document",
+        "line": 4,
+        "end_line": 17,
+        "type": "ClassDef"
+      }
+    ],
+    "backend/app/models/study.py": [
+      {
+        "name": "to_study_response",
+        "line": 4,
+        "end_line": 17,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/models/user.py": [
+      {
+        "name": "User",
+        "line": 6,
+        "end_line": 32,
+        "type": "ClassDef"
+      },
+      {
+        "name": "set_password",
+        "line": 18,
+        "end_line": 19,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "check_password",
+        "line": 21,
+        "end_line": 22,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "to_dict",
+        "line": 24,
+        "end_line": 32,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/routes/__init__.py": [],
+    "backend/app/routes/auth_routes.py": [
+      {
+        "name": "_validate_password",
+        "line": 26,
+        "end_line": 34,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_validate_email",
+        "line": 37,
+        "end_line": 38,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "register",
+        "line": 46,
+        "end_line": 86,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "login",
+        "line": 94,
+        "end_line": 123,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "refresh",
+        "line": 132,
+        "end_line": 141,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "me",
+        "line": 150,
+        "end_line": 154,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "logout",
+        "line": 163,
+        "end_line": 167,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/routes/chat_routes.py": [
+      {
+        "name": "_sse",
+        "line": 35,
+        "end_line": 37,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_require_json",
+        "line": 40,
+        "end_line": 42,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "send_message",
+        "line": 50,
+        "end_line": 97,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "send_message_sync",
+        "line": 101,
+        "end_line": 119,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "analyze_selection",
+        "line": 127,
+        "end_line": 174,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "analyze_selection_sync",
+        "line": 178,
+        "end_line": 194,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_history",
+        "line": 202,
+        "end_line": 206,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "clear_session",
+        "line": 210,
+        "end_line": 214,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "add_bookmark",
+        "line": 222,
+        "end_line": 273,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "list_bookmarks",
+        "line": 277,
+        "end_line": 309,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "delete_bookmark",
+        "line": 313,
+        "end_line": 321,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "update_note",
+        "line": 325,
+        "end_line": 348,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "generate",
+        "line": 78,
+        "end_line": 87,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "generate",
+        "line": 154,
+        "end_line": 164,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/routes/dictionary_routes.py": [
+      {
+        "name": "get_dict_service",
+        "line": 24,
+        "end_line": 28,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "lookup",
+        "line": 36,
+        "end_line": 93,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "deep",
+        "line": 101,
+        "end_line": 139,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "languages",
+        "line": 147,
+        "end_line": 157,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "stats",
+        "line": 165,
+        "end_line": 171,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "reload_dict",
+        "line": 179,
+        "end_line": 194,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/routes/files.py": [
+      {
+        "name": "normalize_language",
+        "line": 36,
+        "end_line": 47,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "upload_text",
+        "line": 52,
+        "end_line": 212,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "list_docs",
+        "line": 217,
+        "end_line": 222,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_doc",
+        "line": 227,
+        "end_line": 253,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "delete_doc",
+        "line": 258,
+        "end_line": 269,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "rename_doc",
+        "line": 274,
+        "end_line": 290,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/routes/tts.py": [
+      {
+        "name": "tts",
+        "line": 9,
+        "end_line": 33,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "voices",
+        "line": 37,
+        "end_line": 39,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/routes/word.py": [
+      {
+        "name": "_get_sentences",
+        "line": 11,
+        "end_line": 24,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "lookup",
+        "line": 28,
+        "end_line": 72,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "deep",
+        "line": 76,
+        "end_line": 102,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "languages",
+        "line": 106,
+        "end_line": 115,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/services/__init__.py": [],
+    "backend/app/services/chat_service.py": [
+      {
+        "name": "ChatSession",
+        "line": 39,
+        "end_line": 63,
+        "type": "ClassDef"
+      },
+      {
+        "name": "ChatService",
+        "line": 71,
+        "end_line": 300,
+        "type": "ClassDef"
+      },
+      {
+        "name": "get_chat_service",
+        "line": 311,
+        "end_line": 321,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "line": 40,
+        "end_line": 44,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "add",
+        "line": 46,
+        "end_line": 53,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_messages",
+        "line": 55,
+        "end_line": 56,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "clear",
+        "line": 58,
+        "end_line": 60,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "is_expired",
+        "line": 62,
+        "end_line": 63,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "line": 72,
+        "end_line": 75,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_start_cleanup_thread",
+        "line": 77,
+        "end_line": 96,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_or_create",
+        "line": 102,
+        "end_line": 111,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_history",
+        "line": 113,
+        "end_line": 117,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "clear_session",
+        "line": 119,
+        "end_line": 123,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "chat_stream",
+        "line": 129,
+        "end_line": 153,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "chat_sync",
+        "line": 155,
+        "end_line": 176,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "analyze_selection",
+        "line": 182,
+        "end_line": 204,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "analyze_selection_stream",
+        "line": 206,
+        "end_line": 230,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_inject_context",
+        "line": 237,
+        "end_line": 241,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_resolve_type",
+        "line": 244,
+        "end_line": 247,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_analysis_system_prompt",
+        "line": 250,
+        "end_line": 254,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_build_system_prompt",
+        "line": 257,
+        "end_line": 265,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_build_analysis_prompt",
+        "line": 268,
+        "end_line": 300,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_loop",
+        "line": 80,
+        "end_line": 93,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/services/conjugation.py": [
+      {
+        "name": "ConjugationEngine",
+        "line": 8,
+        "end_line": 66,
+        "type": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "line": 9,
+        "end_line": 12,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_get_lang_code",
+        "line": 14,
+        "end_line": 23,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_core_conjugations",
+        "line": 25,
+        "end_line": 66,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/services/dictionary.py": [
+      {
+        "name": "DictionaryService",
+        "line": 26,
+        "end_line": 306,
+        "type": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "line": 48,
+        "end_line": 57,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_get_lang_code",
+        "line": 63,
+        "end_line": 66,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_load_all",
+        "line": 72,
+        "end_line": 79,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_load_file",
+        "line": 81,
+        "end_line": 92,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "reload",
+        "line": 94,
+        "end_line": 100,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "lookup",
+        "line": 106,
+        "end_line": 144,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "lookup_local_only",
+        "line": 146,
+        "end_line": 158,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "deep_analyze",
+        "line": 160,
+        "end_line": 210,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_local_lookup",
+        "line": 216,
+        "end_line": 223,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_llm_lookup",
+        "line": 225,
+        "end_line": 277,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_parse_json_response",
+        "line": 280,
+        "end_line": 298,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "stats",
+        "line": 304,
+        "end_line": 306,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/services/examples.py": [
+      {
+        "name": "ExampleGenerator",
+        "line": 7,
+        "end_line": 81,
+        "type": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "line": 8,
+        "end_line": 15,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_get_lang_code",
+        "line": 17,
+        "end_line": 19,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_seed_from_sentences",
+        "line": 21,
+        "end_line": 25,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_context_example",
+        "line": 27,
+        "end_line": 36,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_template_example",
+        "line": 38,
+        "end_line": 56,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_all_examples",
+        "line": 58,
+        "end_line": 81,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/services/llm_client.py": [
+      {
+        "name": "LLMClient",
+        "line": 21,
+        "end_line": 216,
+        "type": "ClassDef"
+      },
+      {
+        "name": "get_llm_client",
+        "line": 224,
+        "end_line": 230,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "__init__",
+        "line": 24,
+        "end_line": 47,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_headers",
+        "line": 49,
+        "end_line": 53,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "generate",
+        "line": 55,
+        "end_line": 133,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "generate_with_history",
+        "line": 135,
+        "end_line": 161,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "generate_stream",
+        "line": 163,
+        "end_line": 216,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/services/study_generator.py": [
+      {
+        "name": "_vision_ocr_and_clean",
+        "line": 21,
+        "end_line": 75,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_level_hint",
+        "line": 78,
+        "end_line": 104,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_split_to_blocks",
+        "line": 107,
+        "end_line": 129,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_build_blocks_with_structure",
+        "line": 132,
+        "end_line": 154,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "generate_study_materials",
+        "line": 157,
+        "end_line": 232,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/services/tts_service.py": [
+      {
+        "name": "_resolve_voice",
+        "line": 49,
+        "end_line": 54,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_cache_key",
+        "line": 57,
+        "end_line": 60,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_generate_async",
+        "line": 63,
+        "end_line": 66,
+        "type": "AsyncFunctionDef"
+      },
+      {
+        "name": "generate_tts",
+        "line": 69,
+        "end_line": 102,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_supported_voices",
+        "line": 105,
+        "end_line": 111,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/services/word_service.py": [
+      {
+        "name": "get_conjugation_engine",
+        "line": 18,
+        "end_line": 22,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_dictionary_service",
+        "line": 24,
+        "end_line": 28,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "WordLookupService",
+        "line": 30,
+        "end_line": 178,
+        "type": "ClassDef"
+      },
+      {
+        "name": "__init__",
+        "line": 31,
+        "end_line": 41,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_get_lang_code",
+        "line": 43,
+        "end_line": 49,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "_build_index",
+        "line": 52,
+        "end_line": 79,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "lookup_by_position",
+        "line": 82,
+        "end_line": 94,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "lookup_by_token_id",
+        "line": 96,
+        "end_line": 97,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_basic_info",
+        "line": 99,
+        "end_line": 107,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_local_data",
+        "line": 110,
+        "end_line": 139,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_llm_enhanced",
+        "line": 141,
+        "end_line": 178,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/utils/__init__.py": [],
+    "backend/app/utils/jwt_helper.py": [
+      {
+        "name": "_secret",
+        "line": 17,
+        "end_line": 18,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "generate_tokens",
+        "line": 21,
+        "end_line": 43,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "decode_token",
+        "line": 46,
+        "end_line": 51,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "require_auth",
+        "line": 54,
+        "end_line": 78,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "require_refresh",
+        "line": 81,
+        "end_line": 101,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "decorated",
+        "line": 60,
+        "end_line": 77,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "decorated",
+        "line": 84,
+        "end_line": 100,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/utils/logger.py": [
+      {
+        "name": "setup_logger",
+        "line": 7,
+        "end_line": 51,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_logger",
+        "line": 58,
+        "end_line": 72,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/utils/text_analyzer.py": [
+      {
+        "name": "get_spacy_model",
+        "line": 27,
+        "end_line": 61,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "analyze_text",
+        "line": 64,
+        "end_line": 123,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "get_supported_languages",
+        "line": 126,
+        "end_line": 128,
+        "type": "FunctionDef"
+      }
+    ],
+    "backend/app/utils/text_cleaner.py": [
+      {
+        "name": "clean_text",
+        "line": 19,
+        "end_line": 26,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "pdf_to_page_images",
+        "line": 29,
+        "end_line": 44,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "image_file_to_bytes",
+        "line": 47,
+        "end_line": 54,
+        "type": "FunctionDef"
+      },
+      {
+        "name": "fetch_and_extract_text_from_url",
+        "line": 57,
+        "end_line": 86,
+        "type": "FunctionDef"
+      }
+    ]
+  },
+  "assets": {
+    "backend/config/dictionaries/es.json": {
+      "sha256": "4232049b0eb47eb757e99e39874b9c914ac655177924381f6d9dd24aa3ba5a94",
+      "entries": 8816,
+      "sample": [
+        [
+          "adán",
+          [
+            {
+              "pos": "未标注",
+              "definition": "亚当",
+              "example": "暂无真实例句"
+            }
+          ]
+        ],
+        [
+          "alcorán",
+          [
+            {
+              "pos": "未标注",
+              "definition": "《可兰经》",
+              "example": "暂无真实例句"
+            }
+          ]
+        ]
+      ]
+    },
+    "backend/config/dictionaries/fr.json": {
+      "sha256": "4d5d954b6b2b0545e9da788e0b16c60d074c84eb97060dcc0d76f433475d3bd4",
+      "entries": 8248,
+      "sample": [
+        [
+          "-able",
+          [
+            {
+              "pos": "",
+              "definition": "-able; -ible",
+              "example": ""
+            }
+          ]
+        ],
+        [
+          "-al",
+          [
+            {
+              "pos": "",
+              "definition": "-ish; -like",
+              "example": ""
+            }
+          ]
+        ]
+      ]
+    },
+    "backend/spacy_models/en_core_web_sm-3.8.0-py3-none-any.whl": {
+      "sha256": "1932429db727d4bff3deed6b34cfc05df17794f4a52eeb26cf8928f7c1a0fb85",
+      "metadata": [
+        "Name: en_core_web_sm",
+        "Version: 3.8.0",
+        "Home-page: https://explosion.ai",
+        "License: MIT"
+      ],
+      "license_members": [
+        "en_core_web_sm/en_core_web_sm-3.8.0/LICENSE",
+        "en_core_web_sm/en_core_web_sm-3.8.0/LICENSES_SOURCES",
+        "en_core_web_sm-3.8.0.dist-info/LICENSE",
+        "en_core_web_sm-3.8.0.dist-info/LICENSES_SOURCES"
+      ]
+    },
+    "backend/spacy_models/es_core_news_sm-3.8.0-py3-none-any.whl": {
+      "sha256": "e451a83d6df79b87e9eed0cb553f03e99e36a3bab18a7b79f0dcfd1fdf875e12",
+      "metadata": [
+        "Name: es_core_news_sm",
+        "Version: 3.8.0",
+        "Home-page: https://explosion.ai",
+        "License: GNU GPL 3.0"
+      ],
+      "license_members": [
+        "es_core_news_sm/es_core_news_sm-3.8.0/LICENSE",
+        "es_core_news_sm/es_core_news_sm-3.8.0/LICENSES_SOURCES",
+        "es_core_news_sm-3.8.0.dist-info/LICENSE",
+        "es_core_news_sm-3.8.0.dist-info/LICENSES_SOURCES"
+      ]
+    },
+    "backend/spacy_models/fr_core_news_sm-3.8.0-py3-none-any.whl": {
+      "sha256": "7d6ad14cd5078e53147bfbf70fb9d433c6a3865b695fda2657140bbc59a27e29",
+      "metadata": [
+        "Name: fr_core_news_sm",
+        "Version: 3.8.0",
+        "Home-page: https://explosion.ai",
+        "License: LGPL-LR"
+      ],
+      "license_members": [
+        "fr_core_news_sm/fr_core_news_sm-3.8.0/LICENSE",
+        "fr_core_news_sm/fr_core_news_sm-3.8.0/LICENSES_SOURCES",
+        "fr_core_news_sm-3.8.0.dist-info/LICENSE",
+        "fr_core_news_sm-3.8.0.dist-info/LICENSES_SOURCES"
+      ]
+    }
+  },
+  "locks": {
+    "package-lock.json": {
+      "vite": "6.4.1",
+      "react": "18.3.1",
+      "react-router-dom": "7.13.2",
+      "esbuild": "0.25.12"
+    },
+    "frontend/package-lock.json": {
+      "vite": "6.4.1",
+      "react": "18.3.1",
+      "react-router-dom": "7.13.2",
+      "esbuild": "0.25.12"
+    }
+  },
+  "pdf": {
+    "supplied": {
+      "path": "<原下载目录>/ROADMAP.pdf",
+      "sha256": "df87ec761dbe13bb46f3ed99b17068d7402816b4aeac06a8052444a96c091f91",
+      "pages": 8
+    },
+    "repository": {
+      "path": "Annotate/ROADMAP.pdf",
+      "sha256": "e79d7e46fe12fa376fd7ee89bba725e373f543896f18c47757033f2cb47eb3f9",
+      "pages": 8
+    },
+    "equal_ignoring_whitespace": true
+  }
+}

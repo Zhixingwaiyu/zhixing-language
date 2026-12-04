@@ -1,0 +1,29 @@
+# Context: Annotate/backend. Keep app code, dictionaries and model wheels.
+# Git ignore rules do not protect a Docker build context.
+**/.env
+**/.env.*
+**/.pgpass
+**/.pgpass.conf
+**/.ossutilconfig
+**/.netrc
+**/.npmrc
+**/*.pem
+**/*.key
+**/*.db
+**/*.db-*
+**/*.sqlite
+**/*.sqlite-*
+**/*.sqlite3
+**/*.sqlite3-*
+**/uploads
+**/tts_cache
+**/instance
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.venv
+**/venv
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/*.log

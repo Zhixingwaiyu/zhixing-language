@@ -1,0 +1,1432 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Learning Platform</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f7fc;
+        --panel: #ffffff;
+        --line: #e6ebf6;
+        --text: #1f2b4d;
+        --text-muted: #7f8db3;
+        --brand: #2f6bff;
+        --brand-soft: #e9f0ff;
+        --green: #24b59f;
+        --orange: #ff9a2b;
+        --red: #ff5e66;
+        --shadow: 0 8px 24px rgba(36, 62, 126, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: linear-gradient(180deg, #f8faff 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      }
+
+      .shell {
+        width: min(100vw, 1536px);
+        min-height: 100vh;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 228px 1fr;
+        background: var(--bg);
+      }
+
+      .sidebar {
+        background: #fff;
+        border-right: 1px solid var(--line);
+        padding: 18px 16px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+
+      .brand {
+        padding: 8px 8px 2px;
+      }
+
+      .brand img {
+        width: 156px;
+        height: auto;
+        display: block;
+      }
+
+      .menu,
+      .menu-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .menu-section {
+        margin-top: 2px;
+        padding-top: 14px;
+        border-top: 1px solid var(--line);
+      }
+
+      .item {
+        height: 40px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 12px;
+        font-size: 14px;
+        color: #5f6f98;
+      }
+
+      .item i {
+        width: 16px;
+        height: 16px;
+        font-size: 16px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: currentColor;
+        opacity: 0.92;
+      }
+
+      .item.active {
+        color: #fff;
+        background: linear-gradient(90deg, #2f6bff 0%, #2a74ff 100%);
+        box-shadow: 0 8px 18px rgba(47, 107, 255, 0.25);
+      }
+
+      .item .badge {
+        margin-left: auto;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #ff4d5e;
+        color: #fff;
+        font-size: 11px;
+        line-height: 17px;
+        text-align: center;
+      }
+
+      .collapse {
+        margin-top: auto;
+        height: 36px;
+        border-top: 1px solid var(--line);
+        padding-top: 12px;
+        color: #8b98bd;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .collapse .mini {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 1px solid #ced7ef;
+        display: grid;
+        place-items: center;
+      }
+
+      .meta i,
+      .panel-title i,
+      .task h4 i,
+      .talk h4 i,
+      .chatbox i {
+        margin-right: 6px;
+        color: #8ea0c9;
+      }
+
+      .title-row h1 + .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .meta i {
+        font-size: 18px;
+      }
+
+      .main {
+        padding: 12px 16px 16px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 12px;
+      }
+
+      .left,
+      .right {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+      }
+
+      .topbar {
+        padding: 24px 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 280px;
+        align-items: stretch;
+        gap: 32px;
+        position: relative;
+      }
+
+      .top-left {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .crumbs {
+        font-size: 14px;
+        color: #8090b8;
+      }
+
+      .headline {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .title-row {
+        margin-top: 0;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .title-row h1 {
+        margin: 0;
+        font-size: 34px;
+        font-weight: 700;
+        line-height: 1.3;
+        letter-spacing: -0.5px;
+        color: #1f2f56;
+        max-width: 900px;
+        white-space: normal;
+      }
+
+      .chip {
+        flex: 0 0 auto;
+        padding: 8px 16px;
+        border-radius: 999px;
+        font-size: 15px;
+        color: #2d67ff;
+        background: #e9eef9;
+        font-weight: 600;
+        line-height: 1.4;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .chip i {
+        font-size: 18px;
+      }
+
+      .meta {
+        margin-top: 18px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 28px;
+        font-size: 15px;
+        color: #8998bf;
+      }
+
+      .meta span {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+      }
+
+      .meta i {
+        font-size: 20px;
+      }
+
+      .topbar-right {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-left: 1px solid var(--line);
+        padding-left: 32px;
+      }
+
+      .user {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 10px;
+        text-align: right;
+      }
+
+      .avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        background-image: url('../picture/1.jpg');
+        background-size: cover;
+        background-position: center;
+        background-color: #f8cab6;
+        border: 2px solid #fff;
+        box-shadow: var(--shadow);
+      }
+
+      .uname {
+        font-size: 15px;
+        color: #314f91;
+        font-weight: 600;
+      }
+
+      .urole {
+        margin-top: 2px;
+        font-size: 13px;
+        color: #8c9ac0;
+      }
+
+      .user-arrow {
+        color: #a4b3d6;
+        font-size: 20px;
+        margin-left: 4px;
+      }
+
+      .progress-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .progress-label {
+        color: #7f8db4;
+        font-size: 20px;
+        font-weight: 600;
+      }
+
+      .progress-big {
+        margin-top: 2px;
+        font-size: 76px;
+        line-height: 1;
+        font-weight: 700;
+        color: #2f4a8a;
+      }
+
+      .bar {
+        margin-top: 12px;
+        height: 14px;
+        border-radius: 999px;
+        background: #e7edfb;
+        overflow: hidden;
+      }
+
+      .bar > span {
+        display: block;
+        width: 62%;
+        height: 100%;
+        background: linear-gradient(90deg, #2f6bff 0%, #4392ff 100%);
+      }
+
+      .progress-note {
+        margin-top: 12px;
+        color: #98a5c5;
+        font-size: 14px;
+      }
+
+      .status {
+        margin-top: auto;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        display: flex;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 48px;
+        width: 100%;
+        max-width: 800px;
+      }
+
+      .status-item {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .status .label {
+        color: #8d9ac0;
+        font-size: 14px;
+      }
+
+      .status .value {
+        margin-top: 8px;
+        color: #273f7d;
+        font-size: 18px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        line-height: 1.35;
+      }
+
+      .status .value i {
+        color: #f8a830;
+        font-size: 20px;
+      }
+
+      .steps {
+        padding: 12px 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0;
+      }
+
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        position: relative;
+        flex: 1;
+      }
+
+      .step:not(:last-child)::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: calc(85px);
+        width: calc(100% - 85px);
+        height: 2px;
+        background: #e8eefb;
+        transform: translateY(-50%);
+        z-index: 1;
+      }
+
+      .step .num {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 12px;
+        font-weight: 700;
+        border: 1px solid #ccd6f2;
+        color: #8393b6;
+        background: #fff;
+        z-index: 2;
+        position: relative;
+      }
+
+      .step.done .num {
+        border-color: #39c0a4;
+        color: #fff;
+        background: #39c0a4;
+      }
+
+      .step.now .num {
+        border-color: #2f6bff;
+        color: #fff;
+        background: #2f6bff;
+      }
+
+      .step .txt {
+        font-size: 14px;
+        z-index: 2;
+        position: relative;
+        background: #fff;
+        padding-right: 10px;
+      }
+
+      .step .title {
+        color: #3b4d80;
+        font-weight: 600;
+      }
+
+      .step .sub {
+        margin-top: 2px;
+        color: #90a0c4;
+        font-size: 12px;
+      }
+
+      .unit {
+        padding: 14px;
+      }
+
+      .unit h3 {
+        margin: 2px 2px 12px;
+        color: #334f93;
+        font-size: 18px;
+      }
+
+      .lesson {
+        background: #f7f9ff;
+        border: 1px solid #e8edfa;
+        border-radius: 10px;
+        padding: 14px;
+      }
+
+      .lesson .source {
+        color: #7284ae;
+        font-size: 13px;
+      }
+
+      .lesson .source b {
+        color: #4b5f93;
+      }
+
+      .article {
+        margin-top: 10px;
+        border: 1px solid #e8edfa;
+        background: #fff;
+        border-radius: 10px;
+        padding: 18px;
+        position: relative;
+      }
+
+      .collect {
+        position: absolute;
+        right: 16px;
+        top: 16px;
+        border: 1px solid #d9e2fa;
+        color: #4f6aac;
+        background: #f5f8ff;
+        font-size: 12px;
+        border-radius: 8px;
+        padding: 6px 10px;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .article h2 {
+        margin: 0;
+        font-size: 40px;
+        line-height: 1.1;
+        color: #1f2f56;
+      }
+
+      .article p {
+        margin: 16px 0;
+        line-height: 1.8;
+        color: #33486f;
+        font-size: 18px;
+      }
+
+      .hl {
+        background: #e8f0ff;
+        color: #2e63cd;
+        border-radius: 5px;
+        padding: 2px 5px;
+      }
+
+      .inline-note {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: #2f6bff;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 600;
+        margin: 0 4px;
+        vertical-align: text-bottom;
+      }
+      
+      .inline-note.teal {
+        background: #24b59f;
+      }
+      
+      .inline-note.red {
+        background: #ff5e66;
+      }
+
+      .interactive-hl {
+        position: relative;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: #e8f0ff;
+        color: #1f2f56;
+        border-radius: 4px;
+        padding: 2px 6px;
+      }
+      
+      .interactive-hl.transparent {
+        background: transparent;
+        padding: 0;
+      }
+      
+      /* Ensure that when interactive-hl wraps a hl it behaves properly */
+      .interactive-hl .hl {
+        background: transparent;
+        padding: 0;
+      }
+      
+      .interactive-hl .icon {
+        color: #2f6bff;
+        font-size: 14px;
+      }
+
+      .popcard {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 360px;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 10px 40px rgba(31, 47, 86, 0.12);
+        padding: 20px;
+        z-index: 100;
+        display: none;
+        border: 1px solid var(--line);
+        margin-top: 12px;
+        text-align: left;
+        cursor: default;
+      }
+
+      .popcard.show {
+        display: block;
+      }
+
+      .popcard::before {
+        content: '';
+        position: absolute;
+        top: -6px;
+        left: 50%;
+        transform: translateX(-50%) rotate(45deg);
+        width: 12px;
+        height: 12px;
+        background: #fff;
+        border-top: 1px solid var(--line);
+        border-left: 1px solid var(--line);
+      }
+
+      .pop-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 12px;
+      }
+
+      .pop-word {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1f2f56;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        line-height: 1.2;
+      }
+
+      .pop-word i { color: #2f6bff; font-size: 18px; cursor: pointer; }
+
+      .pop-tag {
+        font-size: 12px;
+        color: #f5a130;
+        background: #fff5e6;
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-weight: 500;
+      }
+
+      .pop-def {
+        font-size: 14px;
+        color: #5d72a2;
+        margin-bottom: 16px;
+        line-height: 1.5;
+      }
+
+      .pop-def b { color: #ff9a2b; font-weight: normal; margin-right: 4px; }
+
+      .pop-ex {
+        font-size: 13px;
+        color: #485c8a;
+        line-height: 1.6;
+        margin-bottom: 20px;
+      }
+
+      .pop-ex span {
+        display: block;
+        margin-bottom: 4px;
+      }
+
+      .pop-ex b { color: #7f8db3; font-weight: normal; }
+
+      .pop-actions {
+        display: flex;
+        gap: 12px;
+      }
+
+      .pop-btn {
+        flex: 1;
+        height: 36px;
+        border-radius: 8px;
+        border: 1px solid #d9e2fa;
+        background: #fff;
+        color: #4f6aac;
+        font-size: 13px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+
+      .pop-btn:hover {
+        background: #f5f8ff;
+      }
+
+      .legend {
+        margin-top: 10px;
+        display: flex;
+        gap: 18px;
+        color: #8394be;
+        font-size: 13px;
+      }
+
+      .legend .mark {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 6px;
+      }
+
+      .task-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 10px;
+      }
+
+      .task {
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 12px;
+      }
+
+      .task h4 {
+        margin: 0;
+        color: #2f4889;
+        font-size: 18px;
+        display: inline-flex;
+        align-items: center;
+      }
+
+      .task-sub {
+        margin-top: 6px;
+        color: #7b8db7;
+        font-size: 13px;
+      }
+
+      table {
+        width: 100%;
+        margin-top: 10px;
+        border-collapse: collapse;
+        font-size: 13px;
+        color: #5a6d99;
+      }
+
+      th,
+      td {
+        border: 1px solid #e8edfa;
+        padding: 8px;
+        text-align: left;
+      }
+
+      th {
+        background: #f8faff;
+        color: #48629d;
+      }
+
+      .task-side {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+      }
+
+      .time {
+        color: #2f4a8b;
+        font-size: 38px;
+        line-height: 1;
+        font-weight: 700;
+      }
+
+      .btn {
+        border: none;
+        border-radius: 10px;
+        height: 44px;
+        padding: 0 22px;
+        background: linear-gradient(90deg, #2f6bff 0%, #2e82ff 100%);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 600;
+      }
+
+      .talk {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .talk-btn {
+        width: 220px;
+        height: 50px;
+        border-radius: 12px;
+        border: none;
+        color: #fff;
+        background: linear-gradient(90deg, #2f6bff 0%, #1faab0 100%);
+        font-size: 18px;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .talk-note {
+        color: #90a0c6;
+        font-size: 13px;
+      }
+
+      .right .card {
+        padding: 14px;
+      }
+
+      .panel-title {
+        display: flex;
+        justify-content: space-between;
+        color: #35559d;
+        font-size: 18px;
+        font-weight: 600;
+      }
+
+      .panel-title .right-action {
+        font-size: 12px;
+        color: #8ea0c8;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+
+      .ai-list {
+        margin-top: 12px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .ai-item {
+        background: #f7f9ff;
+        border: 1px solid #e7ecfa;
+        border-radius: 10px;
+        padding: 10px;
+        display: grid;
+        grid-template-columns: 22px 1fr auto;
+        gap: 8px;
+        align-items: center;
+      }
+
+      .ai-item .idx {
+        width: 22px;
+        height: 22px;
+        border-radius: 6px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        background: #2f6bff;
+      }
+
+      .ai-item.red .idx {
+        background: #ff5f66;
+      }
+
+      .ai-item .word {
+        color: #2f4b89;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .ai-item .lv {
+        color: #f6a233;
+        font-size: 12px;
+      }
+
+      .chatbox {
+        margin-top: 10px;
+        border: 1px solid #e5ebfa;
+        border-radius: 10px;
+        padding: 10px;
+        color: #98a7c8;
+        font-size: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .chatbox .send {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #eef3ff;
+        border: 1px solid #dde5fa;
+        color: #6f84bb;
+        display: grid;
+        place-items: center;
+      }
+
+      .tags {
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .tag {
+        border: 1px solid #dde6fb;
+        border-radius: 999px;
+        padding: 6px 10px;
+        font-size: 12px;
+        color: #6d7eab;
+        background: #f9fbff;
+      }
+
+      .ability {
+        margin-top: 10px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .ability-item {
+        display: grid;
+        grid-template-columns: 70px 1fr 38px;
+        gap: 8px;
+        align-items: center;
+        color: #6d7fae;
+        font-size: 13px;
+      }
+
+      .ability-item .line {
+        height: 6px;
+        border-radius: 999px;
+        background: #e8eefb;
+      }
+
+      .ability-item .line span {
+        display: block;
+        height: 100%;
+        border-radius: 999px;
+      }
+
+      .blue {
+        background: linear-gradient(90deg, #2f6bff, #4f90ff);
+      }
+
+      .teal {
+        background: linear-gradient(90deg, #1fb5a1, #4ad3c1);
+      }
+
+      .orange {
+        background: linear-gradient(90deg, #ff9a2b, #ffbc62);
+      }
+
+      .status-list {
+        margin-top: 6px;
+        display: grid;
+        gap: 10px;
+      }
+
+      .status-row {
+        display: flex;
+        justify-content: space-between;
+        color: #5d72a2;
+        font-size: 14px;
+      }
+
+      .status-row b {
+        color: #2f4f93;
+      }
+
+      .bonus {
+        color: #f5a130;
+        font-weight: 700;
+      }
+
+      @media (max-width: 1320px) {
+        .main {
+          grid-template-columns: 1fr;
+        }
+
+        .topbar {
+          grid-template-columns: 1fr 280px;
+        }
+      }
+
+      @media (max-width: 980px) {
+        .shell {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          border-right: 0;
+          border-bottom: 1px solid var(--line);
+        }
+
+        .topbar {
+          grid-template-columns: 1fr;
+          gap: 16px;
+        }
+
+        .topbar-right {
+          border-left: none;
+          padding-left: 0;
+          border-top: 1px solid var(--line);
+          padding-top: 24px;
+        }
+
+        .progress-panel {
+          margin-top: 0;
+        }
+
+        .progress-big {
+          font-size: 56px;
+        }
+
+        .status {
+          flex-wrap: wrap;
+          gap: 24px;
+        }
+
+        .task-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .steps {
+          grid-template-columns: repeat(2, 1fr);
+          row-gap: 10px;
+        }
+
+        .article h2 {
+          font-size: 30px;
+        }
+
+        .article p {
+          font-size: 16px;
+        }
+      }
+      .hide-hl .interactive-hl {
+        background: transparent !important;
+        color: inherit !important;
+      }
+      .hide-hl .inline-note {
+        display: none !important;
+      }
+      .cell-input {
+        width: 100%;
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: inherit;
+        color: #2f4a8a;
+        outline: none;
+        padding: 0;
+      }
+      .cell-input::placeholder {
+        color: #8ea0c9;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <main class="main">
+        <section class="card topbar" style="grid-column: 1 / -1;">
+            <div class="top-left">
+              <div class="crumbs">课程 / International Business Communication / 2026 春季班 / 第 5 次课</div>
+              <div class="headline">
+                <div class="title-row">
+                  <h1>Negotiating Delivery Terms with Overseas Clients</h1>
+                </div>
+                <span class="chip"><i class="ri-play-circle-line" aria-hidden="true"></i>课中学习中</span>
+              </div>
+              <div class="meta">
+                <span><i class="ri-user-3-line" aria-hidden="true"></i>授课教师：周老师</span>
+                <span><i class="ri-team-line" aria-hidden="true"></i>班级：商务英语 202 班</span>
+                <span><i class="ri-timer-line" aria-hidden="true"></i>课时：2 课时（90 分钟）</span>
+              </div>
+              <div class="status">
+                <div class="status-item">
+                  <div class="label">连续</div>
+                  <div class="value"><i class="ri-fire-fill" style="color: #ff782d;" aria-hidden="true"></i>连续学习 5 天</div>
+                </div>
+                <div class="status-item">
+                  <div class="label">本周学习时长</div>
+                  <div class="value">6.2 小时</div>
+                </div>
+                <div class="status-item">
+                  <div class="label">积分</div>
+                  <div class="value"><i class="ri-copper-coin-fill" aria-hidden="true"></i>860<i class="ri-arrow-down-s-line" style="color: #a4b3d6; font-size: 16px; margin-left: -4px;"></i></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="topbar-right">
+              <a href="Teacher Platform.html" class="user" style="text-decoration:none; cursor:pointer;">
+                <div>
+                  <div class="uname">张同学</div>
+                  <div class="urole" style="color:var(--brand); font-weight:500;">切至教师端</div>
+                </div>
+                <div class="avatar" aria-hidden="true"></div>
+                <i class="ri-arrow-right-s-line user-arrow" style="color:var(--brand);"></i>
+              </a>
+
+              <div class="progress-panel">
+                <div class="progress-label">本课完成度</div>
+                <div class="progress-big">62%</div>
+                <div class="bar"><span></span></div>
+                <div class="progress-note">个人进度：已用时 36:24 / 预计 90:00</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="left">
+            <section class="card steps">
+            <div class="step done">
+              <div class="num">✓</div>
+              <div class="txt"><div class="title">课前预习</div><div class="sub">已完成</div></div>
+            </div>
+            <div class="step now">
+              <div class="num">2</div>
+              <div class="txt"><div class="title">课中学习</div><div class="sub">进行中</div></div>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <div class="txt"><div class="title">课后拓展</div><div class="sub">待开始</div></div>
+            </div>
+            <div class="step">
+              <div class="num">4</div>
+              <div class="txt"><div class="title">反馈与评价</div><div class="sub">待开始</div></div>
+            </div>
+          </section>
+
+          <section class="card unit">
+            <h3>个性化教材（基于你的学习画像定制）</h3>
+
+            <div class="lesson">
+              <div class="source"><b>来源：</b>Unit 7 Delivery &amp; Logistics - Student Book</div>
+
+              <article class="article" id="readingArticle">
+                <button class="collect" style="cursor:pointer;" id="collectBtn"><i class="ri-star-line" aria-hidden="true"></i><span>收起重点</span></button>
+                <h2>1. Key Delivery Terms in Contracts</h2>
+
+                <p>
+                  When companies trade across borders, agreeing on clear delivery terms is essential.
+                  The most <span class="interactive-hl transparent" style="color: #2f4b89;">widely used terms<span class="inline-note">1</span><span class="popcard">
+                      <span class="pop-head">
+                        <span class="pop-word">widely used terms<i class="ri-volume-up-line" aria-hidden="true"></i></span>
+                        <i class="ri-star-line" style="color: #a4b2d5; font-size: 20px; cursor: pointer;"></i>
+                      </span>
+                      <span style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
+                        <span class="pop-tag" style="color: #2f6bff; background: #e9f0ff">词汇重点</span>
+                        <span style="font-size: 13px; color: #2aa794; font-weight: 500;">我的掌握：良好</span>
+                      </span>
+                      <span class="pop-def" style="display: block;"><b>广泛使用的术语;</b> 在特定领域或行业中普遍被采用的专业词汇。</span>
+                      <span class="pop-ex" style="display: block;"><span style="display: block; margin-bottom: 4px;"><b>例句：</b>FOB and CIF are widely used terms in international trade.</span></span>
+                      <span class="pop-actions">
+                        <button class="pop-btn"><i class="ri-bookmark-line"></i>加入生词本</button>
+                        <button class="pop-btn"><i class="ri-list-check"></i>更多例句</button>
+                      </span>
+                    </span></span> are FOB, CIF, DDP and others under Incoterms 2020.
+                </p>
+
+                <p>
+                  Under FOB (Free on Board), the seller 
+                  <span class="interactive-hl transparent" style="color: #2f4b89;">delivers the goods<span class="inline-note">2</span><span class="popcard">
+                      <span class="pop-head">
+                        <span class="pop-word">
+                          deliver the goods
+                          <i class="ri-volume-up-line" aria-hidden="true"></i>
+                        </span>
+                        <i class="ri-star-fill" style="color: #f5a130; font-size: 20px; cursor: pointer;"></i>
+                      </span>
+                      <span style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
+                        <span class="pop-tag" style="color: #2f6bff; background: #e9f0ff">短语重点</span>
+                        <span style="font-size: 13px; color: #2aa794; font-weight: 500;">我的掌握：良好</span>
+                      </span>
+                      <span class="pop-def" style="display: block;">
+                        <b>交付货物;</b> 在国际贸易中指卖方按照合同规定将货物移交给买方。
+                      </span>
+                      <span class="pop-ex" style="display: block;">
+                        <span style="display: block; margin-bottom: 4px;"><b>例句：</b>The seller must deliver the goods within 30 days.</span>
+                      </span>
+                      <span class="pop-actions">
+                        <button class="pop-btn"><i class="ri-bookmark-fill" style="color: #2f6bff"></i>移出生词本</button>
+                        <button class="pop-btn"><i class="ri-list-check"></i>更多例句</button>
+                      </span>
+                    </span></span>
+                   on board the vessel at the
+                  <span class="interactive-hl transparent" style="color: #2f4b89;">named port<span class="inline-note">3</span><span class="popcard">
+                      <span class="pop-head">
+                        <span class="pop-word">
+                          named port
+                          <i class="ri-volume-up-line" aria-hidden="true"></i>
+                        </span>
+                        <i class="ri-star-line" style="color: #a4b2d5; font-size: 20px; cursor: pointer;"></i>
+                      </span>
+                      <span style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
+                        <span class="pop-tag" style="color: #2f6bff; background: #e9f0ff">词汇</span>
+                        <span style="font-size: 13px; color: #f5a130; font-weight: 500;">我的掌握：一般</span>
+                      </span>
+                      <span class="pop-def" style="display: block;">
+                        <b>指定港口;</b> 合同中约定的装运港。
+                      </span>
+                      <span class="pop-ex" style="display: block;">
+                        <span style="display: block; margin-bottom: 4px;"><b>例句：</b>The goods are to be shipped from the named port in China.</span>
+                      </span>
+                      <span class="pop-actions">
+                        <button class="pop-btn"><i class="ri-bookmark-line"></i>加入生词本</button>
+                        <button class="pop-btn"><i class="ri-list-check"></i>更多例句</button>
+                      </span>
+                    </span></span>, and the buyer takes over from that point.
+                </p>
+
+                <p>
+                  Under CIF (Cost, Insurance and Freight), the seller not only delivers the goods on board,
+                  but also pays for the cost, 
+                  <span class="interactive-hl transparent" style="color: #2f4b89;">insurance and freight<span class="inline-note">4</span><span class="popcard">
+                      <span class="pop-head">
+                        <span class="pop-word">
+                          insurance and freight
+                          <i class="ri-volume-up-line" aria-hidden="true"></i>
+                        </span>
+                        <i class="ri-star-line" style="color: #a4b2d5; font-size: 20px; cursor: pointer;"></i>
+                      </span>
+                      <span style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
+                        <span class="pop-tag" style="color: #24b59f; background: #e6f9f6">短语</span>
+                        <span style="font-size: 13px; color: #ff5e66; font-weight: 500;">我的掌握：较弱</span>
+                      </span>
+                      <span class="pop-def" style="display: block;">
+                        <b>保险费与运费;</b> CIF术语中的关键组成部分，由卖方承担至目的港的费用。
+                      </span>
+                      <span class="pop-ex" style="display: block;">
+                        <span style="display: block; margin-bottom: 4px;"><b>例句：</b>The CIF price includes cost, insurance and freight to the port.</span>
+                      </span>
+                      <span class="pop-actions">
+                        <button class="pop-btn"><i class="ri-bookmark-line"></i>加入生词本</button>
+                        <button class="pop-btn"><i class="ri-list-check"></i>更多例句</button>
+                      </span>
+                    </span></span>
+                  to the port of destination.
+                </p>
+
+                <p>
+                  Under DDP (Delivered Duty Paid), the seller is <span class="interactive-hl transparent" style="color: #2f4b89;">responsible for all costs and risks<span class="inline-note">5</span><span class="popcard">
+                      <span class="pop-head">
+                        <span class="pop-word">responsible for all costs and risks<i class="ri-volume-up-line" aria-hidden="true"></i></span>
+                        <i class="ri-star-line" style="color: #a4b2d5; font-size: 20px; cursor: pointer;"></i>
+                      </span>
+                      <span style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
+                        <span class="pop-tag" style="color: #2f6bff; background: #e9f0ff">句型语法</span>
+                        <span style="font-size: 13px; color: #f5a130; font-weight: 500;">我的掌握：一般</span>
+                      </span>
+                      <span class="pop-def" style="display: block;"><b>承担所有费用和风险;</b> 卖方或买方在货物运输过程中所需承担的全部责任。</span>
+                      <span class="pop-ex" style="display: block;"><span style="display: block; margin-bottom: 4px;"><b>例句：</b>Under DDP, the seller is responsible for all costs and risks.</span></span>
+                      <span class="pop-actions">
+                        <button class="pop-btn"><i class="ri-bookmark-line"></i>加入生词本</button>
+                        <button class="pop-btn"><i class="ri-list-check"></i>语法解析</button>
+                      </span>
+                    </span></span>
+                  until the goods are delivered to the buyer's
+                  <span class="interactive-hl transparent" style="color: #2f4b89;">specified destination<span class="inline-note red">6</span><span class="popcard">
+                      <span class="pop-head">
+                        <span class="pop-word">
+                          specified destination
+                          <i class="ri-volume-up-line" aria-hidden="true"></i>
+                        </span>
+                        <i class="ri-star-line" style="color: #a4b2d5; font-size: 20px; cursor: pointer;"></i>
+                      </span>
+                      <span style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
+                        <span class="pop-tag" style="color: #ff5e66; background: #ffe6e8">重点难点</span>
+                        <span style="font-size: 13px; color: #ff5e66; font-weight: 500;">我的掌握：较弱</span>
+                      </span>
+                      <span class="pop-def" style="display: block;">
+                        <b>指定目的地;</b> 合同中明确规定的货物最终交付地点。
+                      </span>
+                      <span class="pop-ex" style="display: block;">
+                        <span style="display: block; margin-bottom: 4px;"><b>例句：</b>The goods must arrive at the specified destination by Friday.</span>
+                      </span>
+                      <span class="pop-actions">
+                        <button class="pop-btn"><i class="ri-bookmark-line"></i>加入生词本</button>
+                        <button class="pop-btn"><i class="ri-list-check"></i>语法解析</button>
+                      </span>
+                    </span></span>.
+                </p>
+              </article>
+
+              <div class="legend">
+                <span><span class="mark" style="background:#2f6bff"></span>词汇重点</span>
+                <span><span class="mark" style="background:#2fbf9e"></span>句型语法</span>
+                <span><span class="mark" style="background:#ff5e66"></span>个人薄弱点</span>
+                <span>共 6 处</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 12px" class="task-grid">
+              <section class="task">
+                <h4><i class="ri-discuss-line" aria-hidden="true"></i>即时任务（课堂进行中）</h4>
+                <div class="task-sub">讨论：比较 FOB 与 CIF 的责任划分</div>
+                <table>
+                  <thead>
+                    <tr><th>交货条件</th><th>卖方责任</th><th>买方责任</th><th>主要费用承担</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>FOB</td><td><input class="cell-input" placeholder="请填写或选择" /></td><td><input class="cell-input" placeholder="请填写或选择" /></td><td><input class="cell-input" placeholder="请填写或选择" /></td></tr>
+                    <tr><td>CIF</td><td><input class="cell-input" placeholder="请填写或选择" /></td><td><input class="cell-input" placeholder="请填写或选择" /></td><td><input class="cell-input" placeholder="请填写或选择" /></td></tr>
+                  </tbody>
+                </table>
+                <div style="margin-top: 10px; color:#8b9bc0; font-size: 13px">3 人已提交</div>
+              </section>
+
+              <section class="task talk">
+                <h4><i class="ri-mic-line" aria-hidden="true"></i>口语练习：角色扮演</h4>
+                <div class="task-sub">与你的 AI 同学就本次课中的运输条款进行确认沟通。</div>
+                <button class="talk-btn"><i class="ri-customer-service-2-line" aria-hidden="true"></i>开始对话</button>
+                <div class="talk-note">建议时长：6-8 分钟</div>
+              </section>
+            </div>
+          </section>
+        </section>
+
+        <aside class="right">
+          <section class="card">
+            <div class="panel-title"><span><i class="ri-sparkling-2-line" aria-hidden="true"></i>AI 伴学助手</span><span class="right-action"><i class="ri-arrow-up-s-line" aria-hidden="true"></i>收起</span></div>
+
+            <div class="ai-list">
+              <div class="ai-item"><div class="idx">2</div><div class="word">deliver the goods</div><div class="lv">掌握一般</div></div>
+              <div class="ai-item"><div class="idx">4</div><div class="word">insurance and freight</div><div class="lv" style="color:#5f8cff">掌握较弱</div></div>
+              <div class="ai-item red"><div class="idx">6</div><div class="word">specified destination</div><div class="lv" style="color:#ff6e74">掌握较弱</div></div>
+            </div>
+
+            <div class="chatbox">
+              <input type="text" placeholder="你可以问我任何问题..." style="border:none; outline:none; background:transparent; flex:1; color:inherit; font-family:inherit;">
+              <span class="send" style="cursor:pointer;"><i class="ri-send-plane-fill" aria-hidden="true"></i></span>
+            </div>
+            <div class="tags">
+              <span class="tag">解释重点词汇</span>
+              <span class="tag">给我举个例句</span>
+              <span class="tag">这个句子怎么读？</span>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="panel-title"><span><i class="ri-line-chart-line" aria-hidden="true"></i>学习画像提示</span><span class="right-action" style="color:#5f89ff; cursor:pointer;" onclick="document.getElementById('profileModal').style.display='flex'"><i class="ri-external-link-line" aria-hidden="true"></i>查看完整画像</span></div>
+
+            <div class="ability">
+              <div class="ability-item">
+                <span>词汇理解</span>
+                <div class="line"><span class="orange" style="width: 58%"></span></div>
+                <span style="color:#f0a032">中等</span>
+              </div>
+              <div class="ability-item">
+                <span>语法掌握</span>
+                <div class="line"><span class="blue" style="width: 40%"></span></div>
+                <span>一般</span>
+              </div>
+              <div class="ability-item">
+                <span>商务表达</span>
+                <div class="line"><span class="teal" style="width: 28%"></span></div>
+                <span style="color:#2aa794">较弱</span>
+              </div>
+              <div class="ability-item">
+                <span>听说互动</span>
+                <div class="line"><span class="blue" style="width: 47%"></span></div>
+                <span>一般</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="panel-title"><span><i class="ri-pie-chart-2-line" aria-hidden="true"></i>本课学习状态</span></div>
+            <div class="status-list">
+              <div class="status-row"><span>课堂参与度</span><b style="color:#3db086">良好</b></div>
+              <div class="status-row"><span>已完成任务</span><b>2 / 5</b></div>
+              <div class="status-row"><span>正确率</span><b>76%</b></div>
+              <div class="status-row"><span>本课获得积分</span><span class="bonus">+60</span></div>
+            </div>
+          </section>
+        </aside>
+      </main>
+    </div>
+    <script>
+      document.addEventListener('click', function(e) {
+        // Find if we clicked on an interactive-hl or its children
+        const hl = e.target.closest('.interactive-hl');
+        const insidePopcard = e.target.closest('.popcard');
+        
+        if (hl && !insidePopcard) {
+           e.stopPropagation();
+           const pop = hl.querySelector('.popcard');
+           if (pop) {
+             const isShowing = pop.classList.contains('show');
+             document.querySelectorAll('.popcard').forEach(el => el.classList.remove('show'));
+             if (!isShowing) {
+               pop.classList.add('show');
+             }
+           }
+           return;
+        }
+
+        // Handle collect button click
+        const collectBtn = e.target.closest('#collectBtn');
+        if (collectBtn) {
+          const article = document.getElementById('readingArticle');
+          const icon = collectBtn.querySelector('i');
+          const span = collectBtn.querySelector('span');
+          if (article.classList.contains('hide-hl')) {
+            article.classList.remove('hide-hl');
+            span.textContent = '收起重点';
+            icon.className = 'ri-star-line';
+          } else {
+            article.classList.add('hide-hl');
+            span.textContent = '显示重点';
+            icon.className = 'ri-star-fill';
+          }
+          return;
+        }
+
+        // Click outside to close popovers
+        if (!insidePopcard) {
+          document.querySelectorAll('.popcard').forEach(el => el.classList.remove('show'));
+        }
+      });
+    </script>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" style="display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.4); z-index:999; align-items:center; justify-content:center;">
+      <div style="background:#fff; width:600px; border-radius:16px; padding:24px; box-shadow:0 10px 40px rgba(0,0,0,0.1);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+          <h3 style="margin:0; color:#1f2f56; font-size:20px;">完整学习画像</h3>
+          <i class="ri-close-line" style="font-size:24px; color:#8ea0c9; cursor:pointer;" onclick="document.getElementById('profileModal').style.display='none'"></i>
+        </div>
+        <div style="height:300px; background:#f7f9ff; border-radius:8px; border:1px dashed #d9e2fa; display:flex; align-items:center; justify-content:center; color:#8ea0c9;">
+          详细雷达图及成长轨迹数据加载中...
+        </div>
+      </div>
+    </div>
+      <script src="student_common.js"></script>
+  </body>
+</html>

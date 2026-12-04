@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>课后分析 - Teacher Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+    <link href="common.css" rel="stylesheet" />
+    <style>
+      /* Page Background */
+      .content-wrapper { background: #f4f6fa; min-height: 100vh; overflow-y: auto;}
+      .top-nav { background: #fff; border-bottom: 1px solid var(--line); }
+
+      /* General Card Style */
+      .card { background: #fff; border-radius: 8px; border: 1px solid var(--line); padding: 20px 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.02); }
+      .card-title { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;}
+      .card-link { font-size: 12px; color: var(--brand); font-weight: 400; cursor: pointer; text-decoration: none;}
+
+      /* Main Layout */
+      .page-container { max-width: 1600px; margin: 0 auto; padding: 20px 24px; display: flex; flex-direction: column; gap: 20px; }
+
+      /* 1. Header */
+      .analysis-header { padding: 24px; display: flex; justify-content: space-between; align-items: flex-start; }
+      .ah-title-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+      .ah-title { font-size: 20px; font-weight: 600; color: var(--text-main); margin: 0;}
+      .ah-tag { font-size: 12px; color: #00b42a; background: #e8ffea; padding: 2px 8px; border-radius: 4px; font-weight: 500;}
+      .ah-meta { display: flex; gap: 24px; font-size: 13px; color: var(--text-regular); }
+      .ah-meta-item { display: flex; align-items: center; gap: 6px; }
+      .ah-actions { display: flex; gap: 12px; }
+      .btn { padding: 8px 16px; border-radius: 4px; font-size: 13px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 500; transition: all 0.2s;}
+      .btn-outline { background: #fff; border: 1px solid var(--line); color: var(--text-main); }
+      .btn-outline:hover { background: #f2f3f5; }
+      .btn-primary { background: var(--brand); border: 1px solid var(--brand); color: #fff; }
+      .btn-primary:hover { opacity: 0.9; }
+
+      /* 2. Overview Stats */
+      .overview-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 24px; margin-top: 20px;}
+      .stat-col { display: flex; flex-direction: column; gap: 10px; position: relative;}
+      .stat-col:not(:first-child)::before { content: ''; position: absolute; left: -12px; top: 10%; height: 80%; width: 1px; background: var(--line); }
+      .s-label { font-size: 12px; color: var(--text-muted); }
+      .s-val-row { display: flex; align-items: baseline; gap: 8px; }
+      .s-val { font-size: 26px; font-weight: 600; color: var(--text-main); line-height: 1;}
+      .s-tag { font-size: 11px; padding: 2px 6px; border-radius: 4px; background: #fff7e8; color: #ff7d00;}
+      .s-desc { font-size: 12px; color: var(--text-muted); white-space: nowrap;}
+      
+      .s-progress { width: 100%; height: 4px; background: #f2f3f5; border-radius: 2px; overflow: hidden; margin: 4px 0;}
+      .s-progress-fill { height: 100%; background: var(--brand); border-radius: 2px;}
+
+      /* 3. Main Content Tabs */
+      .main-tabs { display: flex; gap: 32px; border-bottom: 1px solid #dcdfe6; margin-bottom: -4px;}
+      .tab-item { font-size: 15px; color: var(--text-regular); padding-bottom: 12px; cursor: pointer; position: relative; font-weight: 500;}
+      .tab-item.active { color: var(--brand); }
+      .tab-item.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 3px; background: var(--brand); border-radius: 3px 3px 0 0; }
+
+      /* Three Columns Layout */
+      .three-col-layout { display: grid; grid-template-columns: 280px minmax(350px, 1fr) minmax(400px, 1.2fr); gap: 20px; align-items: stretch;}
+      .col-wrapper { display: flex; flex-direction: column; gap: 20px; height: 100%; }
+      .col-wrapper > .card:last-child { flex: 1; display: flex; flex-direction: column; }
+
+      /* Timeline Component */
+      .timeline { display: flex; flex-direction: column; gap: 24px; margin-top: 10px;}
+      .tl-node { display: flex; gap: 16px; position: relative;}
+      .tl-node:not(:last-child)::after { content: ''; position: absolute; left: 47px; top: 24px; bottom: -24px; width: 1px; border-left: 1px dashed #c9cdd4; }
+      .tl-time { font-size: 12px; color: var(--text-muted); font-family: monospace; width: 36px; padding-top: 2px;}
+      .tl-icon { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--brand); background: #fff; position: relative; z-index: 2; margin-top: 4px;}
+      .tl-icon.filled { background: var(--brand); box-shadow: 0 0 0 3px var(--brand-light);}
+      .tl-content { flex: 1; display: flex; flex-direction: column; gap: 4px;}
+      .tl-title { font-size: 13px; font-weight: 500; color: var(--text-main); display: flex; align-items: center; gap: 8px;}
+      .tl-title i { color: var(--brand); cursor: pointer; background: var(--brand-light); border-radius: 4px; padding: 2px;}
+      .tl-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5;}
+
+      /* Summary Blocks */
+      .summary-blocks { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px;}
+      .sb-item { padding: 12px; border-radius: 6px; display: flex; flex-direction: column; gap: 4px;}
+      .sb-val { font-size: 18px; font-weight: 600; line-height: 1;}
+      .sb-val span { font-size: 12px; font-weight: normal;}
+      .sb-title { font-size: 13px; font-weight: 500; margin-top: 4px;}
+      .sb-desc { font-size: 11px; color: var(--text-muted); line-height: 1.4;}
+      
+      .sb-blue { background: #f0f5ff; } .sb-blue .sb-val, .sb-blue .sb-title { color: var(--brand); }
+      .sb-cyan { background: #e8fdfa; } .sb-cyan .sb-val, .sb-cyan .sb-title { color: #14c9c9; }
+      .sb-orange { background: #fff7e8; } .sb-orange .sb-val, .sb-orange .sb-title { color: #ff7d00; }
+      .sb-gray { background: #f2f3f5; } .sb-gray .sb-val, .sb-gray .sb-title { color: var(--text-regular); }
+
+      /* Key Events List */
+      .key-events { display: flex; flex-direction: column; gap: 12px; margin-bottom: 12px;}
+      .ke-item { display: flex; justify-content: space-between; align-items: flex-start; font-size: 12px; gap: 12px;}
+      .ke-text { color: var(--text-main); display: flex; gap: 8px; line-height: 1.5; flex: 1;}
+      .ke-text i { color: #00b42a; font-size: 14px; margin-top: 1px;}
+      .ke-time { color: var(--text-muted); font-family: monospace; white-space: nowrap;}
+
+      /* Coverage Table */
+      .cv-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left;}
+      .cv-table th { color: var(--text-muted); font-weight: 500; padding: 12px 8px; border-bottom: 1px solid var(--line);}
+      .cv-table td { padding: 14px 8px; border-bottom: 1px solid #f2f3f5; color: var(--text-main); vertical-align: top;}
+      .cv-table tr:last-child td { border-bottom: none; padding-bottom: 0;}
+      .c-tag { padding: 2px 6px; border-radius: 4px; font-size: 11px; white-space: nowrap;}
+      .c-tag.green { color: #00b42a; background: #e8ffea; }
+      .c-tag.orange { color: #ff7d00; background: #fff7e8; }
+
+      /* Errors Table (Top 5) */
+      .err-table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; margin-bottom: 8px;}
+      .err-table th { color: var(--text-muted); font-weight: 500; padding: 12px 8px; border-bottom: 1px solid var(--line);}
+      .err-table td { padding: 12px 8px; border-bottom: 1px solid #f2f3f5; color: var(--text-main);}
+      .err-table tr:last-child td { border-bottom: none;}
+      .err-idx { display: inline-flex; justify-content: center; align-items: center; width: 16px; height: 16px; border-radius: 4px; font-size: 10px; font-weight: bold; color: #fff;}
+      .bg-teal { background: #14c9c9; } .bg-teal-light { background: #8eebe4; } .bg-brand-light { background: #8fb6ff; } .bg-green-light { background: #96f0b4; }
+
+      /* Activity Chart (CSS Mock) */
+      .chart-tabs { display: flex; gap: 8px; margin-bottom: 24px; }
+      .ct-tab { font-size: 12px; padding: 4px 12px; border-radius: 100px; cursor: pointer; color: var(--text-regular); background: #f2f3f5; font-weight: 500;}
+      .ct-tab.active { background: var(--brand); color: #fff; }
+      
+      .chart-wrapper { height: 180px; display: flex; align-items: flex-end; padding-bottom: 20px; position: relative; border-bottom: 1px solid var(--line); margin-left: 30px;}
+      /* Y-axis lines */
+      .y-axis { position: absolute; left: -30px; right: 0; top: 0; bottom: 20px; display: flex; flex-direction: column; justify-content: space-between; font-size: 10px; color: var(--text-muted); pointer-events: none;}
+      .y-line { display: flex; align-items: center; gap: 8px; position: relative;}
+      .y-line::after { content: ''; position: absolute; left: 30px; right: 0; height: 1px; background: #f2f3f5; z-index: 1;}
+      
+      .x-axis-groups { display: flex; justify-content: space-around; width: 100%; height: 100%; align-items: flex-end; position: relative; z-index: 2;}
+      .bar-group { display: flex; gap: 4px; align-items: flex-end; height: 100%; position: relative;}
+      .bar { width: 14px; border-radius: 2px 2px 0 0; }
+      .bar.blue { background: #165dff; } .bar.cyan { background: #14c9c9; } .bar.orange { background: #ff7d00; }
+      .x-label { position: absolute; bottom: -24px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--text-regular); white-space: nowrap;}
+      
+      .chart-legend { display: flex; justify-content: center; gap: 16px; margin-top: 16px; font-size: 11px; color: var(--text-muted);}
+      .legend-item { display: flex; align-items: center; gap: 4px;}
+      .legend-dot { width: 8px; height: 8px; border-radius: 50%;}
+
+      .chart-summary { background: #f8f9fc; padding: 12px; border-radius: 6px; font-size: 12px; color: var(--text-regular); margin-top: auto;}
+
+      /* 4. Footer Advice */
+      .footer-card { display: flex; justify-content: space-between; gap: 40px; margin-bottom: 40px;}
+      .advice-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1;}
+      .adv-box { background: #f4f6fa; border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px;}
+      .adv-title { font-size: 13px; font-weight: 600; color: var(--text-main); display: flex; align-items: center; gap: 6px;}
+      .adv-title i { color: var(--brand); font-size: 16px;}
+      .adv-desc { font-size: 12px; color: var(--text-regular); line-height: 1.5; margin: 0;}
+      
+      .footer-right { width: 280px; display: flex; flex-direction: column; flex-shrink: 0;}
+      .actions-wrap { display: flex; flex-direction: column; gap: 12px; margin-top: auto;}
+      .actions-wrap .btn { justify-content: center; padding: 10px 0;}
+
+      
+      .sidebar .menu-item.active i { color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div class="shell">
+      <!-- Sidebar (Mocked from existing styles) -->
+      <div class="content-wrapper">
+        <header class="top-nav">
+          <div class="breadcrumb">
+            <span>课程</span> <i class="ri-arrow-right-s-line"></i>
+            <span>International Business Communication</span> <i class="ri-arrow-right-s-line"></i>
+            <span>2026春季班</span> <i class="ri-arrow-right-s-line"></i>
+            <span>第5次课</span> <i class="ri-arrow-right-s-line"></i>
+            <span class="current">课后分析</span>
+          </div>
+          <div class="nav-actions">
+            <span style="font-size: 13px; color: var(--text-regular); display: flex; align-items: center; gap: 4px; cursor: pointer;"><i class="ri-question-line" style="font-size:16px;"></i> 帮助</span>
+            <div style="position: relative;">
+              <i class="ri-notification-3-line"></i>
+              <span style="position: absolute; top: -6px; right: -8px; background: var(--red); color: #fff; font-size: 11px; font-weight: 600; padding: 1px 5px; border-radius: 10px; transform: scale(0.85); border: 2px solid #fff;">12</span>
+            </div>
+            <a href="Learning Platform.html" class="nav-user" style="text-decoration:none;">
+              <img src="../picture/1.jpg" alt="周老师" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'><rect width=\'32\' height=\'32\' fill=\'#ccc\'/></svg>'"/>
+              <div style="display: flex; flex-direction: column; font-size: 13px; line-height: 1.2;">
+                <span style="color: var(--text-main); font-weight: 600;">周老师</span>
+                <span style="color: var(--text-muted); font-size: 11px; margin-top: 2px;">教师 <i class="ri-arrow-down-s-line"></i></span>
+              </div>
+            </a>
+          </div>
+        </header>
+
+        <div class="page-container">
+          
+          <!-- 1. Header Card -->
+          <div class="card analysis-header">
+            <div>
+              <div class="ah-title-wrap">
+                <h1 class="ah-title">Negotiating Delivery Terms with Overseas Clients</h1>
+                <span class="ah-tag">已完成</span>
+              </div>
+              <div class="ah-meta">
+                <div class="ah-meta-item"><i class="ri-user-line"></i> 授课教师: 周老师</div>
+                <div class="ah-meta-item"><i class="ri-building-4-line"></i> 班级: 商务英语 202 班</div>
+                <div class="ah-meta-item"><i class="ri-time-line"></i> 授课时间: 2026-04-22 10:00 - 11:30</div>
+                <div class="ah-meta-item"><i class="ri-book-open-line"></i> 课时: 2课时</div>
+              </div>
+            </div>
+            <div class="ah-actions">
+              <button class="btn btn-outline"><i class="ri-download-2-line"></i> 导出报告</button>
+              <button class="btn btn-primary"><i class="ri-magic-line"></i> 生成课堂总结</button>
+            </div>
+          </div>
+
+          <!-- 2. Overview Stats Card -->
+          <div class="card">
+            <div class="card-title" style="margin-bottom: 0;">本课总览</div>
+            <div class="overview-grid">
+              
+              <div class="stat-col">
+                <div class="s-label">课堂完成度</div>
+                <div class="s-val-row"><span class="s-val">92%</span></div>
+                <div class="s-progress"><div class="s-progress-fill" style="width: 92%;"></div></div>
+                <div class="s-desc">计划 27 个环节 / 完成 25 个</div>
+              </div>
+              
+              <div class="stat-col">
+                <div class="s-label">重点覆盖率</div>
+                <div class="s-val-row">
+                  <span class="s-val">88%</span>
+                  <span class="s-tag">良好</span>
+                </div>
+                <div class="s-progress" style="opacity: 0;"><div class="s-progress-fill"></div></div>
+                <div class="s-desc">核心重点 16 个 / 覆盖 14 个</div>
+              </div>
+
+              <div class="stat-col">
+                <div class="s-label">学生参与度</div>
+                <div class="s-val-row"><span class="s-val">81%</span></div>
+                <div class="s-progress" style="opacity: 0;"><div class="s-progress-fill"></div></div>
+                <div class="s-desc">活跃参与 29 / 应到 36 人</div>
+              </div>
+
+              <div class="stat-col">
+                <div class="s-label">任务完成率</div>
+                <div class="s-val-row"><span class="s-val">78%</span></div>
+                <div class="s-progress"><div class="s-progress-fill" style="background:var(--text-regular); width: 78%;"></div></div>
+                <div class="s-desc">已完成 24 / 发布 31 个</div>
+              </div>
+
+              <div class="stat-col">
+                <div class="s-label">互动频次</div>
+                <div class="s-val-row">
+                  <span class="s-val">126</span>
+                  <span style="font-size:14px; font-weight:500; color:var(--text-main);">次</span>
+                </div>
+                <div class="s-progress" style="opacity: 0;"><div class="s-progress-fill"></div></div>
+                <div class="s-desc">讨论 48 / 提问 78</div>
+              </div>
+
+              <div class="stat-col">
+                <div class="s-label">平均正确率</div>
+                <div class="s-val-row"><span class="s-val">76%</span></div>
+                <div class="s-progress" style="opacity: 0;"><div class="s-progress-fill"></div></div>
+                <div class="s-desc">较上次课 <span style="color:#00b42a; font-weight:500;">↑ 8%</span></div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 3. Tabs & Main Grid -->
+          <div class="main-tabs">
+            <div class="tab-item active">课堂复盘</div>
+            <div class="tab-item">班级反馈</div>
+            <div class="tab-item">评价支持</div>
+          </div>
+
+          <div class="three-col-layout">
+            
+            <!-- Left: Timeline -->
+            <div class="card col-wrapper" style="padding-right: 16px;">
+              <div class="card-title">课堂时间轴 (节选)</div>
+              
+              <div class="timeline">
+                <div class="tl-node">
+                  <div class="tl-time">10:00</div>
+                  <div class="tl-icon"></div>
+                  <div class="tl-content">
+                    <div class="tl-title">课堂开始</div>
+                    <div class="tl-desc">导入谈判中交货条款的重要性</div>
+                  </div>
+                </div>
+                
+                <div class="tl-node">
+                  <div class="tl-time">10:12</div>
+                  <div class="tl-icon"></div>
+                  <div class="tl-content">
+                    <div class="tl-title">重点讲解: FOB 与 CIF 区别 <i class="ri-slideshow-line"></i></div>
+                    <div class="tl-desc">使用对比表 + 案例说明</div>
+                  </div>
+                </div>
+
+                <div class="tl-node">
+                  <div class="tl-time">10:28</div>
+                  <div class="tl-icon"></div>
+                  <div class="tl-content">
+                    <div class="tl-title">即时小测投放 (判断题 3 题) <i class="ri-file-list-3-line" style="color:#ff7d00; background:#fff7e8;"></i></div>
+                    <div class="tl-desc">正确率 72%</div>
+                  </div>
+                </div>
+
+                <div class="tl-node">
+                  <div class="tl-time">10:36</div>
+                  <div class="tl-icon"></div>
+                  <div class="tl-content">
+                    <div class="tl-title">小组讨论: 风险承担点识别</div>
+                    <div class="tl-desc">6 组参与, 讨论时长 7 分钟</div>
+                  </div>
+                </div>
+
+                <div class="tl-node">
+                  <div class="tl-time">11:02</div>
+                  <div class="tl-icon"></div>
+                  <div class="tl-content">
+                    <div class="tl-title">AI 同学提问环节</div>
+                    <div class="tl-desc">触发 8 个提问, 完成回答 27 次</div>
+                  </div>
+                </div>
+
+                <div class="tl-node">
+                  <div class="tl-time">11:26</div>
+                  <div class="tl-icon filled"></div>
+                  <div class="tl-content">
+                    <div class="tl-title">课堂总结与延伸</div>
+                    <div class="tl-desc">补充 INCOTERMS 2020 最新变化</div>
+                  </div>
+                </div>
+
+                <div class="tl-node">
+                  <div class="tl-time">11:30</div>
+                  <div class="tl-icon"></div>
+                  <div class="tl-content">
+                    <div class="tl-title">课堂结束</div>
+                  </div>
+                </div>
+              </div>
+              
+              <a class="card-link" style="text-align: center; margin-top: auto; padding-top: 10px;">查看完整时间轴 <i class="ri-arrow-right-line"></i></a>
+            </div>
+
+            <!-- Middle: Summary & Coverage -->
+            <div class="col-wrapper">
+              
+              <div class="card">
+                <div class="card-title">课堂事件摘要</div>
+                
+                <div class="summary-blocks">
+                  <div class="sb-item sb-blue">
+                    <div class="sb-val">8<span>次</span></div>
+                    <div class="sb-title">AI 提问</div>
+                    <div class="sb-desc">触发讨论 6 次</div>
+                  </div>
+                  <div class="sb-item sb-cyan">
+                    <div class="sb-val">3<span>次</span></div>
+                    <div class="sb-title">任务投放</div>
+                    <div class="sb-desc">小测/讨论/随堂练习</div>
+                  </div>
+                  <div class="sb-item sb-orange">
+                    <div class="sb-val">2<span>次</span></div>
+                    <div class="sb-title">教材外延伸</div>
+                    <div class="sb-desc">新增内容已沉淀</div>
+                  </div>
+                  <div class="sb-item sb-gray">
+                    <div class="sb-val">1<span>次</span></div>
+                    <div class="sb-title">临时调整</div>
+                    <div class="sb-desc">增加案例对比环节</div>
+                  </div>
+                </div>
+
+                <div style="font-size:13px; font-weight:600; color:var(--text-main); margin-bottom:12px;">关键事件说明</div>
+                <div class="key-events">
+                  <div class="ke-item">
+                    <div class="ke-text"><i class="ri-checkbox-circle-fill"></i> 在讲解 CIF 时，学生对保险责任范围存在较多疑问，增加案例对比补充解释。</div>
+                    <div class="ke-time">10:18</div>
+                  </div>
+                  <div class="ke-item">
+                    <div class="ke-text"><i class="ri-checkbox-circle-fill" style="color:var(--brand-light);"></i> 小组讨论中，部分同学对 DDP 风险点识别不完整，课堂补充讲解。</div>
+                    <div class="ke-time">10:44</div>
+                  </div>
+                  <div class="ke-item">
+                    <div class="ke-text"><i class="ri-checkbox-circle-fill"></i> AI 同学提出关于 "name port" 与 "place of delivery" 的区别问题，课堂解答。</div>
+                    <div class="ke-time">11:08</div>
+                  </div>
+                </div>
+                <a class="card-link" style="text-align: right; display: block;">查看更多事件 <i class="ri-arrow-right-line"></i></a>
+              </div>
+
+              <div class="card">
+                <div class="card-title">重点覆盖情况</div>
+                <table class="cv-table">
+                  <thead>
+                    <tr>
+                      <th width="35%">重点内容</th>
+                      <th width="20%">覆盖情况</th>
+                      <th width="45%">证据片段/活动</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>FOB / CIF / DDP 核心定义与区别</td>
+                      <td><span class="c-tag green">已覆盖</span></td>
+                      <td>对比表讲解、案例分析、随堂小测</td>
+                    </tr>
+                    <tr>
+                      <td>风险承担点与费用划分</td>
+                      <td><span class="c-tag green">已覆盖</span></td>
+                      <td>小组讨论、板书总结</td>
+                    </tr>
+                    <tr>
+                      <td>保险责任与费用构成</td>
+                      <td><span class="c-tag orange">部分覆盖</span></td>
+                      <td>案例对比、补充讲解 (10:20)</td>
+                    </tr>
+                    <tr>
+                      <td>Incoterms 2020 变化点</td>
+                      <td><span class="c-tag green">已覆盖</span></td>
+                      <td>课堂延伸讲解 (11:26)</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+
+            <!-- Right: Mistakes & Charts -->
+            <div class="col-wrapper">
+              
+              <div class="card">
+                <div class="card-title">班级共错点 (Top 5) <a class="card-link">查看全部 <i class="ri-arrow-right-line"></i></a></div>
+                <table class="err-table">
+                  <thead>
+                    <tr>
+                      <th width="10%">序号</th>
+                      <th width="35%">共错点</th>
+                      <th width="15%">错误率</th>
+                      <th width="15%">涉及人数</th>
+                      <th width="25%">改进建议</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><span class="err-idx bg-teal">1</span></td>
+                      <td>CIF 的保险费用由谁承担</td>
+                      <td>58%</td>
+                      <td>21</td>
+                      <td style="color:var(--text-muted);">补充保险费用项目拆解</td>
+                    </tr>
+                    <tr>
+                      <td><span class="err-idx bg-teal-light">2</span></td>
+                      <td>DDP 与 DDU 的风险承担区别</td>
+                      <td>47%</td>
+                      <td>17</td>
+                      <td style="color:var(--text-muted);">增加场景对比练习</td>
+                    </tr>
+                    <tr>
+                      <td><span class="err-idx bg-brand-light">3</span></td>
+                      <td>FOB 中装运港与目的港的责任划分</td>
+                      <td>31%</td>
+                      <td>11</td>
+                      <td style="color:var(--text-muted);">可视化流程图讲解</td>
+                    </tr>
+                    <tr>
+                      <td><span class="err-idx bg-green-light">4</span></td>
+                      <td>"place of delivery" 的理解</td>
+                      <td>28%</td>
+                      <td>10</td>
+                      <td style="color:var(--text-muted);">增加术语解释与例句</td>
+                    </tr>
+                    <tr>
+                      <td><span class="err-idx bg-green-light">5</span></td>
+                      <td>附加费用的分类与归属</td>
+                      <td>25%</td>
+                      <td>9</td>
+                      <td style="color:var(--text-muted);">整理费用清单练习</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="card">
+                <div class="card-title">活动表现差异 <a class="card-link">按活动查看 <i class="ri-arrow-right-line"></i></a></div>
+                
+                <div class="chart-tabs">
+                  <div class="ct-tab active">小组讨论</div>
+                  <div class="ct-tab">随堂小测</div>
+                  <div class="ct-tab">角色扮演</div>
+                </div>
+
+                <!-- Pure CSS Chart -->
+                <div class="chart-wrapper">
+                  <div class="y-axis">
+                    <div class="y-line"><span>100%</span></div>
+                    <div class="y-line"><span>75%</span></div>
+                    <div class="y-line"><span>50%</span></div>
+                    <div class="y-line"><span>25%</span></div>
+                    <div class="y-line"><span>0%</span></div>
+                  </div>
+                  
+                  <div class="x-axis-groups">
+                    <!-- Group 1 -->
+                    <div class="bar-group">
+                      <div class="bar blue" style="height: 80%;"></div>
+                      <div class="bar cyan" style="height: 50%;"></div>
+                      <div class="bar orange" style="height: 55%;"></div>
+                      <div class="x-label">第 1 组</div>
+                    </div>
+                    <!-- Group 2 -->
+                    <div class="bar-group">
+                      <div class="bar blue" style="height: 75%;"></div>
+                      <div class="bar cyan" style="height: 85%;"></div>
+                      <div class="bar orange" style="height: 45%;"></div>
+                      <div class="x-label">第 2 组</div>
+                    </div>
+                    <!-- Group 3 -->
+                    <div class="bar-group">
+                      <div class="bar blue" style="height: 70%;"></div>
+                      <div class="bar cyan" style="height: 70%;"></div>
+                      <div class="bar orange" style="height: 55%;"></div>
+                      <div class="x-label">第 3 组</div>
+                    </div>
+                    <!-- Group 4 -->
+                    <div class="bar-group">
+                      <div class="bar blue" style="height: 50%;"></div>
+                      <div class="bar cyan" style="height: 55%;"></div>
+                      <div class="bar orange" style="height: 35%;"></div>
+                      <div class="x-label">第 4 组</div>
+                    </div>
+                    <!-- Group 5 -->
+                    <div class="bar-group">
+                      <div class="bar blue" style="height: 50%;"></div>
+                      <div class="bar cyan" style="height: 65%;"></div>
+                      <div class="bar orange" style="height: 25%;"></div>
+                      <div class="x-label">第 5 组</div>
+                    </div>
+                    <!-- Group 6 -->
+                    <div class="bar-group">
+                      <div class="bar blue" style="height: 60%;"></div>
+                      <div class="bar cyan" style="height: 55%;"></div>
+                      <div class="bar orange" style="height: 30%;"></div>
+                      <div class="x-label">第 6 组</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="chart-legend">
+                  <div class="legend-item"><div class="legend-dot blue" style="background:#165dff;"></div> 参与度</div>
+                  <div class="legend-item"><div class="legend-dot cyan" style="background:#14c9c9;"></div> 发言质量</div>
+                  <div class="legend-item"><div class="legend-dot orange" style="background:#ff7d00;"></div> 任务完成度</div>
+                </div>
+
+                <div class="chart-summary">
+                  整体参与度较高，第 3 组在发言质量与逻辑完整性上表现突出，第 5 组任务完成度有待提升。
+                </div>
+
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- 4. Footer Card -->
+          <div class="card footer-card">
+            
+            <div class="footer-left" style="flex:1;">
+              <div class="card-title">教师本课反思与优化建议</div>
+              <div class="advice-grid">
+                <div class="adv-box">
+                  <div class="adv-title"><i class="ri-time-line"></i> 节奏控制</div>
+                  <p class="adv-desc">中段讨论时间略长，导致后续延伸讲解时偏紧，建议下次讨论控制在 6-8 分钟内。</p>
+                </div>
+                <div class="adv-box">
+                  <div class="adv-title"><i class="ri-focus-2-line"></i> 重点强化</div>
+                  <p class="adv-desc">保险责任范围是本节难点，建议下次增加保险条款示例并提前布置预习材料。</p>
+                </div>
+                <div class="adv-box">
+                  <div class="adv-title"><i class="ri-checkbox-line"></i> 任务优化</div>
+                  <p class="adv-desc">小测题可增加情境型选择题，提升区分度与思考深度。</p>
+                </div>
+                <div class="adv-box">
+                  <div class="adv-title"><i class="ri-folder-add-line"></i> 资源补充</div>
+                  <p class="adv-desc">补充 1 个真实商务谈判视频，用于下节角色扮演活动。</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="footer-right">
+              <div class="card-title" style="margin-bottom: 24px;">下一步操作</div>
+              <div class="actions-wrap">
+                <button class="btn btn-outline" style="color:var(--brand); border-color:var(--brand); justify-content:center;">查看下节课建议</button>
+                <button class="btn btn-primary" style="font-size: 14px; justify-content:center;">优化并应用到下节课</button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </div>
+    <script src="common.js"></script>
+  </body>
+</html>

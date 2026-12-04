@@ -1,0 +1,13 @@
+{
+  "region": "cn-beijing",
+  "endpoint": "https://oss-cn-beijing-internal.aliyuncs.com",
+  "source_bucket": "replace-business-bucket",
+  "backup_bucket": "replace-private-backup-bucket",
+  "source_prefixes": ["materials/", "lessons/"],
+  "gpg_recipient": "replace-with-full-public-key-fingerprint",
+  "gpg_home": "/etc/zhixing-backup/gnupg",
+  "ossutil_config": "/etc/zhixing-backup/ossutil.ini",
+  "state_dir": "/var/lib/zhixing-backup",
+  "webhook_file": "/etc/zhixing-backup/webhook-url",
+  "startup_grace_hours": 24
+}
