@@ -2,7 +2,7 @@
   "schema_version": 1,
   "date": "2026-12-04",
   "timezone": "Asia/Shanghai",
-  "status": "staged_byte_identical_ready_for_first_commit_no_commit_no_remote",
+  "status": "published_baseline_verified_archive_handoff_updates_uncommitted",
   "source_commit": "7306bd98cfd23de4c3e9d67a37f3c22017e85826",
   "source_branch": "main",
   "source_history_scope": "controlled_local_archive_only",
@@ -773,13 +773,14 @@
         "sha256": "369f9d98cbaaf39ced92f669aa66bb77ab2757bf800c48d64ccfe3aeb7e12a09"
       },
       "public": {
-        "size": 12729,
-        "sha256": "e77b748e5dee20c7b3cf48387db6cccff696950e7eba8727c23c11da9f3cb4af"
+        "size": 13327,
+        "sha256": "2c8eb49bce5ca9678f254b28fe6bd2ff3a3115f075eaec1cb909a927d57e71ce"
       },
       "reasons": [
         "承接最新公开授权、入口切换、历史保护、公开身份已配置及原件/副本区分",
         "2026-12-04最后状态同步：Word人工验收通过、公开身份已配置、安全检查已完成无阻断项；不记录实际邮箱",
-        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节",
+        "2026-12-04正式GitHub入口/81173ce/标签与上传完成状态同步；完整存档操作方案及未完成边界，修订未提交推送"
       ]
     },
     {
@@ -2395,13 +2396,14 @@
         "sha256": "b514fd2b1c5d0032ed24435d1ce9c35982afc01c54e4f7f56dff25e65012e002"
       },
       "public": {
-        "size": 5142,
-        "sha256": "7d6bab414aa870cebdb17281d5d286ef8b6e13315a0144f25adc757dfea1dd8b"
+        "size": 5335,
+        "sha256": "d7111eecf7d633bdd23f0e578a2427eaa4953c42c139d7ea2333cbd23d887f43"
       },
       "reasons": [
         "声明公开副本唯一开发入口、原三提交及标签受控保存、授权承接及本轮未提交上传状态",
         "2026-12-04最后状态同步：Word人工验收通过、公开身份已配置、安全检查已完成无阻断项；不记录实际邮箱",
-        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节",
+        "2026-12-04正式GitHub入口/81173ce/标签与上传完成状态同步；完整存档操作方案及未完成边界，修订未提交推送"
       ]
     },
     {
@@ -3165,13 +3167,14 @@
         "sha256": "739d568271d18c2f1a560fea70ef272892160cb14f811fdbc70b6e203bcbf7f6"
       },
       "public": {
-        "size": 43555,
-        "sha256": "69def2dc733c79de8ee55fa31deb4bc6280d02fbedb953fb01b5da327143d4f7"
+        "size": 48871,
+        "sha256": "56f14d499142bdf6316669284a98d552643a89d9df1c6476b759593c31db97c9"
       },
       "reasons": [
         "更新开发入口、五类授权确认、公开身份已配置/资源待落实、历史统计和副本哈希语境；保留PR编号/哈希及C1—C6边界",
         "2026-12-04最后状态同步：Word人工验收通过、公开身份已配置、安全检查已完成无阻断项；不记录实际邮箱",
-        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节",
+        "2026-12-04正式GitHub入口/81173ce/标签与上传完成状态同步；完整存档操作方案及未完成边界，修订未提交推送"
       ]
     },
     {
@@ -3328,13 +3331,14 @@
       "path": "docs/development/public-baseline-2026-12-04.md",
       "status": "added",
       "public": {
-        "size": 11829,
-        "sha256": "53260783666f827f5b099d0389cf171ea2009e513a2050c3f21286cc73e1ad32"
+        "size": 13749,
+        "sha256": "a2a6a3461d31107d9178e118ff79baa9b74cf7c37f16325ddf711ff7e7093dce"
       },
       "reasons": [
         "本轮处置与人工验收与检查批准记录",
         "2026-12-04最后状态同步：Word人工验收通过、公开身份已配置、安全检查已完成无阻断项；不记录实际邮箱",
-        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节"
+        "2026-12-04批准原始字节策略：Git属性禁普通文件自动换行转换，保留备份Shell约束，更新重新暂存及校验说明；未改资源实际字节",
+        "2026-12-04正式GitHub入口/81173ce/标签与上传完成状态同步；完整存档操作方案及未完成边界，修订未提交推送"
       ]
     },
     {
@@ -4230,15 +4234,19 @@
     "status_sync_other_candidate_files_unchanged": 216,
     "eol_policy": "raw_baseline_bytes_text_unset_except_ops_shell_text_eol_lf",
     "staged_candidate_count": 222,
-    "stage_zero_blob_vs_worktree_byte_mismatches": 0,
-    "public_checksum_vs_staged_byte_mismatches": 0,
+    "stage_zero_blob_vs_worktree_byte_mismatches": 5,
+    "public_checksum_vs_staged_byte_mismatches": 4,
     "pr_07_pr_08_original_checksums_valid": true,
     "shell_lf_no_bom": true,
     "windows_linux_eol_checkout_simulation_byte_mismatches": 0,
     "retained_preexisting_trailing_whitespace_lines": 399,
     "retained_preexisting_eof_blank_lines": 3,
     "whitespace_findings": "approved_legacy_formatting_not_a_commit_blocker",
-    "whitespace_rule": "cr-at-eol_distinguishes_preserved_crlf_real_legacy_whitespace_still_reported"
+    "whitespace_rule": "cr-at-eol_distinguishes_preserved_crlf_real_legacy_whitespace_still_reported",
+    "public_checksum_scope": "current_local_worktree_handoff_revision_not_all_equal_to_published_81173ce",
+    "staged_comparison_scope": "published_81173ce_index_vs_current_five_uncommitted_handoff_files_not_a_normalization_error",
+    "current_worktree_public_checksum_mismatches": 0,
+    "index_matches_published_baseline": true
   },
   "status_synchronization": {
     "date": "2026-12-04",
@@ -4400,6 +4408,86 @@
         "before": {
           "size": 135478,
           "sha256": "eebcf18336fe40ed958dfb62579032106178959a80861ac994927284e4bccbc3"
+        },
+        "after_hash": "omitted_to_avoid_self_reference"
+      }
+    ]
+  },
+  "publication": {
+    "repository": "https://github.com/Zhixingwaiyu/zhixing-language",
+    "visibility": "public",
+    "baseline_commit": "81173ceb3b963dcf4c657039f313cc7406f2d517",
+    "baseline_tag": "development-baseline-v1.0",
+    "annotated_tag_object": "6c1801f1836c0eacb268ff47528f8f44e2986dab",
+    "upload_status": "completed",
+    "verification": "local_main_origin_main_and_github_api_branch_tag_targets_match",
+    "worktree_before_handoff_changes": "clean",
+    "handoff_revision": "local_unstaged_uncommitted_unpushed"
+  },
+  "archive_preparation": {
+    "date": "2026-12-04",
+    "input_integrity": "two_project_repositories_fsck_passed_original_316_and_development_222_hashes_match",
+    "old_nested_git_backups": "59_metadata_files_match_original_sha256_list_fsck_passed_10_original_evidence_files_retained",
+    "old_nested_git_history_scope": "both_original_shallow_clones_one_local_commit_each_upstream_full_history_not_fetched",
+    "archive_layout": "three_existing_roots_original_project_development_project_and_old_git_backup_parent",
+    "actual_archive_destination": "pending_manual_selection",
+    "archive_creation": "not_performed",
+    "cloud_shared_entry": "pending_manual_completion",
+    "cloud_upload": "not_performed_this_round",
+    "extraction_restore_verification": "pending_manual_completion",
+    "changed_file_count": 5,
+    "other_public_files_unchanged": 217,
+    "public_local_paths": "private_absolute_paths_stored_only_in_controlled_evidence",
+    "files": [
+      {
+        "path": "README.md",
+        "before": {
+          "size": 5142,
+          "sha256": "7d6bab414aa870cebdb17281d5d286ef8b6e13315a0144f25adc757dfea1dd8b"
+        },
+        "after": {
+          "size": 5335,
+          "sha256": "d7111eecf7d633bdd23f0e578a2427eaa4953c42c139d7ea2333cbd23d887f43"
+        }
+      },
+      {
+        "path": "AGENTS.md",
+        "before": {
+          "size": 12729,
+          "sha256": "e77b748e5dee20c7b3cf48387db6cccff696950e7eba8727c23c11da9f3cb4af"
+        },
+        "after": {
+          "size": 13327,
+          "sha256": "2c8eb49bce5ca9678f254b28fe6bd2ff3a3115f075eaec1cb909a927d57e71ce"
+        }
+      },
+      {
+        "path": "docs/development/README.md",
+        "before": {
+          "size": 43555,
+          "sha256": "69def2dc733c79de8ee55fa31deb4bc6280d02fbedb953fb01b5da327143d4f7"
+        },
+        "after": {
+          "size": 48871,
+          "sha256": "56f14d499142bdf6316669284a98d552643a89d9df1c6476b759593c31db97c9"
+        }
+      },
+      {
+        "path": "docs/development/public-baseline-2026-12-04.md",
+        "before": {
+          "size": 11829,
+          "sha256": "53260783666f827f5b099d0389cf171ea2009e513a2050c3f21286cc73e1ad32"
+        },
+        "after": {
+          "size": 13749,
+          "sha256": "a2a6a3461d31107d9178e118ff79baa9b74cf7c37f16325ddf711ff7e7093dce"
+        }
+      },
+      {
+        "path": "archive/public-baseline-manifest-2026-12-04.json",
+        "before": {
+          "size": 140219,
+          "sha256": "a90d9bfd882d25b165a6f95ac1d2095708e41160f7f7f10370adf9efe35a5f15"
         },
         "after_hash": "omitted_to_avoid_self_reference"
       }
